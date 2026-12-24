@@ -116,6 +116,7 @@ input{width:20px;height:20px;accent-color:var(--night);margin:0;flex:none}
   .choices{grid-template-columns:minmax(0,1fr)}.choice{flex-direction:row;gap:12px;min-height:52px;padding:6px 12px;font-size:19px;text-align:left}
   .readout{top:24px;font-size:15px}.credits{font-size:12px}
 }
+@media(min-width:760px) and (max-width:1150px) and (min-height:600px){.readout{top:72px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff}
