@@ -1,93 +1,674 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#eef7f8">
-  <meta name="description" content="A small collection of GIS and coffee tools.">
-  <title>GIS.Coffee · App counter</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <style>
-    :root { color-scheme: light; --ink:#19313a; --muted:#61767d; --line:#d8e5e7; --paper:#fff; --wash:#eef7f8; --teal:#087e82; --coral:#d85c47; --gold:#e6a72f; --leaf:#4e8062; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; color:var(--ink); font:15px 'DM Sans',sans-serif; background-color:var(--wash); background-image:linear-gradient(rgb(25 49 58 / .035) 1px,transparent 1px),linear-gradient(90deg,rgb(25 49 58 / .035) 1px,transparent 1px); background-size:32px 32px; }
-    a { color:inherit; text-decoration:none; }
-    button,input { font:inherit; }
-    .shell { width:min(100% - 40px,960px); margin:0 auto; }
-    header { height:84px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgb(25 49 58 / .12); }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:700; letter-spacing:0; }
-    .brand-mark { display:grid; place-items:center; width:36px; aspect-ratio:1; border-radius:50%; color:#fff; background:var(--teal); }
-    .brand-mark svg { width:21px; height:21px; }
-    .top-note { color:var(--muted); font-size:13px; }
-    main { padding:72px 0 88px; }
-    .intro { margin:0 auto 38px; max-width:620px; text-align:center; }
-    .eyebrow { margin:0 0 12px; color:var(--teal); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { margin:0; font:600 58px/1.05 'Fraunces',Georgia,serif; letter-spacing:0; }
-    .intro p:last-child { margin:14px 0 0; color:var(--muted); line-height:1.6; }
-    .tools { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; max-width:960px; margin:0 auto; }
-    .tool { min-height:194px; padding:22px 20px 18px; border:1px solid transparent; border-radius:8px; text-align:center; transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease; animation:arrive .38s ease both; }
-    .tool:nth-child(2) { animation-delay:.06s; }.tool:nth-child(3) { animation-delay:.12s; }.tool:nth-child(4) { animation-delay:.18s; }.tool:nth-child(5) { animation-delay:.24s; }
-    .tool:hover,.tool:focus-visible { transform:translateY(-3px); background:var(--paper); border-color:var(--line); box-shadow:0 10px 24px rgb(25 49 58 / .07); outline:none; }
-    .app-icon { width:76px; height:76px; display:grid; place-items:center; margin:0 auto 16px; border-radius:22px; }
-    .app-icon svg { width:39px; height:39px; }
-    .map-icon { color:#fff; background:var(--teal); }
-    .bean-icon { color:#fff; background:var(--coral); }
-    .links-icon { color:#fff; background:var(--leaf); }
-    .future-icon { color:var(--ink); background:var(--gold); }
-    .git-icon { color:#fff; background:#344957; }
-    .tool h2 { margin:0; font-size:16px; font-weight:700; }
-    .tool p { margin:5px 0 0; color:var(--muted); font-size:13px; }
-    footer { padding:20px 0 32px; text-align:center; color:var(--muted); font-size:12px; }
-    @keyframes arrive { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-    @media (max-width:900px) { .tools { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-    @media (max-width:640px) { .shell { width:min(100% - 28px,480px); } header { height:70px; }.top-note { font-size:12px; } main { padding:48px 0 56px; }.intro { margin-bottom:24px; }h1 { font-size:40px; }.tools { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }.tool { min-height:170px; padding:16px 8px; }.app-icon { width:68px; height:68px; border-radius:20px; } }
-    @media (max-width:360px) { .tools { grid-template-columns:1fr; }.tool { display:flex; align-items:center; min-height:auto; gap:16px; padding:14px; text-align:left; }.app-icon { flex:0 0 58px; width:58px; height:58px; margin:0; border-radius:17px; }.app-icon svg { width:32px; height:32px; } }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f9e">
+<meta name="description" content="Santa's address list blew away. Read the clues, find each place on the globe, and learn how people celebrate around the world.">
+<title>Santa's Lost List</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--night:#173f9e;--deep:#0f2c78;--ink:#1b2a55;--soft:#56648c;--snow:#f4f8ff;--red:#d42a3c;--red-dark:#a81a2b;--gold:#ffd166;--green:#17805a;--paper:#fffdf6;--display:'Grandstander','Trebuchet MS',sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.5 'Nunito','Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+p{margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.panel :focus-visible,.snowfield :focus-visible{outline-color:#2356c8}
+
+/* Phone first: everything below is sized for an iPhone SE, then grows. */
+button,a{touch-action:manipulation}
+.sky{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:#fff;background:linear-gradient(#0f2c78,#1d4fbd 58%,#5f97ea);padding:0 12px 84px}
+#snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:100px;z-index:-1}
+.top,.stage{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px;height:52px}
+.top h1{font-size:22px;font-weight:800}
+.top .sound{margin-left:auto}
+.sleigh{width:50px;height:auto;flex:none}
+.star{position:absolute;z-index:1;width:44px;padding:13px;right:6px;top:52px;opacity:.8;transition:transform .3s}
+.star:hover,.star:focus-visible{transform:rotate(60deg) scale(1.5);opacity:1}
+.star svg{display:block;width:100%}
+.ghost{min-height:44px;padding:4px 12px;border:2px solid rgb(255 255 255/.55);border-radius:99px;background:rgb(15 44 120/.35);color:#fff;font-weight:700;font-size:14px;flex:none}
+.ghost:hover{background:rgb(15 44 120/.7)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.globe{position:relative;width:100%}
+#globe{display:block;width:min(100%,33vh);width:min(100%,33svh);min-width:150px;margin:0 auto;aspect-ratio:1;touch-action:none;cursor:grab;border-radius:50%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+[data-at=home] #globe{width:min(100%,28vh);width:min(100%,28svh);min-width:150px}
+[data-at=nav] #globe{width:min(100%,42vh);width:min(100%,42svh)}
+#globe:active{cursor:grabbing}
+.zoom{position:absolute;right:0;bottom:28px;display:grid;gap:8px}
+[data-at=home] .zoom{display:none}
+.zoom button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--night);font-size:24px;font-weight:800;line-height:1}
+.readout{min-height:24px;text-align:center;font-weight:700;font-size:14px;line-height:24px;font-variant-numeric:tabular-nums}
+
+.panel{background:var(--paper);color:var(--ink);border-radius:10px;padding:12px 14px 14px;box-shadow:0 6px 0 rgb(15 44 120/.35)}
+.panel h2{font-size:21px;outline:none}
+.panel p+p,.panel h2+p{margin-top:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.listen{flex:none;min-height:44px;padding:4px 14px;border:2px solid #b9c6e4;border-radius:99px;background:#fff;font-size:14px;font-weight:800}
+.listen:hover{border-color:var(--night)}
+.stamp-corner{float:right;width:50px;height:56px;margin:4px 2px 4px 12px;display:grid;place-items:center;font-size:29px;background:#dfeaff;border:2px dashed #9db8ec;transform:rotate(4deg)}
+.step{font-weight:800;line-height:1.2;color:var(--red)}
+.clue{font-size:17px;line-height:1.4}
+.levels{display:grid;gap:10px;margin:12px 0}
+.level{display:block;width:100%;text-align:left;padding:9px 14px;border:0;border-radius:10px;color:#fff;background:var(--red);font-size:15px;line-height:1.3}
+.level:hover{background:var(--red-dark)}
+.level+.level{background:var(--night)}.level+.level:hover{background:var(--deep)}
+.level b{display:block;font:700 20px/1.2 var(--display)}
+.field{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-weight:700}
+.field select{min-height:44px;font-size:16px;padding:6px 10px;border:2px solid #b9c6e4;border-radius:8px;background:#fff}
+.norad{display:block;margin-top:8px;padding:9px 0;color:var(--night);font-weight:800;text-underline-offset:3px}
+.choices{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:10px}
+.choice{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:78px;padding:7px 2px;border:2px solid #b9c6e4;border-radius:10px;background:#fff;font:700 15px/1.1 var(--display);text-align:center}
+.choice:hover:not(:disabled){border-color:var(--night);background:#eef4ff}
+.choice i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-style:normal;font-size:17px}
+.choice:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.panel .row{clear:both;position:sticky;bottom:0;padding:8px 0;margin-bottom:-8px;background:var(--paper)}
+.panel .go{flex:1}
+.go,.plain{min-height:48px;padding:8px 20px;border-radius:99px;font-weight:800;border:2px solid transparent}
+.go{background:var(--red);color:#fff}.go:hover:not(:disabled){background:var(--red-dark)}.go:disabled{background:#6f7a99;cursor:default}
+.plain{background:#fff;border-color:#b9c6e4}.plain:hover{border-color:var(--night)}
+.note{font-weight:700;line-height:1.35;color:#8a1524}
+.note:empty{display:none}
+.facts{margin:6px 0 0;padding:0;list-style:none;line-height:1.42}.facts li+li{margin-top:10px}
+.facts b{display:block;color:var(--green)}
+
+.snowfield{max-width:1212px;margin:0 auto;padding:8px 16px 40px}
+.snowfield h2{font-size:27px;margin-bottom:8px}
+.trip{margin-bottom:44px;outline:none}
+.trip canvas{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;margin:16px 0;background:#1d4fbd}
+.sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px;font-size:15px;line-height:1.3}
+.sums b{display:block;font:800 24px/1.1 var(--display);color:var(--red)}
+.stamps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.stamps li{display:grid;justify-items:center;align-content:center;gap:2px;aspect-ratio:.9;padding:6px 3px;text-align:center;border:2px dashed #b3c4e8;border-radius:8px;color:var(--soft);font-weight:700;font-size:13px;line-height:1.15}
+.stamps .got{border:3px solid var(--c);color:var(--c);background:#fff;transform:rotate(var(--r))}
+.stamps span{font-size:32px;line-height:1.2}
+footer{padding:16px 16px 30px;text-align:center;color:var(--soft);font-size:15px}
+footer a{color:inherit}
+
+/* very narrow phones, such as the first iPhone SE */
+@media(max-width:350px){.top h1{font-size:19px}.top .sleigh{display:none}.panel h2{font-size:19px}.clue{font-size:16px}.choice{font-size:14px;min-height:70px}[data-at=home] #globe{min-width:120px}}
+@media(min-width:600px){.stamps{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}.top{height:76px}.top h1{font-size:34px}.sleigh{width:84px}.star{top:76px}.sums{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.sums b{font-size:32px}}
+/* side by side: laptops, tablets and phones on their side */
+@media(min-width:860px),(min-width:560px) and (orientation:landscape) and (max-height:500px){
+  .stage{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,4vw,52px);align-items:center}
+  #globe,[data-at=home] #globe,[data-at=nav] #globe{width:min(100%,calc(100vh - 150px),640px);min-width:0}
+}
+@media(min-width:860px){
+  .sky{padding:0 4vw 150px}.hills{height:170px}
+  .top{height:96px}.top h1{font-size:46px}.sleigh{width:116px}.ghost{font-size:16px;padding:8px 18px}.star{top:92px;right:3%}
+  #globe,[data-at=home] #globe,[data-at=nav] #globe{min-width:360px}
+  .readout{font-size:17px}
+  .panel{padding:26px 32px 30px;box-shadow:0 14px 0 rgb(15 44 120/.35)}
+  .panel h2{font-size:32px}.panel p+p,.panel h2+p{margin-top:12px}
+  .clue{font-size:20px;line-height:1.5}.level{padding:14px 18px;font-size:17px}.level b{font-size:23px}.levels{margin:20px 0}
+  .stamp-corner{width:72px;height:82px;font-size:41px}
+  .choices{grid-template-columns:minmax(0,1fr);padding-top:18px}
+  .choice{flex-direction:row;gap:12px;min-height:54px;padding:8px 14px;font-size:20px;text-align:left}
+  .snowfield h2{font-size:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .sky,.no-print,footer{display:none!important}
+  .trip{margin:0 0 20px}.stamps li:not(.got){display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <a class="brand" href="./" aria-label="GIS.Coffee app counter">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4c-1.4 1.4 1.4 2.8 0 4.2M17 3c-1.4 1.4 1.4 2.8 0 4.2"/><path d="M5 12h19v5a8 8 0 0 1-8 8h-3a8 8 0 0 1-8-8v-5Z"/><path d="M24 14h1a3.5 3.5 0 0 1 0 7h-2M5 29h20"/></svg></span>
-        <span>GIS.Coffee</span>
-      </a>
-      <span class="top-note">Your little corner of the map room</span>
-    </header>
-    <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">The app counter</p>
-        <h1 id="page-title">Choose your next brew.</h1>
-        <p>Small tools for spatial data and very important coffee decisions.</p>
-      </section>
-      <nav class="tools" aria-label="Apps">
-        <a class="tool" href="./brew-map/" aria-label="BrewMap: map and inspect spatial files">
-          <span class="app-icon map-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 12-5 14 5 12-5v31l-12 5-14-5-12 5V11Z"/><path d="M17 6v31M31 11v31"/><path d="M24 16a5 5 0 0 0-5 5c0 4 5 10 5 10s5-6 5-10a5 5 0 0 0-5-5Z"/><circle cx="24" cy="21" r="1.5" fill="currentColor"/></svg></span>
-          <h2>BrewMap</h2><p>Convert, map, inspect</p>
-        </a>
-        <a class="tool" href="./bean-counter/" aria-label="Bean Counter: calculate coffee brew ratios">
-          <span class="app-icon bean-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17h21v12a9 9 0 0 1-9 9h-3a9 9 0 0 1-9-9V17Z"/><path d="M33 20h2a6 6 0 0 1 0 12h-4M10 42h27"/><path d="M18 12c-2-2 2-3 0-5M25 12c-2-2 2-3 0-5"/></svg></span>
-          <h2>Bean Counter</h2><p>Get the brew ratio right</p>
-        </a>
-        <a class="tool" href="./gis-grounds/" aria-label="GIS Grounds: save useful GIS links">
-          <span class="app-icon links-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 28a8 8 0 0 0 12 1l6-6a8 8 0 0 0-11-11l-3 3"/><path d="M28 20a8 8 0 0 0-12-1l-6 6a8 8 0 0 0 11 11l3-3"/></svg></span>
-          <h2>GIS Grounds</h2><p>Keep handy links close</p>
-        </a>
-        <a class="tool" href="./gis-grounds/modern-gis/" aria-label="GIS into the future: interoperable GIS tools and agentic development">
-          <span class="app-icon future-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 35h10l7-10 6 4 9-16"/><path d="M31 13h9v9"/><circle cx="12" cy="35" r="2" fill="currentColor"/><circle cx="25" cy="25" r="2" fill="currentColor"/><circle cx="40" cy="13" r="2" fill="currentColor"/></svg></span>
-          <h2>GIS into the future</h2><p>Open tools, ArcGIS Pro, and agents</p>
-        </a>
-        <a class="tool" href="./git-brew/" aria-label="Git Brew Lab: practice branches, commits, pushes, and pull requests">
-          <span class="app-icon git-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="10" r="4"/><circle cx="35" cy="36" r="4"/><circle cx="35" cy="12" r="4"/><path d="M13 14v20a6 6 0 0 0 6 6h12M13 20a8 8 0 0 0 8-8h10"/></svg></span>
-          <h2>Git Brew Lab</h2><p>Practice branches, pushes &amp; pull requests</p>
-        </a>
-      </nav>
-    </main>
-    <footer>Made for spatial thinking and strong coffee.</footer>
-  </div>
+<div class="sky">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <svg class="hills" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#a9c8f7" d="M0 80Q170 10 380 74T800 58T1200 70V170H0Z"/>
+    <path fill="#d3e4fd" d="M0 118Q240 48 520 112T1200 92V170H0Z"/>
+    <path fill="#f4f8ff" d="M0 148Q320 92 660 142T1200 132V170H0Z"/>
+  </svg>
+
+  <header class="top">
+    <svg class="sleigh" viewBox="0 0 120 60" aria-hidden="true" id="sleighArt"></svg>
+    <h1>Santa's Lost List</h1>
+    <button class="ghost sound" id="sound" type="button" aria-pressed="true">Sound on</button>
+  </header>
+  <a class="star" href="./art/" aria-label="A little star">
+    <svg viewBox="0 0 40 44"><path d="M20 3l6 10h12l-6 9 6 10H26l-6 10-6-10H2l6-10-6-9h12z" fill="#ed1c24" stroke="#22b14c" stroke-width="3"/></svg>
+  </a>
+
+  <main class="stage">
+    <div class="globe">
+      <canvas id="globe" tabindex="0" role="application" aria-label="Globe. Drag or use the arrow keys to turn it, plus and minus to zoom."></canvas>
+      <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+      <p class="readout" id="readout">Drag to spin the globe</p>
+    </div>
+    <section class="panel" id="panel" aria-live="polite">
+      <h2>The wind blew the addresses off Santa's list!</h2>
+      <p>Read each letter, find the place on the globe, and help the presents get there. You'll earn a stamp at every stop.</p>
+      <p>Getting the globe ready…</p>
+    </section>
+  </main>
+</div>
+
+<div class="snowfield">
+  <section class="trip" id="trip" tabindex="-1" hidden aria-labelledby="tripTitle">
+    <h2 id="tripTitle">Your trip around the world</h2>
+    <p id="tripText"></p>
+    <div class="sums" id="sums"></div>
+    <canvas id="flat" role="img" aria-label="Flat world map showing the route of your trip"></canvas>
+    <div class="row no-print">
+      <button class="go" type="button" id="again">Take another trip</button>
+      <button class="plain" type="button" id="smart" aria-pressed="false">Show a shorter route</button>
+      <button class="plain" type="button" id="save">Save the map</button>
+      <button class="plain" type="button" id="print">Print my passport</button>
+    </div>
+  </section>
+  <section aria-labelledby="passTitle">
+    <h2 id="passTitle">Stamp passport</h2>
+    <p id="passText"></p>
+    <ul class="stamps" id="stamps"></ul>
+  </section>
+</div>
+<footer>GIS.Coffee. Best enjoyed with cocoa. <a href="https://www.noradsanta.org/" target="_blank" rel="noopener">NORAD Santa tracker</a>. Map shapes from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+/* Each stop: map = country name in the map data, elf/nav = the two clue levels,
+   custom = how people celebrate, fact = one thing about the map. */
+const STOPS = [
+{name:'Iceland',town:'Reykjavík',at:[-21.94,64.15],tz:'Atlantic/Reykjavik',icon:'🌋',elf:'I live on an island of ice and volcanoes, way up in the North Atlantic Ocean.',nav:'I live at 64°N, 22°W, in the most northern capital city of any independent country. Two tectonic plates are pulling apart across my island.',custom:'Thirteen cheeky Yule Lads visit, one each night before Christmas. Children leave a shoe on the windowsill for them.',fact:'Two giant pieces of Earth\'s crust are pulling apart here, so Iceland gets about 2 cm wider every year.'},
+{name:'Finland',town:'Rovaniemi',at:[25.73,66.50],tz:'Europe/Helsinki',icon:'🎅',elf:'My country is in northern Europe, between Sweden and Russia. Santa has an official hometown here!',nav:'I live at 26°E, just a few kilometres south of the Arctic Circle. My country has a long eastern border with Russia.',custom:'Rovaniemi is known as Santa\'s official hometown. Many families warm up in a sauna on Christmas Eve.',fact:'The Arctic Circle passes just north of town. Above it, there are summer days when the sun never sets.'},
+{name:'Sweden',town:'Gävle',at:[17.14,60.67],tz:'Europe/Stockholm',icon:'🐐',elf:'My long, thin country is in northern Europe, squeezed between Norway and Finland.',nav:'I live at 61°N, 17°E on the Gulf of Bothnia. Norway is to the west, and Finland is across the water to the east.',custom:'Gävle builds a giant goat out of straw every year. On December 13, St Lucia\'s Day, children wear white and carry candles.',fact:'Sweden is almost 1,600 km from top to bottom. That\'s a long way for one sleigh!'},
+{name:'Norway',town:'Oslo',at:[10.75,59.91],tz:'Europe/Oslo',icon:'🎄',elf:'My country is in northern Europe. The sea reaches deep between its mountains in long inlets called fjords.',nav:'My capital is at 60°N, 11°E. My coast has so many fjords and islands that its length depends on how closely you measure it.',custom:'Some families leave porridge for the nisse, a little gnome who looks after the farm animals. Oslo also gives London a giant Christmas tree every year.',fact:'The closer you zoom in on Norway\'s wiggly coast, the longer it gets. Map makers call this the coastline paradox.'},
+{name:'Germany',town:'Berlin',at:[13.40,52.52],tz:'Europe/Berlin',icon:'👞',elf:'My country is in the middle of Europe, between France and Poland.',nav:'My capital is at 52.5°N, 13.4°E. I share land borders with nine countries and have coasts on both the North Sea and the Baltic.',custom:'Germany helped start the tradition of decorated Christmas trees. On the night of December 5, children put out shoes for St Nicholas to fill.',fact:'Germany touches nine other countries. Can you name them all?'},
+{name:'Poland',town:'Warsaw',at:[21.01,52.23],tz:'Europe/Warsaw',icon:'⭐',elf:'My country is in Europe, between Germany and Ukraine. The Baltic Sea is to the north.',nav:'My capital is at 52°N, 21°E on the Vistula River, which flows north to the Baltic Sea.',custom:'On Christmas Eve, dinner starts when someone spots the first star. An empty place is often set for a surprise guest.',fact:'The Vistula River starts in Poland\'s southern mountains and flows north, all the way to the Baltic Sea.'},
+{name:'Ukraine',town:'Kyiv',at:[30.52,50.45],tz:'Europe/Kiev',icon:'🕸️',elf:'My country is in eastern Europe, on the Black Sea. My flag is blue on top and yellow below.',nav:'My capital is at 50°N, 31°E on the Dnipro River. I am the largest country entirely inside Europe.',custom:'Trees are decorated with spider webs, from an old story about a kind spider. Christmas Eve supper traditionally has 12 dishes.',fact:'Ukraine is the largest country that sits completely inside Europe.'},
+{name:'Italy',town:'Rome',at:[12.50,41.90],tz:'Europe/Rome',icon:'🧹',elf:'My country is in Europe and looks like a tall boot kicking a ball into the sea.',nav:'My capital is at 42°N, 12.5°E. Two tiny independent countries are completely surrounded by mine.',custom:'On the night of January 5, a kind old lady called La Befana flies in on her broom and fills children\'s stockings.',fact:'Two whole countries fit inside Italy: Vatican City and San Marino.'},
+{name:'Spain',town:'Madrid',at:[-3.70,40.42],tz:'Europe/Madrid',icon:'👑',elf:'My country is in the sunny south-west corner of Europe, right beside Portugal.',nav:'My capital is at 40°N, 4°W. I am west of Greenwich, yet my winter clocks run an hour ahead of London.',custom:'The Three Kings bring presents on the night of January 5. Children leave their shoes out for them.',fact:'Madrid is further west than London, but its clocks are an hour ahead. Time zones don\'t always follow the map!'},
+{name:'Ireland',town:'Dublin',at:[-6.26,53.35],tz:'Europe/Dublin',icon:'🕯️',elf:'I live on a very green island, just west of Great Britain.',nav:'My capital is at 53°N, 6°W, facing Great Britain across the Irish Sea. West of me it is open Atlantic.',custom:'Some families put a lit candle in the window on Christmas Eve to welcome travellers.',fact:'Sail straight west from Ireland and the next big land you reach is Canada.'},
+{name:'United Kingdom',town:'London',at:[-0.13,51.51],tz:'Europe/London',icon:'🎡',elf:'I live in Europe, on the big island next to Ireland. My city has a famous clock tower with a bell called Big Ben.',nav:'The prime meridian, 0° longitude, runs through my city at 51.5°N.',custom:'People pull crackers that go snap! Inside is a paper crown to wear at dinner, plus a very silly joke.',fact:'The 0° line of longitude runs through Greenwich in London. East and west are measured from it.'},
+{name:'Greece',town:'Athens',at:[23.73,37.98],tz:'Europe/Athens',icon:'⛵',elf:'My country is in south-east Europe and has thousands of islands in the warm Mediterranean Sea.',nav:'My capital is at 38°N, 24°E. The Ionian Sea is to my west and the Aegean, dotted with islands, is to my east.',custom:'Greece loves the sea, so decorated boats are a Christmas tradition alongside trees.',fact:'Greece is small, but all those islands give it one of the longest coastlines in Europe.'},
+{name:'Ethiopia',town:'Addis Ababa',at:[38.75,9.03],tz:'Africa/Addis_Ababa',icon:'☕',elf:'My country is high in the mountains of East Africa. Coffee first grew wild here!',nav:'My landlocked country is in the Horn of Africa. My capital is at 9°N, 39°E, more than 2,300 m above sea level.',custom:'Christmas is called Genna and is on January 7. There\'s a game called genna too, a bit like hockey.',fact:'Ethiopia has no coast at all. The Great Rift Valley, a giant crack in Africa, runs right through it.'},
+{name:'Egypt',town:'Cairo',at:[31.24,30.04],tz:'Africa/Cairo',icon:'🐪',elf:'My country is in the north-east corner of Africa. It has pyramids and the long River Nile.',nav:'My capital is at 30°N, 31°E, just south of where a great north-flowing river fans out into its delta.',custom:'Most people here are Muslim and don\'t celebrate Christmas as a religious holiday. Coptic Christians celebrate it on January 7.',fact:'The Nile flows north, so on most maps it runs up the page. Rivers follow the slope of the land, not the map!'},
+{name:'Ghana',town:'Accra',at:[-0.19,5.60],tz:'Africa/Accra',icon:'🥁',elf:'My country is on the coast of West Africa, just above the Equator. My flag is red, gold and green with a black star.',nav:'My capital is at 5.6°N, almost on the prime meridian. Null Island, at 0°, 0°, is out in the ocean to my south.',custom:'One way to say Merry Christmas here is "Afishapa!" Families share stew, rice and soft, stretchy fufu.',fact:'South of Ghana is the spot where latitude and longitude are both 0. Map people call it Null Island, but it\'s only ocean.'},
+{name:'Kenya',town:'Nairobi',at:[36.82,-1.29],tz:'Africa/Nairobi',icon:'🦁',elf:'My country is in East Africa, right on the Equator. Lions, elephants and giraffes live here.',nav:'My capital is at 1.3°S, 37°E. The Equator crosses my country, and the Indian Ocean is to the south-east.',custom:'Many people travel home to their family\'s village and share a big meal of grilled meat called nyama choma.',fact:'The Equator crosses Kenya, so days and nights are almost the same length all year.'},
+{name:'South Africa',town:'Cape Town',at:[18.42,-33.92],tz:'Africa/Johannesburg',icon:'🐧',elf:'My country is at the very bottom of Africa. Christmas is in summer, and penguins live on our beaches!',nav:'I live at 34°S, 18°E, below a flat-topped mountain. Another whole country, Lesotho, is enclosed by mine.',custom:'It\'s summer, so some families cook Christmas dinner outside on a barbecue called a braai.',fact:'The whole country of Lesotho sits inside South Africa, like the hole in a doughnut.'},
+{name:'Madagascar',town:'Antananarivo',at:[47.51,-18.88],tz:'Indian/Antananarivo',icon:'🦎',elf:'I live on a giant island off the east coast of Africa. Lemurs live here too!',nav:'My capital is at 19°S, 47.5°E. My island is the fourth largest in the world, and the Mozambique Channel separates it from Africa.',custom:'It\'s warm at Christmas! Families share big meals of chicken or pork with rice, and fresh lychees are a special treat.',fact:'Madagascar is the fourth biggest island in the world. Wild lemurs live nowhere else.'},
+{name:'India',town:'Mumbai',at:[72.88,19.08],tz:'Asia/Kolkata',icon:'🥭',elf:'My country is a big triangle in southern Asia, pointing into the Indian Ocean. Tigers live here.',nav:'My city is at 19°N, 73°E on the Arabian Sea. My whole country uses one time zone, UTC+5:30.',custom:'Some people decorate mango or banana trees. In Mumbai, star-shaped paper lanterns hang between the houses.',fact:'India uses one time zone for the whole country, and it\'s half an hour off from most of the world\'s clocks.'},
+{name:'Philippines',town:'Manila',at:[120.98,14.60],tz:'Asia/Manila',icon:'🌟',elf:'My country is made of more than 7,000 islands in south-east Asia.',nav:'My capital is at 14.6°N, 121°E. My islands lie between the South China Sea and the Philippine Sea.',custom:'Christmas starts in September here! Bright star lanterns called parols shine in the windows.',fact:'The Philippines has more than 7,000 islands. Nobody lives on lots of them.'},
+{name:'Japan',town:'Tokyo',at:[139.69,35.69],tz:'Asia/Tokyo',icon:'🍓',elf:'My country is a long chain of islands off the east coast of Asia. Mount Fuji is here.',nav:'My capital is at 35.7°N, 139.7°E on UTC+9. Several tectonic plates meet around my four main islands.',custom:'Christmas isn\'t a public holiday, but it\'s still fun. Fried chicken and strawberry cream cake are favourites.',fact:'Japan has thousands of islands, but most people live on just four big ones.'},
+{name:'South Korea',town:'Seoul',at:[126.98,37.57],tz:'Asia/Seoul',icon:'🎂',elf:'My country is the bottom half of a piece of land that sticks out from Asia, near Japan.',nav:'My capital is at 37.6°N, 127°E, on a peninsula divided near the 38th parallel.',custom:'Santa is called Santa Harabeoji, or Santa Grandfather, and sometimes wears blue. Many people share a creamy Christmas cake.',fact:'A peninsula is land with water on three sides. South Korea shares one with North Korea.'},
+{name:'Australia',town:'Sydney',at:[151.21,-33.87],tz:'Australia/Sydney',icon:'🦘',elf:'My country is a whole continent! Kangaroos live here, and Christmas is in summer.',nav:'My harbour city is at 34°S, 151°E on the Tasman Sea. My country covers most of its own continent.',custom:'December is summer, so Christmas can mean sunshine and swimming. Crowds sing together at Carols by Candlelight.',fact:'The south half of Earth tilts towards the sun in December. That\'s why it\'s summer here at Christmas.'},
+{name:'New Zealand',town:'Wellington',at:[174.78,-41.29],tz:'Pacific/Auckland',icon:'🥝',elf:'I live on islands south-east of Australia. Fuzzy kiwi birds live here.',nav:'My capital is at 41°S, 175°E, on the strait between my two main islands.',custom:'The pōhutukawa tree bursts into bright red flowers in December, so people call it the New Zealand Christmas tree.',fact:'Each new day reaches New Zealand early, so children here wake up to Christmas before most of the world.'},
+{name:'Fiji',town:'Suva',at:[178.44,-18.14],tz:'Pacific/Fiji',icon:'🌴',elf:'I live on warm islands in the Pacific Ocean, north of New Zealand.',nav:'My capital is at 18°S, 178°E. The 180° meridian passes through my islands, so the date line bends around us.',custom:'Families cook Christmas food in a lovo, an oven dug into the ground and heated with hot stones.',fact:'The 180° line crosses Fiji. The date line bends around it so the whole country shares the same day.'},
+{name:'Canada',town:'Halifax',at:[-63.57,44.65],tz:'America/Halifax',icon:'🍁',elf:'My huge country is at the top of North America. My flag has a red maple leaf.',nav:'My Atlantic port is at 44.6°N, 63.6°W, almost halfway from the Equator to the North Pole. My country has the world\'s longest coastline.',custom:'Every year Nova Scotia sends Boston a big Christmas tree, to say thank you for help after an explosion in Halifax in 1917.',fact:'Canada has the longest coastline of any country in the world.'},
+{name:'United States',map:'United States of America',town:'North Pole, Alaska',at:[-147.35,64.75],tz:'America/Anchorage',icon:'📬',elf:'My country is in North America. I live in its biggest state, up in the cold north-west beside Canada.',nav:'My town is called North Pole, but I live at 64.8°N, 147°W. That is about 2,800 km short of the real one.',custom:'This little town gets hundreds of thousands of letters to Santa, and its streets have names like Santa Claus Lane.',fact:'The town of North Pole is about 2,800 km from the real North Pole. Always check your coordinates!'},
+{name:'Mexico',town:'Mexico City',at:[-99.13,19.43],tz:'America/Mexico_City',icon:'🪅',elf:'My country is in North America, just south of the United States. Tacos come from here!',nav:'My capital is at 19°N, 99°W, more than 2,200 m up on an old lake bed.',custom:'Las Posadas lasts nine nights, December 16 to 24. Poinsettias grow wild in Mexico, where they\'re called nochebuena.',fact:'Mexico City was built on an old lake bed, and parts of it are slowly sinking.'},
+{name:'Greenland',town:'Nuuk',at:[-51.74,64.18],tz:'America/Nuuk',icon:'🐻‍❄️',elf:'I live on the biggest island in the world. It is mostly covered in ice, and polar bears live here.',nav:'My capital is at 64°N, 52°W. On a Mercator map my island looks about as big as Africa, which is really 14 times larger.',custom:'Glowing orange stars shine in almost every window. In the far north, the sun doesn\'t rise at all in December.',fact:'Some flat maps make Greenland look as big as Africa. Africa is really about 14 times bigger!'},
+{name:'Venezuela',town:'Caracas',at:[-66.90,10.48],tz:'America/Caracas',icon:'🛼',elf:'My country is at the top of South America. It has the tallest waterfall in the world.',nav:'My capital is at 10.5°N, 67°W, close to the Caribbean coast. Angel Falls is in the south-east of my country.',custom:'Caracas has a tradition of roller skating to early morning church services in the days before Christmas.',fact:'Angel Falls in Venezuela is the world\'s tallest waterfall, at 979 m.'},
+{name:'Brazil',town:'Rio de Janeiro',at:[-43.17,-22.91],tz:'America/Sao_Paulo',icon:'🦜',elf:'I live in the biggest country in South America. The Amazon rainforest is here.',nav:'My coastal city is at 23°S, 43°W, just north of the Tropic of Capricorn. My country borders all but two others in South America.',custom:'It\'s summer here at Christmas. Rio has a giant Christmas tree that floats on a lagoon and lights up at night.',fact:'Brazil touches every country in South America except Chile and Ecuador.'},
+{name:'Peru',town:'Cusco',at:[-71.97,-13.53],tz:'America/Lima',icon:'🦙',elf:'My country is on the west side of South America. Llamas live in our high Andes mountains.',nav:'My city is at 13.5°S, 72°W and about 3,400 m up in the Andes. It was once the capital of the Inca Empire.',custom:'On December 24, Cusco\'s main square fills with a craft market called Santurantikuy. Hot chocolate and fruity panetón are treats all over Peru.',fact:'Cusco is about 3,400 m above sea level. The air is so thin that visitors can get out of breath on the stairs.'},
+{name:'Argentina',town:'Buenos Aires',at:[-58.38,-34.60],tz:'America/Argentina/Buenos_Aires',icon:'🎆',elf:'My country is in the south of South America, on the Atlantic side. Tango dancing comes from here.',nav:'My capital is at 34.6°S, 58°W, where a very wide river mouth opens into the South Atlantic. Uruguay is on the other side.',custom:'At midnight on Christmas Eve, fireworks pop and glowing paper lanterns called globos float into the sky.',fact:'Argentina stretches so far south that its tip is only about 1,000 km from Antarctica.'},
+{name:'Chile',town:'Santiago',at:[-70.67,-33.45],tz:'America/Santiago',icon:'🍰',elf:'I live in a long, skinny country in South America, squeezed between mountains and the Pacific Ocean.',nav:'My capital is at 33°S, 71°W. My country runs through about 38 degrees of latitude but is rarely more than 250 km wide.',custom:'Santa is called Viejito Pascuero here. People eat a fruity Christmas cake called pan de pascua.',fact:'Chile is about 4,300 km long, but less than 200 km wide on average.'}
+];
+
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const POLE = [0, 90], TRIP = 10, COLORS = ['#d42a3c', '#8a4fd0', '#17805a'];
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const shuffle = a => d3.shuffle(a.slice());
+const km = (a, b) => d3.geoDistance(a, b) * 6371;
+const num = n => Math.round(n).toLocaleString('en-US');
+/* round big distances so they read naturally */
+const about = n => num(n >= 1000 ? Math.round(n / 100) * 100 : Math.max(10, Math.round(n / 10) * 10));
+
+/* ---------- sleigh ---------- */
+const SLEIGH = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M46 34Q66 26 84 33" stroke="#ffd166" stroke-width="1.6"/>
+<path d="M4 53H44Q53 53 52 45" stroke="#ffd166" stroke-width="3"/><path d="M14 45v8M36 45v8" stroke="#ffd166" stroke-width="2.4"/>
+<path d="M5 23Q3 45 17 45H37Q49 45 50 31Q41 38 34 31Q18 35 14 23Z" fill="#d42a3c"/>
+<path d="M12 41Q28 46 44 40" stroke="#a81a2b" stroke-width="3"/>
+<path d="M9 25Q5 9 17 10Q27 11 23 29Z" fill="#8b5a2b"/>
+<path d="M24 32Q24 18 32 18Q41 19 40 33Z" fill="#e8394b"/><circle cx="33" cy="14" r="6" fill="#ffd9bd"/>
+<path d="M28 16Q33 28 39 16Q34 19 28 16Z" fill="#fff"/><path d="M27 11Q30 1 41 7L39 11Z" fill="#e8394b"/><path d="M27 11.500H39" stroke="#fff" stroke-width="3"/><circle cx="42" cy="7" r="2.400" fill="#fff"/>
+<path d="M82 40L77 51M87 40L90 51M99 39L96 50M102 38L110 47" stroke="#7a4a22" stroke-width="3"/>
+<path d="M80 34Q80 28 90 29L100 28L105 18Q108 13 113 16L118 20Q118 24 111 24L106 37Q104 42 92 41Q80 42 80 34Z" fill="#a4682f"/>
+<path d="M107 15Q101 10 103 3M104 9L98 6M110 14Q109 8 114 3M111 8L117 8" stroke="#f0d3a4" stroke-width="2"/>
+<circle cx="118" cy="20" r="2.600" fill="#ff3b4e"/><circle cx="111" cy="18.500" r="1" fill="#1b2a55"/></g>`;
+$('sleighArt').innerHTML = SLEIGH;
+const sleighImg = new Image();
+sleighImg.src = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 120 60">${SLEIGH}</svg>`);
+
+/* ---------- sound ---------- */
+let audio, soundOn = store.get('santa-sound', true);
+const showSound = () => { $('sound').textContent = soundOn ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', soundOn); };
+showSound();
+$('sound').onclick = () => { soundOn = !soundOn; store.set('santa-sound', soundOn); showSound(); if (soundOn) chime([76, 83]); else window.speechSynthesis?.cancel(); };
+function chime(notes, gap = .12) {
+  if (!soundOn) return;
+  try {
+    audio ??= new AudioContext(); audio.resume();
+    notes.forEach((n, i) => [1, 2.76].forEach((h, j) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * gap;
+      o.frequency.value = 440 * 2 ** ((n - 69) / 12) * h;
+      g.gain.setValueAtTime(j ? .025 : .1, t); g.gain.exponentialRampToValueAtTime(.0001, t + .8);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .85);
+    }));
+  } catch {}
+}
+
+/* ---------- snow ---------- */
+const sc = $('snow'), sx = sc.getContext('2d');
+let flakes = [];
+function sizeSnow() {
+  sc.width = sc.clientWidth; sc.height = sc.clientHeight;
+  flakes = d3.range(Math.min(110, sc.width / 9)).map(() => ({ x: Math.random() * sc.width, y: Math.random() * sc.height, r: 1 + Math.random() * 2.4, s: Math.random() * 6 }));
+  drawSnow(0);
+}
+function drawSnow(t) {
+  sx.clearRect(0, 0, sc.width, sc.height); sx.fillStyle = 'rgb(255 255 255 / .75)'; sx.beginPath();
+  for (const f of flakes) {
+    if (!calm) { f.y += f.r * .28; f.x += Math.sin(t / 1600 + f.s) * .25; if (f.y > sc.height) { f.y = -4; f.x = Math.random() * sc.width; } }
+    sx.moveTo(f.x + f.r, f.y); sx.arc(f.x, f.y, f.r, 0, 7);
+  }
+  sx.fill();
+}
+new ResizeObserver(sizeSnow).observe(sc);
+if (!calm) requestAnimationFrame(function tick(t) { drawSnow(t); requestAnimationFrame(tick); });
+
+/* ---------- globe ---------- */
+const gc = $('globe'), gx = gc.getContext('2d');
+const proj = d3.geoOrthographic().clipAngle(90).precision(.4).rotate([30, -35]);
+const path = d3.geoPath(proj, gx);
+const grid = d3.geoGraticule().step([15, 15])();
+const ring = lat => ({ type: 'LineString', coordinates: d3.range(-180, 181, 3).map(l => [l, lat]) });
+const LINES = [['Equator', 0], ['Tropic of Cancer', 23.44], ['Tropic of Capricorn', -23.44], ['Arctic Circle', 66.56]].map(([name, lat]) => ({ name, lat, geo: ring(lat) }));
+let size = 0, zoom = 1, countries = [], borders = null, rough = null, dirty = true;
+/* what is showing on the globe right now */
+let view = { picks: [], pin: null, answer: null, sleigh: null, trail: [] };
+
+const centre = () => { const r = proj.rotate(); return [-r[0], -r[1]]; };
+const facing = p => d3.geoDistance(p, centre()) < 1.5;
+function sizeGlobe() {
+  size = gc.clientWidth; if (!size) return;
+  const d = Math.min(devicePixelRatio || 1, 2);
+  gc.width = gc.height = size * d; gx.setTransform(d, 0, 0, d, 0, 0);
+  dirty = true;
+}
+function shape(o, fill, stroke, w = 1) {
+  gx.beginPath(); path(o);
+  if (fill) { gx.fillStyle = fill; gx.fill(); }
+  if (stroke) { gx.strokeStyle = stroke; gx.lineWidth = w; gx.stroke(); }
+}
+function label(text, x, y, font = '700 15px Grandstander, sans-serif', fill = '#1b2a55', halo = '#fff') {
+  gx.font = font; gx.textAlign = 'center'; gx.lineJoin = 'round';
+  gx.strokeStyle = halo; gx.lineWidth = 4; gx.strokeText(text, x, y); gx.fillStyle = fill; gx.fillText(text, x, y);
+}
+function pin(p, color, letter) {
+  if (!facing(p)) return;
+  const [x, y] = proj(p);
+  gx.fillStyle = 'rgb(15 44 120 / .35)'; gx.beginPath(); gx.ellipse(x + 3, y + 1, 8, 3, 0, 0, 7); gx.fill();
+  gx.fillStyle = color; gx.strokeStyle = '#fff'; gx.lineWidth = 2.5;
+  gx.beginPath(); gx.moveTo(x, y); gx.bezierCurveTo(x - 6, y - 12, x - 15, y - 16, x - 15, y - 27); gx.arc(x, y - 27, 15, Math.PI, 0); gx.bezierCurveTo(x + 15, y - 16, x + 6, y - 12, x, y); gx.closePath(); gx.fill(); gx.stroke();
+  gx.fillStyle = '#fff'; gx.textAlign = 'center';
+  if (letter) { gx.font = '700 17px Grandstander, sans-serif'; gx.fillText(letter, x, y - 21); }
+  else { gx.beginPath(); gx.arc(x, y - 27, 5, 0, 7); gx.fill(); }
+}
+/* quick = simpler shapes while the globe is moving, full detail once it rests */
+function draw(quick) {
+  const R = size / 2 - 8, c = size / 2;
+  proj.translate([c, c]).scale(R * zoom);
+  gx.clearRect(0, 0, size, size);
+  gx.save(); gx.beginPath(); gx.arc(c, c, R, 0, 7);
+  gx.fillStyle = '#2b6fd6'; gx.fill(); gx.clip();
+  const sea = gx.createRadialGradient(c - R * .35, c - R * .4, R * .1, c, c, R * 1.05);
+  sea.addColorStop(0, '#4c93f0'); sea.addColorStop(1, '#173f9e'); gx.fillStyle = sea; gx.fillRect(0, 0, size, size);
+  shape(grid, null, 'rgb(255 255 255 / .16)');
+  const map = quick && rough || { countries, borders }, outline = s => quick && s.rough || s.geo;
+  for (const f of map.countries) shape(f, '#eaf2ff');
+  if (map.borders) shape(map.borders, null, '#9fb9e8', .9);
+  for (const l of LINES) {
+    gx.setLineDash([5, 5]); shape(l.geo, null, l.lat ? 'rgb(35 86 200 / .5)' : 'rgb(212 42 60 / .75)', l.lat ? 1 : 1.6); gx.setLineDash([]);
+  }
+  view.picks.forEach(p => p.stop.geo && shape(outline(p.stop), p.color, '#fff', 1.5));
+  if (view.answer?.geo) shape(outline(view.answer), '#ffd166', '#c98a00', 1.6);
+  /* land and sea get shaded together so the globe looks round */
+  const sh = gx.createRadialGradient(c - R * .3, c - R * .35, R * .5, c, c, R);
+  sh.addColorStop(0, 'rgb(15 44 120 / 0)'); sh.addColorStop(1, 'rgb(15 44 120 / .42)'); gx.fillStyle = sh; gx.fillRect(0, 0, size, size);
+  const mid = centre()[0] - 34;
+  for (const l of LINES) { const p = [mid, l.lat]; if (facing(p)) { const [x, y] = proj(p); if ((!l.lat || size > 330) && Math.hypot(Math.abs(x - c) + l.name.length * 3.4, y - c) < R - 4) label(l.name, x, y - 5, '700 12px Nunito, sans-serif', l.lat ? '#2356c8' : '#b01c2e'); } }
+  if (view.trail.length > 1) { gx.setLineDash([2, 7]); gx.lineCap = 'round'; shape({ type: 'LineString', coordinates: view.trail }, null, '#d42a3c', 3.4); gx.setLineDash([]); gx.lineCap = 'butt'; }
+  if (view.pin && view.answer) { gx.setLineDash([7, 5]); shape({ type: 'LineString', coordinates: [view.pin, view.answer.at] }, null, '#8a4fd0', 3); gx.setLineDash([]); }
+  if (view.answer) {
+    if (facing(view.answer.at)) { const [x, y] = proj(view.answer.at); gx.fillStyle = '#d42a3c'; gx.strokeStyle = '#fff'; gx.lineWidth = 2; gx.beginPath(); gx.arc(x, y, 6, 0, 7); gx.fill(); gx.stroke(); label(view.answer.town, x, y + 24, '700 17px Grandstander, sans-serif'); }
+  }
+  gx.restore();
+  gx.strokeStyle = 'rgb(255 255 255 / .85)'; gx.lineWidth = 5; gx.beginPath(); gx.arc(c, c, R + 1, 0, 7); gx.stroke();
+  view.picks.forEach(p => pin(p.stop.at, p.color, p.letter));
+  if (view.pin) pin(view.pin, '#8a4fd0');
+  if (view.sleigh && facing(view.sleigh.at)) {
+    const [x, y] = proj(view.sleigh.at), w = Math.max(74, size * .17);
+    gx.save(); gx.translate(x, y - w * .3); if (view.sleigh.left) gx.scale(-1, 1);
+    if (sleighImg.complete) gx.drawImage(sleighImg, -w / 2, -w / 4, w, w / 2); gx.restore();
+  }
+}
+let rest = 0;
+requestAnimationFrame(function loop(t) {
+  if (size && dirty) { dirty = false; draw(true); rest = t + 150; }
+  else if (size && rest && t > rest) { rest = 0; draw(false); }
+  requestAnimationFrame(loop);
+});
+new ResizeObserver(sizeGlobe).observe(gc);
+sleighImg.onload = () => dirty = true;
+document.fonts?.ready.then(() => dirty = true);
+
+/* run fn(0..1) over ms; only one globe animation at a time */
+let run = 0;
+function animate(ms, fn, done) {
+  const id = ++run;
+  if (calm) { fn(1); dirty = true; done?.(); return; }
+  const t0 = performance.now();
+  requestAnimationFrame(function f() {
+    if (id !== run) return;
+    const t = Math.min(1, (performance.now() - t0) / ms); fn(d3.easeCubicInOut(t)); dirty = true;
+    if (t < 1) requestAnimationFrame(f); else done?.();
+  });
+}
+function turnTo(p, z = 1, ms = 1100, done) {
+  const go = d3.geoInterpolate(centre(), p), z0 = zoom;
+  animate(ms, t => { const q = go(t); proj.rotate([-q[0], -q[1]]); zoom = z0 + (z - z0) * t; }, done);
+}
+function flyTo(from, stop, done) {
+  const go = d3.geoInterpolate(from, stop.at), c0 = centre(), z0 = zoom;
+  const far = km(from, stop.at), join = d3.geoInterpolate(c0, from);
+  view.trail = [];
+  turnToThen();
+  function turnToThen() {
+    animate(d3.geoDistance(c0, from) > .15 ? 700 : 1, t => { const q = join(t); proj.rotate([-q[0], -q[1]]); zoom = z0 + (1 - z0) * t; view.sleigh = { at: from }; }, () =>
+      animate(1200 + far / 9, t => {
+        const p = go(t), ahead = go(Math.min(1, t + .02));
+        proj.rotate([-p[0], -p[1]]);
+        const dl = ((ahead[0] - p[0] + 540) % 360) - 180;
+        view.sleigh = { at: p, left: Math.abs(dl) < 1e-6 ? view.sleigh?.left : dl < 0 };
+        view.trail = d3.range(0, 41).map(i => go(t * i / 40));
+      }, done));
+  }
+}
+
+const drags = new Map(); let moved = 0, pinch = 0;
+const local = e => { const b = gc.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+function spot(xy) {
+  const c = size / 2; if (Math.hypot(xy[0] - c, xy[1] - c) > size / 2 - 8) return null;
+  const p = proj.invert(xy); return p && p.every(Number.isFinite) ? p : null;
+}
+const coords = p => `${Math.abs(p[1]).toFixed(1)}°${p[1] < 0 ? 'S' : 'N'}, ${Math.abs(p[0]).toFixed(1)}°${p[0] < 0 ? 'W' : 'E'}`;
+function spin(dx, dy) {
+  const k = 57.3 / (size / 2 * zoom), r = proj.rotate();
+  proj.rotate([r[0] + dx * k, Math.max(-90, Math.min(90, r[1] - dy * k))]); dirty = true;
+}
+const setZoom = z => { zoom = Math.max(1, Math.min(6, z)); dirty = true; };
+gc.addEventListener('pointerdown', e => { if (busy) return; run++; gc.setPointerCapture(e.pointerId); drags.set(e.pointerId, local(e)); if (drags.size === 1) moved = 0; pinch = 0; });
+gc.addEventListener('pointermove', e => {
+  const at = local(e), was = drags.get(e.pointerId);
+  if (was && !busy) {
+    drags.set(e.pointerId, at);
+    if (drags.size === 1) { moved += Math.hypot(at[0] - was[0], at[1] - was[1]); if (moved > 6) spin(at[0] - was[0], at[1] - was[1]); }
+    else { moved = 99; const [a, b] = [...drags.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) setZoom(zoom * d / pinch); pinch = d; }
+  }
+  if (game?.asking && game.level === 'nav' && !view.pin) { const p = spot(at); $('readout').textContent = p ? coords(p) : ' '; }
+});
+const lift = e => { const had = drags.delete(e.pointerId); pinch = 0; if (had && e.type === 'pointerup' && moved <= 6) tap(local(e)); };
+gc.addEventListener('pointerup', lift); gc.addEventListener('pointercancel', lift);
+gc.addEventListener('wheel', e => { e.preventDefault(); if (!busy) { run++; setZoom(zoom * Math.exp(-e.deltaY / 500)); } }, { passive: false });
+$('zin').onclick = () => { if (!busy) { run++; setZoom(zoom * 1.4); } };
+$('zout').onclick = () => { if (!busy) { run++; setZoom(zoom / 1.4); } };
+gc.addEventListener('keydown', e => {
+  if (busy) return;
+  const k = { ArrowLeft: [30, 0], ArrowRight: [-30, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] }[e.key];
+  if (k) { run++; spin(...k); if (game?.level === 'nav') $('readout').textContent = 'Centre: ' + coords(centre()); }
+  else if (e.key === '+' || e.key === '=') setZoom(zoom * 1.3);
+  else if (e.key === '-') setZoom(zoom / 1.3);
+  else if (e.key === 'Enter' || e.key === ' ') tap([size / 2, size / 2]);
+  else return;
+  e.preventDefault();
+});
+function tap(xy) {
+  if (busy || !game?.asking) return;
+  const p = spot(xy); if (!p) return;
+  if (game.level === 'elf') {
+    let hit = view.picks.find(k => { const q = proj(k.stop.at); return facing(k.stop.at) && Math.hypot(q[0] - xy[0], q[1] - 20 - xy[1]) < 26; });
+    hit ??= view.picks.find(k => k.stop.geo && d3.geoContains(k.stop.geo, p));
+    if (hit) choose(hit);
+  } else {
+    view.pin = p; dirty = true; $('readout').textContent = 'Your pin: ' + coords(p);
+    const b = $('deliver'); if (b) b.disabled = false;
+  }
+}
+
+/* ---------- the trip ---------- */
+let game = null, busy = false;
+const panel = $('panel');
+const got = new Set(store.get('santa-stamps', []));
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+/* on phones, bring the globe and letter back into view together */
+function toStage() {
+  const top = document.querySelector('.stage').getBoundingClientRect().top;
+  if (top < 0) scrollBy({ top: top - 6, behavior: calm ? 'auto' : 'smooth' });
+}
+function show(...kids) {
+  window.speechSynthesis?.cancel(); panel.replaceChildren(...kids);
+  const h = panel.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  toStage();
+}
+function reader(text) {
+  if (!('speechSynthesis' in window)) return '';
+  return el('button', { className: 'listen', type: 'button', textContent: 'Read it to me', onclick() {
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = .92; speechSynthesis.speak(u);
+  } });
+}
+const WINDS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+/* direction as it looks on an ordinary map, so hints never send kids over the pole */
+function mapWind(a, b) {
+  const dl = ((b[0] - a[0] + 540) % 360) - 180, x = dl * Math.cos((a[1] + b[1]) / 2 * Math.PI / 180);
+  return WINDS[Math.round(((Math.atan2(x, b[1] - a[1]) * 180 / Math.PI + 360) % 360) / 45) % 8];
+}
+function wind(a, b) {
+  const r = Math.PI / 180, dl = (b[0] - a[0]) * r, p = a[1] * r, q = b[1] * r;
+  const d = Math.atan2(Math.sin(dl) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(dl)) / r;
+  return WINDS[Math.round(((d + 360) % 360) / 45) % 8];
+}
+
+function home() {
+  document.body.dataset.at = 'home'; game = null; view = { picks: [], pin: null, answer: null, sleigh: { at: [-15, 62] }, trail: [] }; dirty = true;
+  $('readout').textContent = 'Drag to spin the globe';
+  const lv = (id, name, text) => el('button', { className: 'level', type: 'button', onclick: () => start(id) }, el('b', { textContent: name }), text);
+  const who = el('select', { id: 'helpers' }, ...[1, 2, 3, 4].map(n => el('option', { value: n, textContent: n === 1 ? 'Just me' : `${n} taking turns` })));
+  who.value = store.get('santa-helpers', 1);
+  who.onchange = () => store.set('santa-helpers', +who.value);
+  show(
+    el('h2', { textContent: "The wind blew the addresses off Santa's list!" }),
+    el('p', { textContent: "Read each letter, find the place on the globe, and help the presents get there. You'll earn a stamp at every stop." }),
+    el('div', { className: 'levels' },
+      lv('elf', 'Little Elf', 'Pick from three places. Good for kids.'),
+      lv('nav', 'Head Navigator', 'Drop a pin. Trickier, for map people.')),
+    el('div', { className: 'field' }, el('label', { htmlFor: 'helpers', textContent: "Who's helping?" }), who),
+    el('a', { className: 'norad', href: 'https://www.noradsanta.org/', target: '_blank', rel: 'noopener', textContent: 'Track Santa live with NORAD' }));
+}
+function start(level) {
+  const fresh = shuffle(STOPS.filter(s => !got.has(s.town))), seen = shuffle(STOPS.filter(s => got.has(s.town)));
+  game = { level, stops: shuffle([...fresh, ...seen].slice(0, TRIP)), i: 0, miss: [], helpers: +$('helpers').value };
+  $('trip').hidden = true; chime([72, 76, 79, 84]); ask();
+}
+function ask() {
+  const s = game.stops[game.i], elf = game.level === 'elf';
+  Object.assign(game, { asking: true, tries: 0 }); document.body.dataset.at = game.level;
+  view.pin = view.answer = view.sleigh = null; view.picks = []; view.trail = [];
+  const clue = elf ? s.elf : s.nav;
+  const turn = game.helpers > 1 ? `. Helper ${game.i % game.helpers + 1}, your turn!` : '';
+  const kids = [
+    el('div', { className: 'bar' }, el('p', { className: 'step', textContent: `Letter ${game.i + 1} of ${game.stops.length}${turn}` })),
+    elf ? el('div', { className: 'stamp-corner', textContent: s.icon, ariaHidden: 'true' }) : '',
+    el('h2', { textContent: 'Dear Santa,' }), el('p', { className: 'clue', textContent: clue }),
+    el('p', { className: 'note', id: 'note' })
+  ];
+  const listen = text => kids[0].append(reader(text));
+  if (elf) {
+    /* wrong answers come from nearby enough that all three fit on one side of the globe */
+    const near = shuffle(STOPS.filter(o => o !== s && d3.geoDistance(o.at, s.at) > .2 && d3.geoDistance(o.at, s.at) < 1.1));
+    const others = []; for (const o of near) if (others.length < 2 && others.every(p => d3.geoDistance(p.at, o.at) > .2)) others.push(o);
+    view.picks = shuffle([s, ...others]).map((stop, i) => ({ stop, color: COLORS[i], letter: 'ABC'[i] }));
+    const box = el('div', { className: 'choices' }, ...view.picks.map(k => {
+      const chip = el('i', { textContent: k.letter }); chip.style.background = k.color;
+      return k.button = el('button', { className: 'choice', type: 'button', onclick: () => choose(k) }, chip, k.stop.name);
+    }));
+    kids.push(box); listen(`Dear Santa. ${clue} Can you find me? Is it ${view.picks.map(k => k.stop.name).join(', or ')}?`);
+    const mid = d3.geoCentroid({ type: 'MultiPoint', coordinates: view.picks.map(k => k.stop.at) });
+    turnTo(mid, Math.max(1, Math.min(2, .62 / Math.sin(Math.min(1.5, d3.max(view.picks, k => d3.geoDistance(mid, k.stop.at)))))));
+    $('readout').textContent = 'Tap a place on the globe or in the letter';
+  } else {
+    kids.push(el('div', { className: 'row' }, el('button', { className: 'go', id: 'deliver', type: 'button', disabled: true, textContent: 'Deliver to my pin', onclick: deliver })));
+    listen(`Dear Santa. ${clue}`);
+    $('readout').textContent = 'Tap the globe to drop a pin';
+  }
+  dirty = true; show(...kids);
+}
+function choose(k) {
+  if (busy || !game.asking) return;
+  const s = game.stops[game.i]; game.tries++;
+  if (k.stop === s) return arrive(game.tries === 1 ? 'You found it!' : 'You got there!');
+  k.button.disabled = true; view.picks = view.picks.filter(p => p !== k); dirty = true; chime([67, 64]);
+  $('note').textContent = `Good try! That's ${k.stop.name}. Look further ${mapWind(k.stop.at, s.at)}.`;
+}
+function deliver() {
+  if (busy || !view.pin) return;
+  const s = game.stops[game.i], d = km(view.pin, s.at), inside = s.geo && d3.geoContains(s.geo, view.pin);
+  if (!game.tries++) game.miss.push(d);
+  if (inside || d < 300) return arrive('Special delivery!', d);
+  if (game.tries < 2) {
+    chime([67, 64]);
+    $('note').textContent = `Not quite. Santa's compass says to go about ${about(d)} km ${wind(view.pin, s.at)}. Have another go!`;
+    view.pin = null; dirty = true; $('deliver').disabled = true; $('readout').textContent = 'Tap the globe to drop a new pin';
+  } else arrive('That was a tricky one!', d);
+}
+function arrive(cheer, off) {
+  const s = game.stops[game.i], from = game.i ? game.stops[game.i - 1].at : POLE;
+  busy = true; game.asking = false; view.picks = [];
+  panel.querySelectorAll('button').forEach(b => b.disabled = true);
+  toStage(); $('readout').textContent = 'Up, up and away!'; chime([79, 84, 79, 84, 88], .1);
+  flyTo(from, s, () => {
+    busy = false; view.answer = s; view.sleigh = { ...view.sleigh, at: s.at }; dirty = true;
+    got.add(s.town); store.set('santa-stamps', [...got]); passport();
+    chime([72, 76, 79, 84, 88, 91], .09); postcard(cheer, off);
+  });
+}
+function postcard(cheer, off) {
+  const s = game.stops[game.i], last = game.i === game.stops.length - 1;
+  const time = new Date().toLocaleString('en-US', { timeZone: s.tz, weekday: 'long', hour: 'numeric', minute: '2-digit' });
+  const flown = km(game.i ? game.stops[game.i - 1].at : POLE, s.at);
+  $('readout').textContent = `${s.town}, ${s.name}: ${coords(s.at)}`;
+  const li = (h, t) => el('li', {}, el('b', { textContent: h }), t);
+  show(
+    el('div', { className: 'bar' }, el('p', { className: 'step', textContent: cheer }), reader(`${cheer} This is ${s.town}, ${s.name}. ${s.custom} ${s.fact}`)),
+    el('div', { className: 'stamp-corner', textContent: s.icon, ariaHidden: 'true' }),
+    el('h2', { textContent: `${s.town}, ${s.name}` }),
+    off === undefined ? '' : el('p', { textContent: `Your pin was ${about(off)} km from ${s.town}.` }),
+    el('ul', { className: 'facts' }, li('Holiday time', s.custom), li('Map fact', s.fact),
+      li('Right now', `It's ${time} there. Santa flew ${about(flown)} km to get here.`)),
+    el('div', { className: 'row' },
+      el('button', { className: 'go', type: 'button', textContent: last ? 'See my whole trip' : 'Next letter', onclick: last ? finish : () => { game.i++; ask(); } })));
+}
+
+/* ---------- end of the trip ---------- */
+const flat = $('flat'), fx = flat.getContext('2d');
+let route = [], best = [], smart = false;
+const length = r => d3.sum(d3.pairs([POLE, ...r.map(s => s.at), POLE]), ([a, b]) => km(a, b));
+function shorten(stops) {
+  let r = [], left = stops.slice(), at = POLE;
+  while (left.length) { const n = d3.least(left, s => km(at, s.at)); r.push(n); left.splice(left.indexOf(n), 1); at = n.at; }
+  if (length(stops) < length(r)) r = stops.slice();
+  for (let better = true; better;) {
+    better = false;
+    for (let i = 0; i < r.length - 1; i++) for (let j = i + 1; j < r.length; j++) {
+      const t = [...r.slice(0, i), ...r.slice(i, j + 1).reverse(), ...r.slice(j + 1)];
+      if (length(t) < length(r) - 1) { r = t; better = true; }
+    }
+  }
+  return r;
+}
+function drawFlat() {
+  if ($('trip').hidden || !flat.clientWidth) return;
+  const W = flat.clientWidth, H = W / 2, d = Math.max(2, 1800 / W), f = Math.max(12, W / 75);
+  flat.width = W * d; flat.height = H * d; fx.setTransform(d, 0, 0, d, 0, 0);
+  const p = d3.geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'Sphere' }), g = d3.geoPath(p, fx), r = smart ? best : route;
+  fx.fillStyle = '#1d4fbd'; fx.fillRect(0, 0, W, H);
+  const put = (o, fill, stroke, w = 1) => { fx.beginPath(); g(o); if (fill) { fx.fillStyle = fill; fx.fill(); } if (stroke) { fx.strokeStyle = stroke; fx.lineWidth = w; fx.stroke(); } };
+  put({ type: 'Sphere' }, '#3b7fe0'); put(grid, null, 'rgb(255 255 255 / .15)');
+  countries.forEach(c => put(c, '#eaf2ff')); put(borders, null, '#9fb9e8', .7);
+  r.forEach(s => s.geo && put(s.geo, '#ffd166', '#c98a00'));
+  fx.setLineDash([2, 5]); fx.lineCap = 'round';
+  put({ type: 'LineString', coordinates: [POLE, ...r.map(s => s.at), POLE] }, null, smart ? '#17805a' : '#d42a3c', Math.max(2, W / 420)); fx.setLineDash([]);
+  r.forEach((s, i) => {
+    const [x, y] = p(s.at); fx.fillStyle = smart ? '#17805a' : '#d42a3c'; fx.strokeStyle = '#fff'; fx.lineWidth = 1.5;
+    fx.beginPath(); fx.arc(x, y, f * .72, 0, 7); fx.fill(); fx.stroke();
+    fx.fillStyle = '#fff'; fx.font = `800 ${f * .85}px Nunito, sans-serif`; fx.textAlign = 'center'; fx.textBaseline = 'middle'; fx.fillText(i + 1, x, y + .5);
+  });
+}
+new ResizeObserver(drawFlat).observe(flat);
+function finish() {
+  route = game.stops; best = shorten(route); smart = false; $('trip').hidden = false;
+  const a = length(route), b = length(best), sum = (v, t) => el('div', {}, el('b', { textContent: v }), t);
+  $('tripText').textContent = `Every present got there! Santa left the North Pole, stopped in ${route.map(s => s.town).join(', ')}, then flew home for a nap.`;
+  $('sums').replaceChildren(sum(`${about(a)} km`, 'flown by the sleigh'), sum(`${(a / 40075).toFixed(1)} times`, 'the distance around Earth'), sum(`${about(b)} km`, 'if we had planned a shorter route'),
+    ...(game.miss.length ? [sum(`${about(d3.median(game.miss))} km`, 'typical distance of your first pins')] : []));
+  smartLabel(); home(); drawFlat();
+  $('trip').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); $('trip').focus({ preventScroll: true });
+  chime([72, 76, 79, 84, 79, 84, 88, 91, 96], .11);
+}
+const smartLabel = () => { $('smart').textContent = smart ? 'Show our route' : 'Show a shorter route'; $('smart').setAttribute('aria-pressed', smart); };
+$('smart').onclick = () => { smart = !smart; smartLabel(); drawFlat(); };
+$('again').onclick = () => { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); panel.querySelector('.level')?.focus({ preventScroll: true }); };
+$('print').onclick = () => print();
+$('save').onclick = () => flat.toBlob(b => { const u = URL.createObjectURL(b); el('a', { href: u, download: 'santa-trip.png' }).click(); setTimeout(() => URL.revokeObjectURL(u), 5000); });
+
+function passport() {
+  const n = STOPS.filter(s => got.has(s.town)).length;
+  $('passText').textContent = n === STOPS.length ? `All ${n} stamps! Santa says you can navigate any time.` : n ? `${n} of ${STOPS.length} stamps so far. They stay here for your next trip.` : `There are ${STOPS.length} stamps to collect, one for every place you help Santa find.`;
+  $('stamps').replaceChildren(...STOPS.map((s, i) => {
+    if (!got.has(s.town)) return el('li', { ariaLabel: 'Not found yet' }, el('span', { textContent: '?' }));
+    const li = el('li', { className: 'got' }, el('span', { textContent: s.icon, ariaHidden: 'true' }), s.town);
+    li.style.setProperty('--c', ['#c22334', '#1f4fb8', '#14704f', '#7a41bd'][i % 4]); li.style.setProperty('--r', (i * 7 % 5 - 2) + 'deg'); return li;
+  }));
+}
+
+passport();
+/* Country shapes are Natural Earth: 1:110m to start fast, then 1:50m for detail. */
+async function loadMap(scale) {
+  const r = await fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-${scale}.json`);
+  if (!r.ok) throw Error(r.status);
+  const w = await r.json(), all = w.objects.countries, find = n => all.geometries.find(g => g.properties.name === n);
+  /* Natural Earth draws Crimea with Russia; the UN recognises it as part of Ukraine. */
+  const ru = find('Russia'), ua = find('Ukraine');
+  const at = ru.arcs.findIndex(arcs => d3.geoContains(topojson.feature(w, { type: 'Polygon', arcs }), [34.2, 45.3]));
+  if (at >= 0) { ua.arcs = [...(ua.type === 'Polygon' ? [ua.arcs] : ua.arcs), ...ru.arcs.splice(at, 1)]; ua.type = 'MultiPolygon'; }
+  return { countries: topojson.feature(w, all).features, borders: topojson.mesh(w, all, (a, b) => a !== b) };
+}
+const useMap = (m, key) => { ({ countries, borders } = m); for (const s of STOPS) s[key] = m.countries.find(c => c.properties.name === (s.map || s.name)); };
+loadMap('110m').then(m => {
+  useMap(m, 'geo'); home();
+  loadMap('50m').then(fine => { STOPS.forEach(s => s.rough = s.geo); rough = m; useMap(fine, 'geo'); dirty = true; drawFlat(); }).catch(() => {});
+}).catch(() => { panel.lastElementChild.textContent = "The globe couldn't load. Check your internet connection, then refresh the page."; });
+}
+</script>
 </body>
 </html>
