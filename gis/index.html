@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<meta name="description" content="A self-led course for GIS people: query open data with SQL, publish a map, then run your own GIS stack on a mini rack.">
+<meta property="og:title" content="Learn modern GIS, one coffee map at a time">
+<meta property="og:description" content="A self-led course for GIS people: query open data with SQL, publish a map, then run your own GIS stack on a mini rack.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<title>Learn modern GIS, one coffee map at a time | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gis.css">
+</head>
+<body>
+<header class="head"><div class="wrap wide">
+  <nav class="bar" aria-label="Site"><a href="../">gis.coffee</a><a href="sql/">SQL kitchen</a></nav>
+  <h1>Learn modern GIS, one coffee map at a time</h1>
+  <p class="lede">You'll build one thing: a map of every coffee shop in your town. First on your laptop, then on a tiny server rack you own.</p>
+  <div class="btns"><a class="btn" href="sql/">Write SQL right now</a><a class="btn line" href="learn/">Start the course</a></div>
+</div></header>
+<main class="wrap wide">
+
+<section>
+<h2>What changed in GIS, in one query</h2>
+<p>There's a free, open dataset of <strong>99 million places</strong> on Earth. It's 13 GB. We asked it for Seattle's coffee shops from a laptop, without downloading the file, making an account or running a server.</p>
+<figure class="proof">
+  <div class="cups" id="cups" role="img" aria-label="Only 10 of 8,192 chunks of the file were read"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figcaption>Each dot is about 32 chunks of the file. The query opened 10 chunks out of 8,192, read 14.5 MB, and finished in under four seconds.</figcaption>
+</figure>
+<p>That trick is a big part of what people mean by modern GIS. <a href="range-requests/">See how it works</a>, or get your hands on it below.</p>
+</section>
+
+<h2>Two tracks, one map</h2>
+<p>Do them in order. The rack is more fun once you have something to put on it.</p>
+<div class="tracks">
+  <a class="tk" href="learn/"><h3>1. The laptop track</h3><p>Pull open data, ask it good questions, and publish a real web map. Free tools, about a page of code.</p><span class="btn">Open the course</span><small data-track="learn" data-of="8">8 stops</small></a>
+  <a class="tk rackcard" href="rack/"><h3>2. The mini rack track</h3><p>Build a 10-inch homelab in the style of Jeff Geerling and run PostGIS, a tile server and your map on it.</p><span class="btn">See the rack</span><small data-track="rack" data-of="9">9 stops</small></a>
+</div>
+
+<h2>The SQL kitchen</h2>
+<p>Eight orders, real spatial SQL, instant answers on a map. It runs inside this page, so it works on your phone in a waiting room.</p>
+<div class="btns"><a class="btn" href="sql/">Open the kitchen</a></div>
+
+<h2>Short reads</h2>
+<ul class="reads">
+  <li><a href="modern-gis/"><b>You already know most of this</b><span>What “modern GIS” means, translated from ArcGIS. Plus when to stay put.</span></a></li>
+  <li><a href="range-requests/"><b>The file that answers questions</b><span>How to read 14 MB of a 13 GB file, with a map you can poke.</span></a></li>
+  <li><a href="degrees/"><b>A degree is not a distance</b><span>How a shop 98 metres away beat one 96 metres away.</span></a></li>
+  <li><a href="omakase/"><b>Omakase GIS</b><span>What map people can steal from DHH, ThePrimeagen and TJ DeVries.</span></a></li>
+</ul>
+
+<h2>Whose ideas are these?</h2>
+<p>The order of the course follows <a href="https://forrest.nyc/the-complete-modern-gis-roadmap/">Matt Forrest's modern GIS roadmap</a>: get the data right, then analyze, then deliver. The working style borrows from <a href="https://rubyonrails.org/doctrine">DHH</a>: few tools, sensible defaults, no build step, and a machine you own. The rack is inspired by <a href="https://mini-rack.jeffgeerling.com">Jeff Geerling's Project MINI RACK</a>.</p>
+<p class="fine">None of them made, reviewed or endorsed this site, and borrowing a work habit isn't agreeing with everything someone says. Commands were checked in December 2026. Each track says exactly what was run and what wasn't.</p>
+<style>
+.proof{margin:20px 0 0}.cups{display:grid;grid-template-columns:repeat(32,1fr);gap:clamp(2px,.6vw,5px)}.cups i{aspect-ratio:1;border-radius:50%;background:var(--line)}.cups i.on{background:#b4560a;transform:scale(1.5)}
+figcaption{margin-top:12px;font-size:15px;color:var(--soft)}
+.tracks{display:grid;gap:14px;margin-top:18px}.tk{display:grid;align-content:start;justify-items:start;gap:10px;padding:20px;border:2px solid var(--bean);border-radius:10px;background:var(--cream);color:var(--bean);text-decoration:none}
+.tk h3{margin:0;font:400 22px/1.15 var(--display)}.tk p{margin:0}.tk small{font-size:15px;font-weight:700;color:var(--soft)}.rackcard{background:#d9f3ef}
+.reads{list-style:none;padding:0}.reads li{margin:0;border-top:1px solid var(--line)}.reads a{display:block;padding:14px 0;color:var(--bean);text-decoration:none}.reads b{display:block;font-size:20px;line-height:1.25;color:var(--deep-teal);text-decoration:underline;text-underline-offset:3px}.reads a:hover b{color:var(--rust)}
+main>section:first-child h2{margin-top:36px}main{padding-bottom:50px!important}main p{max-width:42em}
+@media(min-width:720px){.tracks,.reads{grid-template-columns:1fr 1fr}.reads{display:grid;column-gap:32px}.cups{grid-template-columns:repeat(64,1fr);max-width:900px}}
+</style>
+</main>
+<script src="gis.js"></script>
+</body>
+</html>

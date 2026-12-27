@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<meta name="description" content="What GIS people can learn from DHH, ThePrimeagen and TJ DeVries about tools, defaults and craft.">
+<meta property="og:title" content="Omakase GIS">
+<meta property="og:description" content="What GIS people can learn from DHH, ThePrimeagen and TJ DeVries about tools, defaults and craft.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<title>Omakase GIS | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../gis.css">
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a href="../../">gis.coffee</a><a href="../">All lessons</a><a href="../sql/">SQL kitchen</a></nav>
+  <h1>Omakase GIS</h1>
+  <p class="lede">Omakase means “I'll leave it up to you”. You sit down, and the chef decides. It's a surprisingly good way to choose software.</p>
+</div></header>
+<main class="wrap">
+
+<p style="margin-top:32px">Modern GIS has a menu problem. There are dozens of formats, engines and map libraries, and every blog post adds one. You could spend a year comparing and never make a map.</p>
+<p>Programmers have the same problem, and three well-known ones have strong opinions about it. <strong>DHH</strong> created Ruby on Rails and Omarchy, a ready-made Linux desktop. <strong>ThePrimeagen</strong> streams and teaches programming, and joined Omarchy's core team in September 2026. <strong>TJ DeVries</strong> helps build the Neovim editor and spoke at Omarchy's first conference. Here's what carries over to maps.</p>
+<h2>1. Let someone set the menu</h2>
+<p>Rails is built on the idea that <a href="https://rubyonrails.org/doctrine">a good set of defaults beats endless choice</a>. So here's the set menu for this site. No substitutions until you've finished your plate:</p>
+<ul><li><strong>DuckDB</strong> for questions</li><li><strong>PostGIS</strong> for data people share and edit</li><li><strong>QGIS or ArcGIS Pro</strong> for looking and for cartography</li><li><strong>MapLibre</strong> for the web</li><li><strong>Git</strong> for remembering</li></ul>
+<h2>2. Skip the build</h2>
+<blockquote>“It's not to build at all.”<footer>DHH, on <a href="https://world.hey.com/dhh/you-can-t-get-faster-than-no-build-7a44131c">the fastest way to build</a></footer></blockquote>
+<p>Modern browsers can run code as you wrote it. So your web map can be one HTML file you can still open and understand in five years. <a href="../learn/#learn-6">Ours is</a>, and so is every page here.</p>
+<h2>3. One big pot before many small ones</h2>
+<p>DHH's phrase is the “majestic monolith”: keep it in one piece until you have a real reason to split it. For GIS, that's one PostGIS database. It stores, analyzes and feeds your tiles. You can go a very long way before you need anything with the word “cluster” in it.</p>
+<h2>4. Own a machine</h2>
+<p>DHH's company moved out of the cloud and <a href="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd">expects to save over ten million dollars</a> in five years. You won't. But a small server you own teaches you things a cloud console hides: ports, disks, backups and why it's always DNS. That's the case for <a href="../rack/">the mini rack</a>.</p>
+<h2>5. Learn your instrument</h2>
+<blockquote>“I use Neovim because I love the instrument I play.”<footer>ThePrimeagen, <a href="https://lexfridman.com/theprimeagen-transcript/">on Lex Fridman's podcast</a></footer></blockquote>
+<p>It's not about Neovim. It's about being good at the thing under your hands all day. If that's ArcGIS Pro, learn its keyboard shortcuts this week. Speed isn't the point. Not losing your train of thought is.</p>
+<h2>6. Read every line you run</h2>
+<p>TJ DeVries talks about a <a href="https://www.youtube.com/watch?v=QMVIJhC9Veg">“Personalized Development Environment”</a>: tools you've shaped until they fit you. The popular starter setup <a href="https://github.com/nvim-lua/kickstart.nvim">kickstart.nvim</a> works the same way. It's small on purpose, so you can read all of it.</p>
+<p>That's why the script in the laptop track is about 30 lines and explained. If you can't say what a line does, it isn't yours yet.</p>
+<h2>7. Let AI help, but keep the palate</h2>
+<p>They don't all agree here, which is useful. DHH now <a href="https://newsletter.pragmaticengineer.com/p/dhhs-new-way-of-writing-code">works with AI agents first</a> and reviews what they write. ThePrimeagen has worried aloud that shortcuts trade knowledge for speed. For maps, a fair rule is: <strong>let AI write the SQL, but you check the dots.</strong> It'll happily measure in degrees and never notice.</p>
+<h2>Where Matt Forrest fits in</h2>
+<p>Good habits need a direction. Forrest's <a href="https://forrest.nyc/the-complete-modern-gis-roadmap/">roadmap</a> gives one: “the data infrastructure is the center of geospatial data”. Data first, analysis second, delivery third. The programmers tell you <em>how</em> to work. Forrest tells you <em>what on</em>.</p>
+<div class="note"><b>Your order, chef:</b> small menu, one pot, read every line, look at the dots. Now go make something.</div>
+<nav class="next btns" aria-label="Next"><a class="btn" href="../learn/">Start the laptop track</a><a class="btn line" href="../rack/">Build the rack</a></nav>
+</main>
+<script src="../gis.js"></script>
+</body>
+</html>

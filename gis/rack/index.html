@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<meta name="description" content="Build a 10-inch mini rack in the style of Jeff Geerling and run PostGIS, Martin and GeoServer on it to learn GIS.">
+<meta property="og:title" content="The mini rack track">
+<meta property="og:description" content="Build a 10-inch mini rack in the style of Jeff Geerling and run PostGIS, Martin and GeoServer on it to learn GIS.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<title>The mini rack track | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../gis.css">
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a href="../../">gis.coffee</a><a href="../">All lessons</a><a href="../sql/">SQL kitchen</a></nav>
+  <h1>Build a tiny GIS server rack</h1>
+  <p class="lede">A real GIS stack in a box the size of a toaster oven, on your desk, that you're allowed to break. Inspired by Jeff Geerling's <a href="https://mini-rack.jeffgeerling.com">Project MINI RACK</a>.</p>
+  <div class="btns"><a class="btn" href="#rack-1">Start for $0</a></div>
+</div></header>
+<main class="wrap">
+
+<h2>What you'll have at the end</h2>
+<p>Your coffee map in your own PostGIS database, served as live tiles by your own server, editable from QGIS on your laptop. And a backup you've actually tested.</p>
+<svg viewBox="0 0 340 128" role="img" aria-label="QGIS and your web map on the laptop talk through a private tunnel to Martin and PostGIS on the rack" style="width:100%;max-width:560px;margin-top:18px;display:block" font-size="13" font-weight="700" fill="#2a1710"><rect x="1.500" y="1.500" width="112" height="125" rx="8" fill="#fff1d6" stroke="#2a1710" stroke-width="2"/><text x="12" y="20">Your laptop</text><rect x="12" y="32" width="90" height="36" rx="5" fill="#fff"/><text x="22" y="55">Web map</text><rect x="12" y="78" width="90" height="36" rx="5" fill="#fff"/><text x="22" y="101">QGIS</text><rect x="178" y="1.500" width="160" height="125" rx="8" fill="#d9f3ef" stroke="#2a1710" stroke-width="2"/><text x="190" y="20">Your rack</text><rect x="190" y="32" width="58" height="36" rx="5" fill="#fff"/><text x="198" y="55">Martin</text><rect x="268" y="50" width="62" height="46" rx="5" fill="#ffb43a"/><text x="273" y="78">PostGIS</text><g stroke="#b4560a" stroke-width="3" fill="none" stroke-linecap="round"><path d="M104 50h82M250 54l16 9M104 96h162"/></g><text x="121" y="42" font-size="11">tiles</text><text x="118" y="89" font-size="11">points</text></svg>
+<h2>The route</h2>
+<p>It helps to have done at least stops 1 and 2 of the <a href="../learn/">laptop track</a>, so there's coffee to pour.</p>
+<ol class="toc"><li data-step="rack-1"><a href="#rack-1"><i>1</i>Start with the computer in your closet</a></li><li data-step="rack-2"><a href="#rack-2"><i>2</i>Choose parts that fit</a></li><li data-step="rack-3"><a href="#rack-3"><i>3</i>Rack it up</a></li><li data-step="rack-4"><a href="#rack-4"><i>4</i>Give it a quiet operating system</a></li><li data-step="rack-5"><a href="#rack-5"><i>5</i>Start the whole stack with one file</a></li><li data-step="rack-6"><a href="#rack-6"><i>6</i>Move your coffee in</a></li><li data-step="rack-7"><a href="#rack-7"><i>7</i>See it from everywhere</a></li><li data-step="rack-8"><a href="#rack-8"><i>8</i>Break it on purpose</a></li><li data-step="rack-9"><a href="#rack-9"><i>9</i>Pick your next pour</a></li></ol>
+<div style="margin-top:44px"><section class="stop" id="rack-1" data-step="rack-1"><span class="dot" aria-hidden="true">1</span>
+<h2>Start with the computer in your closet</h2>
+<p>Do this before buying anything. An old 64-bit laptop or office PC with 8 GB of memory runs everything in this track. If you enjoy it, you've earned a rack. If you don't, you've saved a few hundred dollars.</p>
+<p><strong>What a rack adds:</strong> tidy cables, one thing to carry, and practice with networking. <strong>What it doesn't add:</strong> speed or GIS features. It's a tiny, gorgeous excuse to learn how servers work, and that's plenty.</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>Setup</th><th>What's in it</th><th class="n">Rough cost</th></tr></thead><tbody>
+<tr><th scope="row">Closet special</th><td>An old laptop or PC and a network cable</td><td class="n" data-t="Cost">$0</td></tr>
+<tr><th scope="row">Single shot</th><td>One small PC in a 4U desktop rack</td><td class="n" data-t="Cost">$265 to $430</td></tr>
+<tr><th scope="row">The full pour</th><td>8U rack, shelves, network switch, second computer, maybe a battery backup</td><td class="n" data-t="Cost">$500 to $1,160</td></tr>
+</tbody></table></div>
+<p class="fine">US prices from October to December 2026, before tax. Memory prices jumped this year, so check before you order.</p>
+<label class="check"><input type="checkbox" value="rack-1"><span>I picked a machine to start on</span></label>
+</section>
+<section class="stop" id="rack-2" data-step="rack-2"><span class="dot" aria-hidden="true">2</span>
+<h2>Choose parts that fit</h2>
+<p>Mini racks are 10 inches wide, about half the size of a normal server rack. They're sold by height in units, or U. One U is 44.45 mm.</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>Part</th><th>Good starting point</th><th class="n">Seen for</th></tr></thead><tbody>
+<tr><th scope="row">Computer</th><td>Used office mini: HP EliteDesk Mini, Dell Micro or Lenovo Tiny</td><td class="n" data-t="Price">$190 to $250</td></tr>
+<tr><th scope="row">Rack</th><td>DeskPi RackMate T0 (4U) or T1 (8U)</td><td class="n" data-t="Price">$80 to $120</td></tr>
+<tr><th scope="row">Shelf</th><td>1U vented shelf, one for each computer</td><td class="n" data-t="Price">$19</td></tr>
+<tr><th scope="row">Switch</th><td>5 ports is plenty</td><td class="n" data-t="Price">$40</td></tr>
+<tr><th scope="row">Battery backup</th><td>Nice to have. It lets the database shut down cleanly.</td><td class="n" data-t="Price">$229</td></tr>
+</tbody></table></div>
+<div class="note trap"><b>Trap:</b> depth, not width, is what catches people. The T0 and T1 are 200 mm deep, and a Lenovo Tiny is about 183 mm before you plug anything in. If your computer is that long, look at a 260 mm deep rack like the T1 Plus. And leave room for the power brick. There's always a power brick.</div>
+<p><strong>Raspberry Pi or mini PC?</strong> For this, a used mini PC. Pi prices climbed in 2026, a Pi needs its own power supply and storage, and the official PostGIS image doesn't run on it. A Pi makes a lovely second computer later.</p>
+<p>Jeff Geerling keeps the best list of what fits: <a href="https://mini-rack.jeffgeerling.com">mini-rack.jeffgeerling.com</a>.</p>
+<label class="check"><input type="checkbox" value="rack-2"><span>I measured before I ordered</span></label>
+</section>
+<section class="stop" id="rack-3" data-step="rack-3"><span class="dot" aria-hidden="true">3</span>
+<h2>Rack it up</h2>
+<p>Tap a slot to see what it does and where it goes.</p>
+<div class="demo rackdemo"><div class="mr" id="mr" role="group" aria-label="A mini rack. Pick a slot.">
+<button type="button" data-n="Patch panel" data-d="A tidy front door for your network cables. Purely for looks and sanity. Skip it on your first build."><i class="ports"></i></button>
+<button type="button" data-n="Network switch" data-d="Connects everything in the rack to each other and to your home router. One cable leaves the rack, and it's this one's."><i class="ports lit"></i></button>
+<button type="button" data-n="Mini PC: the database" data-d="The star. It runs PostGIS and the Martin tile server. One computer does the whole job, so start with just this." aria-pressed="true"><i class="pc"></i></button>
+<button type="button" data-n="Second computer: the understudy" data-d="Holds copies of your backups, and it's where you practice restoring them. Add it once you have something you'd hate to lose."><i class="pc pi"></i></button>
+<button type="button" data-n="Empty slot" data-d="Leave one. Air has to go somewhere, and so does your next idea."><i class="vent"></i></button>
+<button type="button" data-n="Battery backup" data-d="The heaviest part, so it goes at the bottom. It keeps things running through a flicker and gives the database time to shut down."><i class="ups"></i></button>
+</div><div aria-live="polite"><h3 id="mrT"></h3><p id="mrD"></p></div></div>
+<ul><li>Heavy things at the bottom.</li><li>Fit the shelf first, then the computer, then the cables.</li><li>Label both ends of every cable. You label your layers, right?</li><li>Used mini PCs sip around 11 to 15 watts when idle, about the same as a bright LED bulb.</li></ul>
+<label class="check"><input type="checkbox" value="rack-3"><span>It's in the rack and the lights are on</span></label>
+</section>
+<section class="stop" id="rack-4" data-step="rack-4"><span class="dot" aria-hidden="true">4</span>
+<h2>Give it a quiet operating system</h2>
+<p>Put <a href="https://www.debian.org/distrib/">Debian 13</a> or Ubuntu Server LTS on the rack computer. In the installer, choose the SSH server and skip the desktop.</p>
+<p>Why not Omarchy here? It's a desktop. Your rack has no screen and should change as little as possible. Fancy on the laptop, boring on the server.</p>
+<p>In your router, reserve an address for the server so it doesn't move. Then log in from your laptop, using your own name and address:</p>
+<div class="code"><p>On your laptop</p><pre><code>ssh-keygen -t ed25519
+ssh-copy-id you@192.168.1.50
+ssh you@192.168.1.50</code></pre></div>
+<p>On Windows there's no <code>ssh-copy-id</code>. Use this in PowerShell instead:</p>
+<div class="code"><p>PowerShell</p><pre><code>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh you@192.168.1.50 "mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys"</code></pre></div>
+<p>Last step: follow Docker's own steps for <a href="https://docs.docker.com/engine/install/debian/">Debian</a> or <a href="https://docs.docker.com/engine/install/ubuntu/">Ubuntu</a>. Docker runs each program in its own box, so you can throw one away and start again.</p>
+<div class="note"><b>Using an old laptop?</b> Closing the lid puts it to sleep, and your database with it. Leave it open, or look up <code>HandleLidSwitch</code>.</div>
+<label class="check"><input type="checkbox" value="rack-4"><span>I can log in without a password and Docker is installed</span></label>
+</section>
+<section class="stop" id="rack-5" data-step="rack-5"><span class="dot" aria-hidden="true">5</span>
+<h2>Start the whole stack with one file</h2>
+<p>On the server, make a folder called <code>gis</code> and put two files in it. The first holds your passwords. The second describes everything that should be running.</p>
+<div class="code"><p>Make the passwords</p><pre><code>mkdir gis &amp;&amp; cd gis
+echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" &gt; .env
+echo "GEOSERVER_ADMIN_PASSWORD=$(openssl rand -hex 24)" &gt;&gt; .env
+chmod 600 .env</code></pre></div>
+<div class="code"><p>compose.yaml</p><pre><code>name: gis
+services:
+  db:
+    image: postgis/postgis:18-3.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gis
+      POSTGRES_USER: gis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U gis -d gis"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  martin:
+    image: ghcr.io/maplibre/martin:2.1.0
+    restart: unless-stopped
+    command: ["--webui", "enable-for-all", "postgres://gis:${POSTGRES_PASSWORD}@db/gis"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  geoserver:
+    image: docker.osgeo.org/geoserver:3.0.3
+    profiles: ["geoserver"]
+    restart: unless-stopped
+    environment:
+      GEOSERVER_ADMIN_USER: admin
+      GEOSERVER_ADMIN_PASSWORD: ${GEOSERVER_ADMIN_PASSWORD}
+      EXTRA_JAVA_OPTS: "-Xms256m -Xmx1g"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - geoserver_data:/opt/geoserver_data
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  geoserver_data:</code></pre></div>
+<div class="code"><p>Start it</p><pre><code>docker compose up -d
+docker compose ps</code></pre></div>
+<p>If your account isn't in the <code>docker</code> group, put <code>sudo</code> in front of each <code>docker</code> command.</p>
+<ul><li><strong>db</strong> is PostgreSQL with PostGIS, the database most open source GIS is built around.</li><li><strong>martin</strong> turns your tables into map tiles, live.</li><li><strong>geoserver</strong> stays off until stop 9.</li></ul>
+<div class="note trap"><b>Trap:</b> Docker can open ports straight past a <code>ufw</code> firewall. That's why every port here starts with <code>127.0.0.1</code>, so only the server itself can reach it. Don't remove that, and never forward these ports on your router.</div>
+<div class="note"><b>On a Raspberry Pi:</b> change the database image to <code>imresamu/postgis:18-3.6.1-trixie</code>. <b>On a very old PC:</b> if Martin quits with “illegal instruction”, use the <code>latest-legacycpu</code> version.</div>
+<label class="check"><input type="checkbox" value="rack-5"><span>docker compose ps shows db and martin running</span></label>
+</section>
+<section class="stop" id="rack-6" data-step="rack-6"><span class="dot" aria-hidden="true">6</span>
+<h2>Move your coffee in</h2>
+<p>The database only listens to the server itself. So dig a private tunnel from your laptop. Leave this running in its own window:</p>
+<div class="code"><p>On your laptop</p><pre><code>ssh -L 5433:localhost:5432 -L 3000:localhost:3000 -L 8080:localhost:8080 you@192.168.1.50</code></pre></div>
+<p>While it's open, port 5433 on your laptop <em>is</em> the database on the rack. DuckDB can write straight into it. In your <code>coffee-map</code> folder, run <code>duckdb coffee.duckdb</code>, then this, with the password from <code>.env</code>:</p>
+<div class="code"><p>In DuckDB</p><pre><code>LOAD spatial;
+INSTALL postgres; LOAD postgres;
+
+ATTACH 'host=localhost port=5433 dbname=gis user=gis password=PASTE_IT_HERE' AS rack (TYPE postgres);
+
+CREATE OR REPLACE TABLE rack.coffee AS
+SELECT id, name, confidence, geometry AS geom
+FROM coffee;</code></pre></div>
+<p>Now switch to the server and open the database there:</p>
+<div class="code"><p>On the server</p><pre><code>docker compose exec db psql -U gis</code></pre></div>
+<div class="code"><p>In psql</p><pre><code>-- Label the coordinates, add a key, add a spatial index
+ALTER TABLE coffee
+  ALTER COLUMN geom TYPE geometry(Point, 4326) USING ST_SetSRID(geom, 4326),
+  ADD PRIMARY KEY (id);
+CREATE INDEX coffee_geom ON coffee USING gist (geom);
+ANALYZE coffee;
+
+SELECT count(*) FROM coffee;</code></pre></div>
+<div class="note trap"><b>Trap:</b> the points arrive with no coordinate system attached. PostGIS doesn't complain, but Martin quietly skips tables like that, and you'll stare at an empty map wondering why. We did. It's an undefined projection, an old friend in a new hat.</div>
+<p>Type <code>\q</code> to leave.</p>
+<label class="check"><input type="checkbox" value="rack-6"><span>The rack knows how many coffee shops I have</span></label>
+</section>
+<section class="stop" id="rack-7" data-step="rack-7"><span class="dot" aria-hidden="true">7</span>
+<h2>See it from everywhere</h2>
+<p>Restart Martin so it notices the new table, then open <code>http://localhost:3000</code> on your laptop with the tunnel running.</p>
+<div class="code"><p>On the server</p><pre><code>docker compose restart martin</code></pre></div>
+<p>The page <code>http://localhost:3000/catalog</code> should list <code>coffee</code>. Now connect your tools:</p>
+<ul><li><strong>QGIS:</strong> add a PostgreSQL connection with host <code>localhost</code>, port <code>5433</code>, database <code>gis</code> and user <code>gis</code>. Edit a point, save, and refresh the map. You're editing the live database.</li><li><strong>QGIS, as tiles:</strong> add a Vector Tiles connection to <code>http://localhost:3000/coffee/{z}/{x}/{y}</code>.</li><li><strong>ArcGIS Pro:</strong> it can connect to PostGIS databases, but only certain versions. Check Esri's requirements for your release. If yours isn't covered, GeoServer at stop 9 is the friendly way in.</li></ul>
+<h3>Your web map, fed by your own server</h3>
+<p>In the <code>index.html</code> from the laptop track, replace the data source and tell the layer which table to use:</p>
+<div class="code"><pre><code>map.addSource('coffee', { type: 'vector', url: 'http://localhost:3000/coffee' });
+map.addLayer({
+  id: 'coffee', type: 'circle', source: 'coffee', 'source-layer': 'coffee',
+  paint: { 'circle-radius': 6, 'circle-color': '#b4560a', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 }
+});</code></pre></div>
+<h3>Ask the rack something</h3>
+<div class="code"><p>In psql</p><pre><code>SELECT name,
+       round(ST_Distance(geom::geography,
+             ST_SetSRID(ST_MakePoint(-122.3493, 47.6205), 4326)::geography)) AS metres
+FROM coffee
+ORDER BY metres
+LIMIT 5;</code></pre></div>
+<p>Same question as in DuckDB, slightly different accent. <code>::geography</code> is how PostGIS says “measure on the round Earth, in metres”.</p>
+<label class="check"><input type="checkbox" value="rack-7"><span>I moved a dot in QGIS and saw it move on the web map</span></label>
+</section>
+<section class="stop" id="rack-8" data-step="rack-8"><span class="dot" aria-hidden="true">8</span>
+<h2>Break it on purpose</h2>
+<p>A backup you've never restored is a rumor. So make one, wreck something, and bring it back.</p>
+<div class="code"><p>1. Back up</p><pre><code>docker compose exec -T db pg_dump -U gis -Fc gis &gt; gis-$(date +%F).dump
+ls -lh *.dump</code></pre></div>
+<div class="code"><p>2. Deep breath</p><pre><code>docker compose exec db psql -U gis -c "DROP TABLE coffee;"</code></pre></div>
+<div class="code"><p>3. Bring it back</p><pre><code>docker compose exec -T db pg_restore -U gis -d gis --clean --if-exists &lt; gis-$(date +%F).dump
+docker compose exec db psql -U gis -c "SELECT count(*) FROM coffee;"</code></pre></div>
+<p>Same number as before? Lovely. Copy the dump to another computer, because a backup on the machine that dies isn't one.</p>
+<div class="note trap"><b>Trap:</b> <code>docker compose down</code> is safe. <code>docker compose down -v</code> deletes your data too. One letter.</div>
+<h3>More things worth breaking</h3>
+<ul><li>Pull the power cord. Does everything come back by itself? It should, because of <code>restart: unless-stopped</code>.</li><li>Drop the spatial index, then time a query with <code>EXPLAIN ANALYZE</code>. Put it back and compare. With a few hundred shops you'll hardly see it. Load every place in your state and you will.</li></ul>
+<label class="check"><input type="checkbox" value="rack-8"><span>I deleted my data and got it back</span></label>
+</section>
+<section class="stop" id="rack-9" data-step="rack-9"><span class="dot" aria-hidden="true">9</span>
+<h2>Pick your next pour</h2>
+<p>You run a GIS server now. Follow whichever of these sounds fun.</p>
+<h3>Speak fluent Esri with GeoServer</h3>
+<p>GeoServer publishes your tables as WMS and WFS, the open standards ArcGIS Pro reads.</p>
+<div class="code"><pre><code>docker compose --profile geoserver up -d</code></pre></div>
+<p>Open <code>http://localhost:8080/geoserver</code> through the tunnel. The user is <code>admin</code>, with the password from <code>.env</code>. When you connect it to the database, the host is <code>db</code> and the port is <code>5432</code>, because inside Docker <code>localhost</code> means “this box”.</p>
+<h3>Reach it from anywhere, safely</h3>
+<p><a href="https://tailscale.com/docs/features/tailscale-serve">Tailscale</a> joins your laptop, phone and rack in a private network. Your map works from a coffee shop, and nobody else can see it. Use Serve, which is private, and not Funnel, which is public.</p>
+<h3>Load something from work life</h3>
+<p>Parcels, hydrants, trails: any open data from your county. One layer you truly know will teach you more than ten sample datasets.</p>
+<h3>Add the second computer</h3>
+<p>Copy the dump over, start the same <code>compose.yaml</code>, and restore. If it works, you've done your first server migration, and you know that no single box is precious.</p>
+<label class="check"><input type="checkbox" value="rack-9"><span>I know what I'm building next</span></label>
+</section></div>
+<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> loading from DuckDB, the coordinate system fix, the index, the nearest-shop query, the tiles, and the backup and restore were run in December 2026 on PostgreSQL 18, PostGIS 3.7 and Martin 2.1, installed directly on Windows. Docker Compose checked <code>compose.yaml</code> for mistakes, but the containers weren't started here, and no rack was built. Prices come from <a href="https://computingforgeeks.com/best-used-tiny-pc-homelab/">these</a> <a href="https://computingforgeeks.com/best-10-inch-rack/">three</a> <a href="https://www.bitdoze.com/best-10-inch-mini-rack/">guides</a>.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="../sql/">Practice SQL</a><a class="btn line" href="../omakase/">Read: Omakase GIS</a></nav>
+<style>
+.rackdemo{display:grid;gap:18px}.mr{background:#1a1420;padding:12px 20px;border-radius:8px;display:grid;gap:5px;border:5px solid #3a2f42}
+.mr button{height:46px;border:2px solid #4b3e55;border-radius:4px;background:#2b2333;padding:0 12px;display:flex;align-items:center}.mr button:hover{border-color:var(--cream)}.mr button[aria-pressed=true]{border-color:var(--crema);background:#46351f}
+.mr i{display:block;width:100%;height:18px}.ports{background:repeating-linear-gradient(90deg,#0b0a14 0 14px,transparent 14px 20px)}.ports.lit{border-bottom:3px dotted var(--teal)}
+.pc{background:radial-gradient(circle at 96% 50%,var(--teal) 0 4px,transparent 5px),linear-gradient(#0b0a14,#0b0a14) 0 50%/62% 100% no-repeat}.pc.pi{background:radial-gradient(circle at 96% 50%,#8fe388 0 4px,transparent 5px),linear-gradient(#2e6b3e,#2e6b3e) 0 50%/34% 100% no-repeat}
+.vent{background:repeating-linear-gradient(115deg,#0b0a14 0 5px,transparent 5px 12px)}.ups{background:linear-gradient(90deg,#8fe388 0 40%,#4b3e55 40%) 0 50%/30% 8px no-repeat}
+.mr :focus-visible{outline-color:var(--teal)}@media(min-width:620px){.rackdemo{grid-template-columns:260px 1fr;align-items:center}}
+</style>
+</main>
+<script src="../gis.js"></script>
+<script src="rack.js"></script>
+</body>
+</html>

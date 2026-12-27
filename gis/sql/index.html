@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev57.0/ https://cdn.jsdelivr.net/npm/apache-arrow@17.0.0/ https://cdn.jsdelivr.net/npm/flatbuffers@24.3.25/ https://cdn.jsdelivr.net/npm/tslib@2.6.3/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@duckdb/ https://extensions.duckdb.org; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a14">
+<meta name="description" content="Learn spatial SQL by running it. Eight exercises on real Seattle coffee shops, right in your browser.">
+<meta property="og:title" content="The SQL kitchen">
+<meta property="og:description" content="Learn spatial SQL by running it. Eight exercises on real Seattle coffee shops, right in your browser.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<title>The SQL kitchen | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Overpass:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../gis.css">
+<link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+<header class="head"><div class="wrap wide">
+  <nav class="bar" aria-label="Site"><a href="../../">gis.coffee</a><a href="../">All lessons</a></nav>
+  <h1>The SQL kitchen</h1>
+  <p class="lede">Eight orders, real spatial SQL, 792 real coffee shops. You write the query, the map shows your answer.</p>
+</div></header>
+<main class="wrap wide">
+
+<section id="door" class="demo" style="margin-top:28px">
+  <p>This starts DuckDB, a full database with spatial tools, inside your browser. The first visit downloads several megabytes, so Wi-Fi is kind. Your queries never leave this device.</p>
+  <div class="btns"><button class="btn" id="start" type="button">Fire up the kitchen</button></div>
+  <p id="status" role="status" class="fine"></p>
+</section>
+<div id="room" hidden>
+  <div class="kitchen">
+    <div>
+      <nav class="orders" id="orders" aria-label="Orders"></nav>
+      <div class="ask"><h2 id="orderTitle"></h2><p id="order"></p></div>
+      <div class="ed" style="margin-top:14px"><label for="sql" class="fine">Your query</label><textarea id="sql" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div>
+      <div class="keys" id="keys" role="group" aria-label="Insert"><button type="button" data-k="geometry">geometry</button><button type="button" data-k="'">'</button><button type="button" data-k="%">%</button><button type="button" data-k="()">( )</button><button type="button" data-k=" < ">&lt;</button><button type="button" data-k="h.geometry">h.geometry</button><button type="button" data-k="c.geometry">c.geometry</button><button type="button" data-k="ST_Point(-122.3493, 47.6205)">Space Needle</button><button type="button" data-k=" DESC">DESC</button><button type="button" data-k="*">*</button></div>
+      <div class="run"><button class="btn" id="go" type="button">Run</button><button class="btn line" id="show" type="button">Show me</button><button class="btn line" id="reset" type="button">Reset</button></div>
+      <div id="say" class="say" role="status" style="margin-top:14px" hidden></div>
+      <div class="btns"><button class="btn" id="nextOrder" type="button" hidden>Next order</button></div>
+    </div>
+    <div>
+      <canvas id="map" role="img" aria-label="Map of Seattle showing the result of your query"></canvas>
+      <p class="fine" id="count" role="status"></p>
+      <div class="grid" id="grid" tabindex="0" role="region" aria-label="Result table"></div>
+    </div>
+  </div>
+</div>
+<h2>The whole menu</h2>
+<div class="tablebox"><table class="stack"><thead><tr><th>You want to</th><th>SQL</th><th>ArcGIS tool</th></tr></thead><tbody>
+<tr><th scope="row">Pick rows</th><td><code>WHERE name ILIKE '%roast%'</code></td><td data-t="ArcGIS">Select By Attributes</td></tr>
+<tr><th scope="row">Count by group</th><td><code>GROUP BY</code> with <code>count(*)</code></td><td data-t="ArcGIS">Summary Statistics</td></tr>
+<tr><th scope="row">Find what's near</th><td><code>ST_Distance_Sphere(a, b) &lt; 500</code></td><td data-t="ArcGIS">Near, Select By Location</td></tr>
+<tr><th scope="row">Join by place</th><td><code>JOIN … ON ST_Contains(area, point)</code></td><td data-t="ArcGIS">Spatial Join</td></tr>
+<tr><th scope="row">Change projection</th><td><code>ST_Transform(geometry, from, to)</code></td><td data-t="ArcGIS">Project</td></tr>
+<tr><th scope="row">Merge shapes</th><td><code>ST_Union_Agg(geometry)</code></td><td data-t="ArcGIS">Dissolve</td></tr>
+<tr><th scope="row">Cut one with another</th><td><code>ST_Intersection(a, b)</code></td><td data-t="ArcGIS">Clip, Intersect</td></tr>
+</tbody></table></div>
+<p class="fine">Coffee shops: <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>, December 2026 release. Districts: City of Seattle Neighborhood Map Atlas, public domain.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="../learn/">Now do it for your own town</a><a class="btn line" href="../degrees/">Why metres matter</a></nav>
+</main>
+<script src="../gis.js"></script>
+<script src="kitchen.js" type="module"></script>
+</body>
+</html>
