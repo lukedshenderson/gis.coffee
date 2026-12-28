@@ -57,7 +57,7 @@
 <ul>
 <li><strong>GeoServer</strong> is a project of OSGeo, the open source geospatial foundation. <a href="https://geoserver.org/support/">Five companies</a> are listed as core contributors. Version 3 was <a href="https://geoserver.org/behind%20the%20scenes/2026/06/11/geoserver-3-0-0-here-crowdfunding.html">crowdfunded</a> with a goal of 550,000 euros, which it passed. France's national mapping agency and the German Aerospace Center are among the supporters.</li>
 <li><strong>QGIS</strong> has the most money we could find: about <a href="https://blog.qgis.org/2026/03/18/qgis-sustaining-member-campaign-2026/">320,000 euros a year</a> from members, for the whole project. The Swiss canton of <a href="https://talks.osgeo.org/qgis-uc2026/talk/D9XX7E/">Basel-Stadt</a> runs its public maps on QGIS Server.</li>
-<li><strong>MapServer</strong> helped found OSGeo, and serious users depend on it. The Dutch national map platform <a href="https://github.com/PDOK/mapserver-docker">maintains its own version</a>. But the shared budget is small, and in 2024 the project described its maintenance as <a href="https://github.com/MapServer/MapServer/wiki/MapServer-2024-Sponsorship-Opportunities">voluntary</a>.</li>
+<li><strong>MapServer</strong> helped found OSGeo. It also lists <a href="https://raw.githubusercontent.com/MapServer/MapServer-documentation/main/en/community/service_providers.txt">five companies</a> as core contributors, and serious users depend on it. The Dutch national map platform <a href="https://github.com/PDOK/mapserver-docker">publishes and maintains its own Docker image of it</a>. But the shared budget is small, and in 2024 the project described its maintenance as <a href="https://github.com/MapServer/MapServer/wiki/MapServer-2024-Sponsorship-Opportunities">voluntary</a>.</li>
 <li><strong>Martin</strong> belongs to MapLibre, which also makes the web map library we use.</li>
 </ul>
 
@@ -69,7 +69,7 @@
 <tr><th scope="row">WFS features</th><td data-t="GeoServer">Up to 2.0</td><td data-t="MapServer">Up to 2.0</td><td data-t="QGIS Server">Up to 1.1</td></tr>
 <tr><th scope="row">WMTS tiles</th><td data-t="GeoServer">Built in</td><td data-t="MapServer">Through MapCache, its companion</td><td data-t="QGIS Server">Built in</td></tr>
 <tr><th scope="row">Newer OGC API Features</th><td data-t="GeoServer">Official add-on</td><td data-t="MapServer">Built in, set up by hand</td><td data-t="QGIS Server">Built in, and can edit</td></tr>
-<tr><th scope="row">Styles from ArcGIS Pro</th><td data-t="GeoServer">GeoCat Bridge, a paid add-in</td><td data-t="MapServer">No direct route</td><td data-t="QGIS Server">SLYR, a paid converter</td></tr>
+<tr><th scope="row">Styles from ArcGIS Pro</th><td data-t="GeoServer">GeoCat Bridge, a paid add-in</td><td data-t="MapServer">SLYR, a paid converter, by way of SLD files</td><td data-t="QGIS Server">SLYR, a paid converter</td></tr>
 <tr><th scope="row">License</th><td data-t="GeoServer">GPL, free to use</td><td data-t="MapServer">MIT-style, the most relaxed</td><td data-t="QGIS Server">GPL, free to use</td></tr>
 </tbody></table></div>
 <p>ArcGIS Pro can connect to all three as WMS, WMTS or WFS. Features that come in through WFS are read-only in Pro.</p>
@@ -85,8 +85,8 @@
 <h3 id="what-that-means-for-you">What that means for you</h3>
 <ol>
 <li><strong>Don't put it on the open internet.</strong> Keep it on your own network and send out safe copies. That's how the <a href="/rack/#rack-10">rack track</a> is built.</li>
-<li><strong>Update quickly.</strong> Attackers were <a href="https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html">testing for this November's flaw</a> two days after the details came out. Use GeoServer 3.0.2 or newer, or MapServer 8.6.7.</li>
-<li><strong>Don't rely on hiding the admin page.</strong> That attack <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47">began with an ordinary map request</a>.</li>
+<li><strong>Update quickly.</strong> Attackers were <a href="https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html">testing for this November's flaw</a> two days after the details came out. Use GeoServer 3.0.2 or newer, MapServer 8.6.7 or newer, or QGIS Server 4.4 or newer (3.44.12 or newer on the long-term line). On MapServer, also put <code>"wms_sld_enabled" "false"</code> in the mapfile's web metadata, because <a href="https://github.com/MapServer/MapServer/security/advisories/GHSA-76fh-8g76-v3qj">one known hole</a> has no fixed version yet.</li>
+<li><strong>Don't rely on hiding the admin page.</strong> That attack <a href="https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47">began with one crafted request to WFS</a>, the public service that sends features. It needed no login.</li>
 <li><strong>Give it a look-only database login.</strong> Both GeoServer and MapServer had holes this year that let strangers run database commands.</li>
 </ol>
 <div class="note trap"><b>Watch out:</b> if nobody in your shop will install updates, don't run any of these. Use ArcGIS Online, or publish a file. A forgotten server is worse than no server.</div>
@@ -103,7 +103,7 @@
 <tr><th scope="row">deegree, ldproxy</th><td>You must meet formal government data standards, especially in Europe.</td></tr>
 </tbody></table></div>
 <h3 id="think-twice">Think twice</h3>
-<p><strong>pg_tileserv</strong> and <strong>pg_featureserv</strong> turn up in many good tutorials. But neither had a single change to its main code this year, and their last releases were in February 2024. <strong>Tegola</strong> last had a release in January 2025. None of them has been declared finished, and what works today will keep working. For something new, start with Martin or GeoServer.</p>
+<p><strong>pg_tileserv</strong> and <strong>pg_featureserv</strong> turn up in many good tutorials. But neither had a single change to its main code this year, and their last releases were in February 2024. <strong>Tegola</strong> last had a release in January 2025. None of them has been declared finished, and one you already run won't stop working. But don't count on quick security fixes, so keep it on your own network. For something new, start with Martin or GeoServer.</p>
 
 <h2 id="try-one">Try one</h2>
 <p>For GeoServer, follow <a href="/rack/#rack-4">stops 4 to 7 of the rack track</a>. The other two have small official examples. You'll need Docker and Git.</p>
@@ -117,7 +117,7 @@ docker compose up -d</code></pre></div>
 <div class="note small"><b>Keep it small:</b> pick one and learn it well. Changing later is easier than it looks, because Pro, QGIS and web maps talk to all of them the same way.</div>
 
 <h2 id="how-we-counted">How we counted</h2>
-<p class="fine">We read each project's Git history on December 28, 2026, and counted changes to its main branch over the previous 12 months, without merges or bots. One person using two names counts twice. For QGIS Server we counted changes to the server's own folder and tests. Security notices are the ones each project published on GitHub since January 2024. One of GeoServer's four critical notices was about a related project's build system. The “US list” is CISA's Known Exploited Vulnerabilities catalog. The other facts come from each project's own documentation. We've run GeoServer for this site. We haven't run the MapServer or QGIS Server examples above.</p>
+<p class="fine">We read each project's Git history on December 28, 2026, and counted changes to its main branch over the previous 12 months, without merges or bots. One person using two names counts twice. For QGIS Server we counted changes to the server's own folder and tests. Security notices are the ones each project published on GitHub since January 2024. One of GeoServer's four critical notices was about a related project's build system, not the server. QGIS published a critical notice of the same kind, which we left out of its row because it doesn't affect QGIS Server. The “US list” is CISA's Known Exploited Vulnerabilities catalog. The other facts come from each project's own documentation. We've run GeoServer for this site. We haven't run the MapServer or QGIS Server examples above.</p>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/rack/">Build one: track 2</a><a class="btn line" href="/tools/">Back to the tools tour</a></nav>
 <style>.hb{display:grid;grid-template-columns:auto 1fr auto;gap:7px 12px;align-items:center;line-height:1.2}.hb span{color:var(--text)}.hb .b{color:var(--white);font-weight:700}.hb i{display:block;height:18px}.hb i b{display:block;height:100%;min-width:2px;background:#3f6b76;border-radius:0 3px 3px 0}.hb i b.b{background:var(--blue)}.hb em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;color:var(--bright)}figcaption{margin-top:14px;font-size:15px}</style>
 </main>

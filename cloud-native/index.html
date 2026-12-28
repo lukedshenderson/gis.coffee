@@ -149,10 +149,10 @@ FROM farms GROUP BY island ORDER BY acres DESC;</code></pre></div>
 <section class="stop" id="cloud-6" data-step="cloud-6"><span class="dot" aria-hidden="true">6</span>
 <h2 id="measure-elevation-without-downloading-the-planet">Measure elevation without downloading the planet</h2>
 <p>How high does Kona coffee grow? You need elevation. The Copernicus model covers the world in files called Cloud Optimized GeoTIFFs, or COGs, and GDAL can read just the corner you need.</p>
-<p>On Windows, open the OSGeo4W Shell and type <code>cd coffee</code> first. These are single long lines:</p>
+<p>On Windows, open the OSGeo4W Shell and type <code>cd /d "%USERPROFILE%\coffee"</code> first. It opens in a different folder from PowerShell. Steps 1 and 2 are single long lines:</p>
 <div class="code"><p>1. Cut out the Kona coast</p><pre tabindex="0"><code>gdal raster clip --bbox=-156.0,19.25,-155.8,19.75 --bbox-crs=EPSG:4326 /vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N19_00_W156_00_DEM/Copernicus_DSM_COG_10_N19_00_W156_00_DEM.tif kona.tif</code></pre></div>
 <div class="code"><p>2. Average elevation for every field</p><pre tabindex="0"><code>gdal raster zonal-stats --zones farms.gpkg --stat mean --include-field id --include-field acres kona.tif elevation.csv</code></pre></div>
-<div class="code"><p>3. Sum it up, in DuckDB</p><pre tabindex="0"><code>SELECT count(*) AS fields,
+<div class="code"><p>3. Sum it up. Back in PowerShell, in your coffee folder, type duckdb, then paste this</p><pre tabindex="0"><code>SELECT count(*) AS fields,
        round(quantile_cont(mean, 0.1)) AS low,
        round(median(mean)) AS middle,
        round(quantile_cont(mean, 0.9)) AS high
@@ -170,14 +170,14 @@ WHERE mean IS NOT NULL;</code></pre></div>
   "sortby": [{ "field": "properties.eo:cloud_cover", "direction": "asc" }],
   "limit": 3
 }</code></pre></div>
-<div class="code"><pre tabindex="0"><code>curl -H "Content-Type: application/json" -d "@search.json" -o results.json https://earth-search.aws.element84.com/v1/search</code></pre></div>
+<div class="code"><p>One line. In PowerShell, type curl.exe instead of curl.</p><pre tabindex="0"><code>curl -H "Content-Type: application/json" -d "@search.json" -o results.json https://earth-search.aws.element84.com/v1/search</code></pre></div>
 <p>Open <code>results.json</code> and find a link ending in <code>TCI.tif</code>. That's the true-color picture. Put it after <code>/vsicurl/</code> in the clip command, with your own box. Ours cut Seattle out of a 300 MB image in under five seconds. Look at the result, because a “cloud-free” scene can also be mostly empty.</p>
 <label class="check"><input type="checkbox" value="cloud-6"><span>I know how high Kona coffee grows</span></label>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-7" data-step="cloud-7"><span class="dot" aria-hidden="true">7</span>
 <h2 id="publish-the-map-as-one-file">Publish the map as one file</h2>
-<p>PMTiles packs a whole zoomable map into a single file. Put it on any ordinary web host and you're done. There's no map server. On Windows, run this in the OSGeo4W Shell:</p>
+<p>PMTiles packs a whole zoomable map into a single file. Put it on any ordinary web host and you're done. There's no map server. On Windows, run this in the OSGeo4W Shell, after <code>cd /d "%USERPROFILE%\coffee"</code>:</p>
 <div class="code"><pre tabindex="0"><code>gdal vector convert --co MINZOOM=5 --co MAXZOOM=13 farms.gpkg farms.pmtiles</code></pre></div>
 <p>Our 710 farms fit in 350 KB. Now the page. Save it as <code>index.html</code> in the same folder:</p>
 <div class="code"><p>index.html</p><pre tabindex="0"><code>&lt;!doctype html&gt;
@@ -229,10 +229,12 @@ map.on('click', 'farms', e =&gt; {
 &lt;/script&gt;
 &lt;/html&gt;</code></pre></div>
 <h3 id="see-it-on-your-computer">See it on your computer</h3>
-<p>PMTiles needs a web server that can send part of a file. Python's built-in one can't, so use Caddy:</p>
-<div class="code"><p>Windows</p><pre tabindex="0"><code>winget install CaddyServer.Caddy
+<p>PMTiles needs a web server that can send part of a file. Python's built-in one can't, so use Caddy. On Windows, go back to <strong>PowerShell</strong> for this and for the Git steps below:</p>
+<div class="code"><p>PowerShell, once</p><pre tabindex="0"><code>winget install CaddyServer.Caddy</code></pre></div>
+<p>Close PowerShell and open it again. Then:</p>
+<div class="code"><p>PowerShell</p><pre tabindex="0"><code>cd coffee
 caddy file-server --listen 127.0.0.1:8000</code></pre></div>
-<p>On a Mac it's <code>brew install caddy</code>, then the same second line. Open <code>http://localhost:8000</code>.</p>
+<p>On a Mac it's <code>brew install caddy</code>, then the same two lines. Open <code>http://localhost:8000</code>. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.</p>
 <h3 id="put-it-on-the-internet">Put it on the internet</h3>
 <p>GitHub Pages turns a folder into a website, free. That's how this site works. Git is what sends the folder there.</p>
 <ol><li>Make an account at <a href="https://github.com">github.com</a>. Create an empty <strong>public</strong> repository called <code>coffee</code>.</li>
@@ -260,7 +262,9 @@ git push -u origin main</code></pre></div>
 <section class="stop" id="cloud-8" data-step="cloud-8"><span class="dot" aria-hidden="true">8</span>
 <h2 id="make-it-repeatable-then-make-it-automatic">Make it repeatable, then make it automatic</h2>
 <p>Keep the script. You can always rebuild the data files from it. From now on, when you change something, <code>git add .</code>, <code>git commit</code> with a note about why, and <code>git push</code>.</p>
-<p>Next, let a robot rerun the shop script each month. In your folder, save this as <code>.github/workflows/refresh.yml</code>:</p>
+<p>Next, let a robot rerun the shop script each month. In your <code>coffee</code> folder, make a place for it:</p>
+<div class="code"><pre tabindex="0"><code>mkdir .github/workflows</code></pre></div>
+<p>On a Mac or Linux, add <code>-p</code> after <code>mkdir</code>. Save this in that new folder as <code>refresh.yml</code>, with <strong>Save as type: All files</strong>:</p>
 <div class="code"><p>refresh.yml</p><pre tabindex="0"><code>name: Refresh shops
 on:
   schedule:
@@ -272,7 +276,7 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: curl -fsSL https://install.duckdb.org | sh
       - run: ~/.duckdb/cli/latest/duckdb coffee.duckdb -f shops.sql
       - run: |
@@ -282,11 +286,13 @@ jobs:
           git diff --cached --quiet || git commit -m "Fresh data"
           git push</code></pre></div>
 <p>Push it, open the <strong>Actions</strong> tab on GitHub, and press <strong>Run workflow</strong> to try it now. It refreshes the shop files. The farm map stays the same, because its data is from 2020.</p>
-<p>Then teach it to say no. Add this to the end of <code>shops.sql</code>, with a number that suits your town. If the data comes back broken, the job stops and nothing is published:</p>
+<p>The robot's new files are on GitHub but not on your computer yet. From now on, run <code>git pull</code> before you change anything, or your next push will be refused.</p>
+<p>Then teach it to say no. Run <code>git pull</code>, then add this to the end of <code>shops.sql</code>, with a number that suits your town. If the data comes back broken, the job stops and nothing is published:</p>
 <div class="code"><pre tabindex="0"><code>SELECT CASE WHEN count(*) &lt; 10
             THEN error('Too few shops, not publishing')
             ELSE 'looks fine' END AS check_result
 FROM shops;</code></pre></div>
+<p>Send it the same way: <code>git add .</code>, <code>git commit -m "Refuse bad data"</code>, <code>git push</code>.</p>
 <div class="note small"><b>Keep it small:</b> Forrest's scheduling ladder starts with a simple timer, then GitHub Actions, and only then the big orchestration tools. Most small shops never need the third step.</div>
 <label class="check"><input type="checkbox" value="cloud-8"><span>A robot refreshed my data, or refused to</span></label>
 <a class="up" href="#route">All stops</a>

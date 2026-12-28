@@ -35,7 +35,7 @@
 <h2 id="why-it-happens">Why it happens</h2>
 <p>Lines of longitude meet at the poles. So a degree east or west is wide at the Equator and shrinks to nothing at the top. A degree north or south stays about the same everywhere. Drag to feel it:</p>
 <div class="demo"><label for="lat">Latitude: <span id="latv"></span></label><input type="range" id="lat" min="0" max="89" value="48">
-<svg viewBox="0 0 320 136" role="img" aria-label="One degree east compared with one degree north" style="display:block;width:100%" font-family="Overpass,sans-serif" font-size="14" font-weight="700" fill="#eee8d5"><rect id="ew" x="2" y="24" height="30" rx="4" fill="#b58900"/><text id="ewt" x="2" y="16"></text><rect x="2" y="94" width="300" height="30" rx="4" fill="#268bd2"/><text x="2" y="86">1° north: 111 km</text></svg>
+<svg viewBox="0 0 320 136" role="img" aria-label="One degree east compared with one degree north" style="display:block;width:100%;max-width:460px" font-family="Overpass,sans-serif" font-size="14" font-weight="700" fill="#eee8d5"><rect id="ew" x="2" y="24" height="30" rx="4" fill="#b58900"/><text id="ewt" x="2" y="16"></text><rect x="2" y="94" width="300" height="30" rx="4" fill="#268bd2"/><text x="2" y="86">1° north: 111 km</text></svg>
 <p id="latsay" style="margin-top:6px"></p></div>
 <style>@media(max-width:480px){#ewt,#ewt~text{font-size:18px}}</style>
 <p>A database that treats degrees as graph paper thinks those two bars are equal. In Seattle, that makes east and west look half again as far as they are.</p>

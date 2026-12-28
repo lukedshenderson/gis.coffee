@@ -35,7 +35,7 @@
 <h2 id="1-decide-once">1. Decide once</h2>
 <blockquote>“You're not a beautiful and unique snowflake.”<footer>The <a href="https://rubyonrails.org/doctrine">Rails doctrine</a>, on why defaults beat endless choice</footer></blockquote>
 <p>Every project that invents its own folder layout, names and coordinate system costs you twice: once to set up and once to understand later. Make the choice one time and write it down.</p>
-<p class="do"><strong>Do this Monday</strong> write one page called “How we do it”. One folder layout. One naming rule. One default coordinate system. One place finished data lives.</p>
+<p class="do"><strong>Do this Monday</strong> Write one page called “How we do it”. One folder layout. One naming rule. One default coordinate system. One place finished data lives.</p>
 
 <h2 id="2-order-the-set-menu">2. Order the set menu</h2>
 <p>Rails calls its stack <em>omakase</em>, like a meal the chef picks for you. You can swap a dish, but you don't have to think about it first. Here's our set menu:</p>
@@ -47,30 +47,30 @@
 <tr><th scope="row">Big questions</th><td>DuckDB</td><td>Nothing to run, nothing to maintain.</td></tr>
 <tr><th scope="row">Memory</th><td>Git</td><td>What changed, when and why.</td></tr>
 </tbody></table></div>
-<p class="do"><strong>Do this Monday</strong> list the tools you pay for or maintain. Next to each, write the last time it solved a problem nothing else could.</p>
+<p class="do"><strong>Do this Monday</strong> List the tools you pay for or maintain. Next to each, write the last time it solved a problem nothing else could.</p>
 
 <h2 id="3-keep-it-in-one-piece">3. Keep it in one piece</h2>
 <blockquote>“Don't distribute your computing!”<footer>DHH, <a href="https://signalvnoise.com/svn3/the-majestic-monolith/">The Majestic Monolith</a></footer></blockquote>
 <p>One database on one good computer can serve a county. Two of everything means two things to patch, back up and explain. Split a piece off only when it hurts, and only the piece that hurts.</p>
-<p class="do"><strong>Do this Monday</strong> count how many copies of your main layer exist. Pick the real one.</p>
+<p class="do"><strong>Do this Monday</strong> Count how many copies of your main layer exist. Pick the real one.</p>
 
 <h2 id="4-one-person-start-to-finish">4. One person, start to finish</h2>
 <p>DHH describes Rails as <a href="https://world.hey.com/dhh/the-one-person-framework-711e6318">a one person framework</a>: enough gets handled for you that a single person can build the whole thing. That's a great test for a GIS setup. Can one person take a point from the field to a published map without filing a ticket?</p>
-<p class="do"><strong>Do this Monday</strong> trace one hydrant from capture to map. Every time it waits for someone, circle it.</p>
+<p class="do"><strong>Do this Monday</strong> Trace one hydrant from capture to map. Every time it waits for someone, circle it.</p>
 
 <h2 id="5-fix-the-time-flex-the-scope">5. Fix the time, flex the scope</h2>
 <p>37signals decides how much time an idea deserves, then trims the idea to fit. They call it an appetite. The method is written up by Ryan Singer in <a href="https://basecamp.com/shapeup/1.2-chapter-03">Shape Up</a>. For maps, it sounds like this: “This is a two-week map.” When week two gets tight, you cut layers, not sleep.</p>
 <p>It pairs with a line from their book Getting Real: <a href="https://basecamp.com/gettingreal/02.1-build-less">“Do less than your competitors to beat them.”</a> Ship the one map that answers the question.</p>
-<p class="do"><strong>Do this Monday</strong> take your stuck project and name the version you could finish by Friday.</p>
+<p class="do"><strong>Do this Monday</strong> Take your stuck project and name the version you could finish by Friday.</p>
 
 <h2 id="6-skip-the-build">6. Skip the build</h2>
 <p>He argues you <a href="https://world.hey.com/dhh/you-can-t-get-faster-than-no-build-7a44131c">can't get faster than no build at all</a>. For us, that means a web map is one file you can open and read. So is a data pipeline. This whole site is plain files, with no framework to update.</p>
-<p class="do"><strong>Do this Monday</strong> open the oldest script you depend on. If nobody can read it, that's your real risk.</p>
+<p class="do"><strong>Do this Monday</strong> Open the oldest script you depend on. If nobody can read it, that's your real risk.</p>
 
 <h2 id="7-own-what-matters-rent-what-earns-it">7. Own what matters, rent what earns it</h2>
 <p>37signals left the cloud and <a href="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd">projects savings of over ten million dollars</a> in five years. Your numbers will be smaller, and the lesson is different: know which parts you'd be stuck without.</p>
 <p>Own your data, in formats anyone can open. Rent tools that are better than anything you could run yourself. Esri's field apps are a very fair rent. Having your only copy of ten years of inspections in somebody else's account is not.</p>
-<p class="do"><strong>Do this Monday</strong> export your most important hosted layer. Time it. Then see if you can open it without the internet. The <a href="/field/#field-7">field track</a> makes that automatic.</p>
+<p class="do"><strong>Do this Monday</strong> Export your most important hosted layer. Time it. Then see if you can open it without the internet. The <a href="/field/#field-7">field track</a> makes that automatic.</p>
 
 <h2 id="8-calm-is-a-feature">8. Calm is a feature</h2>
 <p>Schedule the boring work, get told when it fails, and <a href="https://37signals.com/15">close the laptop</a> at the end of the day. A nightly job that refuses to publish bad data is worth more than a hero who fixes it on Saturday.</p>
@@ -78,7 +78,7 @@
 <h2 id="9-put-agents-to-work-and-supervise-them">9. Put agents to work, and supervise them</h2>
 <p>DHH went from skeptic to enthusiast about AI agents, and now <a href="https://newsletter.pragmaticengineer.com/p/dhhs-new-way-of-writing-code">works with them first</a>. He still describes the useful version as <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">supervised collaboration</a>.</p>
 <p>Everything above is what makes that work. An agent does well with one small system, plain files, clear defaults and a tight scope. It does badly with a tangle. And it will happily measure in degrees, so your checks and your eyes matter more than ever.</p>
-<p class="do"><strong>Do this Monday</strong> give an agent one dull, well-understood job, along with a way to tell whether it got it right. The <a href="/ship/">agent track</a> shows how, step by step.</p>
+<p class="do"><strong>Do this Monday</strong> Give an agent one dull, well-understood job, along with a way to tell whether it got it right. The <a href="/ship/">agent track</a> shows how, step by step.</p>
 
 <h2 id="where-this-advice-stops">Where this advice stops</h2>
 <ul><li><strong>It isn't a law of nature.</strong> His evidence is one profitable software company with skilled operations people. He says himself that the cloud makes sense <a href="https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0">when you're starting out or your load swings wildly</a>.</li><li><strong>Learn SQL anyway.</strong> He's argued beginners can skip it. For web apps, maybe. For GIS, it's the most useful thing on this site.</li><li><strong>Some systems are big for good reasons.</strong> Utility networks, parcel fabrics and emergency dispatch deserve proper platforms and support contracts.</li></ul>

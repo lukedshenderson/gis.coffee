@@ -21,9 +21,9 @@ const TASKS = [
     why: 'Kauai has 10 fields averaging about 380 acres. The Big Island has 681 averaging about 9. Two completely different kinds of farming, and one line of SQL shows it.' },
   { t: 'Where does coffee like to live?', at: 'kona', ask: 'Each Kona field has an average <code>elevation_m</code>. Count the fields in each 100 metre step, lowest first. <code>//</code> divides and drops the remainder.', start: 'SELECT elevation_m // ___ * 100 AS step,\n  count(*) AS fields\nFROM farms\nWHERE elevation_m IS NOT NULL\nGROUP BY step\nORDER BY ___;', fill: ['100', 'step'], want: 'SELECT elevation_m // 100 * 100 AS b, count(*) AS n FROM farms WHERE elevation_m IS NOT NULL GROUP BY b ORDER BY b', order: true, map: 'SELECT geometry FROM farms WHERE elevation_m BETWEEN 300 AND 499',
     why: 'You just made a histogram. More than half the fields sit between 300 and 500 metres, and the map shows them: a thin belt along the mountain. The <a href="/cloud-native/#cloud-6">cloud-native track</a> shows where the elevations came from.' },
-  { t: 'The loneliest coffee', ask: 'Last one. Which Seattle shop is farthest from its nearest neighbor? Return that one shop and the distance in metres. No blanks this time, just a hint: join <code>shops</code> to itself.', start: 'SELECT a.name, a.geometry,\n  min(ST_Distance_Sphere(a.geometry, b.geometry)) AS metres\nFROM shops a\nJOIN shops b ON a.geometry <> b.geometry\n-- finish it\n', want: 'SELECT a.name, min(ST_Distance_Sphere(a.geometry, b.geometry)) AS m FROM shops a JOIN shops b ON a.geometry <> b.geometry GROUP BY a.name, a.geometry ORDER BY m DESC LIMIT 1', order: true,
+  { t: 'The loneliest coffee', ask: 'Last one. Which Seattle shop is farthest from its nearest neighbor? Return that one shop and the distance in metres. No blanks this time, just a hint: join <code>shops</code> to itself.', start: 'SELECT a.name, a.geometry,\n  min(ST_Distance_Sphere(a.geometry, b.geometry)) AS metres\nFROM shops a\nJOIN shops b ON a.geometry <> b.geometry\n-- finish it\n', want: 'SELECT max(m) AS m FROM (SELECT min(ST_Distance_Sphere(a.geometry, b.geometry)) AS m FROM shops a JOIN shops b ON a.geometry <> b.geometry GROUP BY a.name, a.geometry)', order: true,
     answer: 'SELECT a.name, a.geometry,\n  min(ST_Distance_Sphere(a.geometry, b.geometry)) AS metres\nFROM shops a\nJOIN shops b ON a.geometry <> b.geometry\nGROUP BY a.name, a.geometry\nORDER BY metres DESC\nLIMIT 1;',
-    why: 'You compared every shop with every other shop, more than 600,000 pairs, in a web page. You can write spatial SQL now. Go and pull your own town.' }
+    why: 'Three shops tie for this one, so any of them is right. You compared every shop with every other shop, more than 600,000 pairs, in a web page. You can write spatial SQL now. Go and pull your own town.' }
 ];
 const answerOf = i => { if (TASKS[i].answer) return TASKS[i].answer; let k = 0; return TASKS[i].start.replace(/___/g, () => TASKS[i].fill[k++]); };
 
@@ -52,7 +52,7 @@ async function cook(sql) {
   const types = await conn.query('DESCRIBE ' + sql), geo = types.toArray().map(x => x.toJSON()).filter(c => String(c.column_type).startsWith('GEOMETRY')).map(c => c.column_name);
   const q = c => '"' + c.replace(/"/g, '""') + '"', first = geo[0];
   const swap = geo.length ? ` REPLACE (${geo.map(c => `ST_AsText(${q(c)}) AS ${q(c)}`).join(', ')})` : '';
-  const r = await ask(`SELECT *${swap}${first ? `, ST_AsGeoJSON(${q(first)}) AS __map` : ''} FROM (${sql}) LIMIT 2000`);
+  const r = await ask(`SELECT *${swap}${first ? `, ST_AsGeoJSON(${q(first)}) AS __map` : ''} FROM (${sql}\n) LIMIT 2000`);
   if (first) { r.shapes = r.rows.map(x => x.pop()).filter(Boolean).map(s => JSON.parse(s)); r.cols.pop(); }
   return r;
 }
@@ -73,7 +73,7 @@ async function run() {
   if (!conn || busy) return;
   /* phones like to type curly quotes and long dashes */
   let sql = $('sql').value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/—/g, '--').trim();
-  $('sql').value = sql; sql = sql.replace(/;\s*$/, '');
+  $('sql').value = sql; sql = sql.replace(/;(?:\s|--[^\n]*(?:\n|$))*$/, '');
   if (/___/.test(sql)) return say('Fill in the <code>___</code> first. Stuck? “Show me” is free.', 'bad');
   if (!/^(--.*\n\s*)*(select|with|from)\b/i.test(sql)) return say('This lab only runs questions, so start with <code>SELECT</code>.', 'bad');
   busy = true; $('go').ariaDisabled = 'true'; $('go').textContent = 'Running…';
@@ -89,7 +89,7 @@ async function run() {
 function table(r) {
   const cell = v => v === null || v === undefined ? '' : typeof v === 'number' ? (Number.isInteger(v) ? v.toLocaleString() : v.toLocaleString(undefined, { maximumFractionDigits: 2 })) : String(v).slice(0, 80);
   $('count').textContent = `${r.rows.length.toLocaleString()} row${r.rows.length === 1 ? '' : 's'}${r.rows.length > 100 ? ', first 100 shown' : ''}`;
-  $('grid').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...r.cols.map(c => el('th', { textContent: c })))), el('tbody', {}, ...r.rows.slice(0, 100).map(x => el('tr', {}, ...x.map(v => el('td', { className: typeof v === 'number' ? 'n' : '', textContent: cell(v) })))))));
+  $('grid').replaceChildren(el('table', {}, el('thead', {}, el('tr', {}, ...r.cols.map((c, i) => el('th', { className: typeof r.rows[0]?.[i] === 'number' ? 'n' : '', textContent: c })))), el('tbody', {}, ...r.rows.slice(0, 100).map(x => el('tr', {}, ...x.map(v => el('td', { className: typeof v === 'number' ? 'n' : '', textContent: cell(v) })))))));
 }
 /* a small map: the land underneath, your answer on top */
 const VIEW = { seattle: [-122.44, 47.49, -122.235, 47.74], hawaii: [-159.95, 18.8, -154.7, 22.35], kona: [-156.12, 19.15, -155.6, 19.8] };

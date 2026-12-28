@@ -55,7 +55,7 @@ GROUP BY d.name;</code></pre></div></div><div class="l-a"><div class="code"><p>A
 <h2 id="project">Project</h2>
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>SELECT ST_Transform(geometry,
   'EPSG:4326', 'EPSG:32604') FROM farms;</code></pre></div></div><div class="l-p"><div class="code"><p>PostGIS</p><pre tabindex="0"><code>SELECT ST_Transform(geom, 32604)
-FROM data.farms;</code></pre></div></div><div class="l-g"><div class="code"><p>GDAL</p><pre tabindex="0"><code>gdal vector reproject --output-crs=EPSG:32604 farms.gpkg farms_utm.gpkg</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.management.Project(
+FROM data.farms;</code></pre></div></div><div class="l-g"><div class="code"><p>GDAL 3.13 or newer</p><pre tabindex="0"><code>gdal vector reproject --output-crs=EPSG:32604 farms.gpkg farms_utm.gpkg</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.management.Project(
   "farms", "farms_utm",
   arcpy.SpatialReference(32604))</code></pre></div></div></div>
 <h2 id="measure-area">Measure area</h2>

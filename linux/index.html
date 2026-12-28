@@ -38,7 +38,7 @@
 <h2 id="get-a-linux-to-play-with">Get a Linux to play with</h2>
 <p>You don't have to give up Windows, or your ArcGIS Pro. Pick the door that suits you.</p>
 <div class="tablebox"><table class="stack"><thead><tr><th>Door</th><th>Good for</th><th>How</th></tr></thead><tbody>
-<tr><th scope="row">Inside Windows</th><td>Starting today, on your work laptop if IT agrees</td><td>In PowerShell as administrator: <code>wsl --install</code>, then restart. You get Ubuntu in a window.</td></tr>
+<tr><th scope="row">Inside Windows</th><td>Starting today, on your work laptop if IT agrees</td><td>In PowerShell as administrator: <code>wsl <span>--install</span></code>, then restart. You get Ubuntu in a window.</td></tr>
 <tr><th scope="row">A spare computer</th><td>Learning servers, and the <a href="/rack/">rack track</a></td><td>Ubuntu LTS if you'd like a familiar desktop. Debian for a quiet server.</td></tr>
 <tr><th scope="row">Omarchy</th><td>People who want to live on the keyboard</td><td>DHH's ready-made desktop, built on Arch. Try it from a USB stick first, at <a href="#linux-7">stop 7</a>.</td></tr>
 </tbody></table></div>
@@ -75,9 +75,11 @@
 <section class="stop" id="linux-3" data-step="linux-3"><span class="dot" aria-hidden="true">3</span>
 <h2 id="install-your-gis-tools">Install your GIS tools</h2>
 <p>On Linux you don't hunt for installers. You ask for a program by name.</p>
-<div class="code"><p>Ubuntu or Debian</p><pre tabindex="0"><code>sudo apt update &amp;&amp; sudo apt install qgis gdal-bin postgresql-client</code></pre></div>
+<div class="code"><p>Ubuntu or Debian</p><pre tabindex="0"><code>sudo apt update &amp;&amp; sudo apt install qgis gdal-bin postgresql-client curl</code></pre></div>
 <div class="code"><p>Arch or Omarchy</p><pre tabindex="0"><code>sudo pacman -S qgis gdal arrow duckdb postgresql-libs</code></pre></div>
-<div class="code"><p>DuckDB on Ubuntu or Debian</p><pre tabindex="0"><code>curl https://install.duckdb.org | sh</code></pre></div>
+<div class="code"><p>DuckDB on Ubuntu or Debian</p><pre tabindex="0"><code>curl https://install.duckdb.org | sh
+echo 'export PATH="$HOME/.duckdb/cli/latest:$PATH"' &gt;&gt; ~/.bashrc
+source ~/.bashrc</code></pre></div>
 <p>Then ask each one who it is:</p>
 <div class="code"><pre tabindex="0"><code>gdalinfo --version
 duckdb --version</code></pre></div>
@@ -91,23 +93,23 @@ duckdb --version</code></pre></div>
 <section class="stop" id="linux-4" data-step="linux-4"><span class="dot" aria-hidden="true">4</span>
 <h2 id="gdal-is-your-toolbox">GDAL is your toolbox</h2>
 <p>GDAL sits underneath almost every GIS program there is. On the command line, you can use it directly. Its newer commands read like the names of the tools you know. These examples use <code>farms.gpkg</code> and <code>kona.tif</code> from <a href="/cloud-native/#cloud-5">cloud-native stops 5 and 6</a>. Any layer of yours works too.</p>
-<div class="tablebox"><table class="stack"><thead><tr><th>In Pro</th><th>With GDAL 3.12 or newer</th></tr></thead><tbody>
+<div class="tablebox"><table class="stack"><thead><tr><th>In Pro</th><th>With GDAL 3.13 or newer</th></tr></thead><tbody>
 <tr><th scope="row">Layer properties</th><td><code>gdal info farms.gpkg</code></td></tr>
 <tr><th scope="row">Export Features</th><td><code>gdal vector convert yourlayer.shp yourlayer.gpkg</code></td></tr>
-<tr><th scope="row">Project</th><td><code>gdal vector reproject --output-crs=EPSG:32604 farms.gpkg farms_utm.gpkg</code></td></tr>
+<tr><th scope="row">Project</th><td><code>gdal vector reproject <span>--output-crs=EPSG:32604</span> farms.gpkg farms_utm.gpkg</code></td></tr>
 <tr><th scope="row">Select, then export</th><td><code>gdal vector filter --where "island = 'Kauai'" farms.gpkg kauai.gpkg</code></td></tr>
-<tr><th scope="row">Buffer</th><td><code>gdal vector buffer --distance=100 farms_utm.gpkg near_farms.gpkg</code></td></tr>
-<tr><th scope="row">Clip</th><td><code>gdal vector clip --bbox=-156,19.4,-155.8,19.7 farms.gpkg kona.gpkg</code></td></tr>
+<tr><th scope="row">Buffer</th><td><code>gdal vector buffer <span>--distance=100</span> farms_utm.gpkg near_farms.gpkg</code></td></tr>
+<tr><th scope="row">Clip</th><td><code>gdal vector clip <span>--bbox=-156,19.4,-155.8,19.7</span> farms.gpkg kona.gpkg</code></td></tr>
 <tr><th scope="row">Check Geometry</th><td><code>gdal vector check-geometry farms.gpkg problems.gpkg</code></td></tr>
 <tr><th scope="row">Repair Geometry</th><td><code>gdal vector make-valid farms.gpkg fixed.gpkg</code></td></tr>
-<tr><th scope="row">Contour</th><td><code>gdal raster contour --interval=100 kona.tif contours.gpkg</code></td></tr>
-<tr><th scope="row">Project Raster</th><td><code>gdal raster reproject --output-crs=EPSG:32605 kona.tif kona_utm.tif</code></td></tr>
+<tr><th scope="row">Contour</th><td><code>gdal raster contour <span>--interval=100</span> kona.tif contours.gpkg</code></td></tr>
+<tr><th scope="row">Project Raster</th><td><code>gdal raster reproject <span>--output-crs=EPSG:32605</span> kona.tif kona_utm.tif</code></td></tr>
 <tr><th scope="row">Slope</th><td><code>gdal raster slope kona_utm.tif slope.tif</code></td></tr>
 </tbody></table></div>
 <p>You can chain steps without saving the in-between files. This takes the big farms, projects them and writes one result:</p>
 <div class="code"><pre tabindex="0"><code>gdal vector pipeline read farms.gpkg ! filter --where "acres &gt; 100" ! reproject --output-crs=EPSG:32604 ! write big_farms.gpkg</code></pre></div>
 <div class="note trap"><b>Watch out:</b> buffer distances use the units of your data. Buffer something in degrees and <code>100</code> means 100 degrees. Project first. <a href="/degrees/">More on that here.</a></div>
-<p class="fine">Add <code>--overwrite</code> to replace an existing file. The project calls these commands provisional, so small details may still change.</p>
+<p class="fine">On GDAL 3.12, type <code>--dst-crs</code> instead of <code>--output-crs</code>. Add <code>--overwrite</code> to replace an existing file. The project calls these commands provisional, so small details may still change.</p>
 <label class="check"><input type="checkbox" value="linux-4"><span>I did a Pro job in one line</span></label>
 <a class="up" href="#route">All stops</a>
 </section>
@@ -176,8 +178,12 @@ systemctl list-timers
 journalctl -u gis-backup</code></pre></div>
 <p><code>Persistent=true</code> is the nice part. If the computer was off at 2:30, the job runs when it comes back.</p>
 <p>If you need <code>sudo</code> to run Docker, delete the <code>User=you</code> line so the job runs as the administrator.</p>
-<p>A backup on the same computer only helps with mistakes, not with a dead disk. Add a last line that copies it somewhere else:</p>
-<div class="code"><pre tabindex="0"><code>rsync -a backups/ you@other-computer:gis-backups/</code></pre></div>
+<p>A backup on the same computer only helps with mistakes, not with a dead disk. So copy it to another computer. First let the server log in there without a password. Both computers need <code>rsync</code>:</p>
+<div class="code"><p>Once, on the server</p><pre tabindex="0"><code>sudo apt install rsync
+[ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
+ssh-copy-id you@other-computer</code></pre></div>
+<p>If you deleted the <code>User=you</code> line, run <code>sudo -i</code> first, because the job logs in as the administrator. Then:</p>
+<div class="code"><p>New last line in gis-backup.sh</p><pre tabindex="0"><code>rsync -a backups/ you@other-computer:gis-backups/</code></pre></div>
 <div class="note"><b>In ArcGIS terms:</b> this is a scheduled geoprocessing task, or a Windows Task Scheduler entry, that keeps a diary.</div>
 <label class="check"><input type="checkbox" value="linux-6"><span>A job ran while I did something else</span></label>
 <a class="up" href="#route">All stops</a>
@@ -201,7 +207,7 @@ journalctl -u gis-backup</code></pre></div>
 <p><a href="https://omarchy.org">Omarchy</a> comes set up with a terminal, an editor, Docker and good looks. Put the installer on a USB stick, start from it, and press <kbd>Space</kbd> on the welcome screen for a live desktop that leaves your disks alone. <kbd>Super</kbd>+<kbd>Space</kbd> opens the menu, <kbd>Super</kbd>+<kbd>Return</kbd> opens a terminal and <kbd>Super</kbd>+<kbd>K</kbd> lists every shortcut.</p>
 <div class="note trap"><b>Watch out:</b> the full install can <strong>erase the drive</strong>. Read the <a href="https://omarchy.org/manual/getting-started/">getting started page</a> first, and use a spare computer.</div>
 <h3 id="keep-arcgis-pro-close">Keep ArcGIS Pro close</h3>
-<p>Leave Pro on a Windows PC and connect to it from Linux with Remote Desktop. The app is called Remmina, or you can use one command:</p>
+<p>Leave Pro on a Windows PC and connect to it from Linux with Remote Desktop. The app is called Remmina, or you can use one command. Install it first with <code>sudo apt install freerdp3-x11</code>, or <code>sudo pacman -S freerdp</code> on Arch:</p>
 <div class="code"><pre tabindex="0"><code>xfreerdp3 /v:my-windows-pc /u:me +clipboard +dynamic-resolution</code></pre></div>
 <p>The Windows PC needs Windows Pro or Enterprise, not Home. You get Linux for the pipelines and Pro for the maps.</p>
 <label class="check"><input type="checkbox" value="linux-7"><span>I can reach my server by typing two words</span></label>
