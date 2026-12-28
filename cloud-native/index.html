@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00212a">
+<meta name="description" content="Eight stops: query open data with DuckDB, read elevation and imagery from the cloud with GDAL, and publish a map as one PMTiles file.">
+<link rel="canonical" href="https://gis.coffee/cloud-native/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gis.coffee/cloud-native/">
+<meta property="og:title" content="Cloud-native GIS">
+<meta property="og:description" content="Eight stops: query open data with DuckDB, read elevation and imagery from the cloud with GDAL, and publish a map as one PMTiles file.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cloud-native GIS | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="cloud">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <span class="tag">Track 1</span>
+  <h1>Big data, small computer</h1>
+  <p class="lede">Modern files can answer questions from across the internet. You'll map your town's coffee shops, measure the farms coffee comes from, and publish it all without running a server.</p>
+  <div class="btns"><a class="btn" href="#cloud-1">Start at stop 1</a></div>
+</div></header>
+<main id="main" class="wrap">
+<h2 id="the-route">The route</h2>
+<p>The order follows Matt Forrest's <a href="https://forrest.nyc/the-complete-modern-gis-roadmap/">modern GIS roadmap</a>: get the data right, then analyze, then deliver. You need a laptop. You don't need to know how to code.</p>
+<ol class="toc"><li data-step="cloud-1"><a href="#cloud-1"><i>1</i>Set up your bench</a></li><li data-step="cloud-2"><a href="#cloud-2"><i>2</i>Pull one town out of 99 million places</a></li><li data-step="cloud-3"><a href="#cloud-3"><i>3</i>Look at it before you believe it</a></li><li data-step="cloud-4"><a href="#cloud-4"><i>4</i>Ask better questions</a></li><li data-step="cloud-5"><a href="#cloud-5"><i>5</i>Turn an ArcGIS layer into a file you own</a></li><li data-step="cloud-6"><a href="#cloud-6"><i>6</i>Measure elevation without downloading the planet</a></li><li data-step="cloud-7"><a href="#cloud-7"><i>7</i>Publish the map as one file</a></li><li data-step="cloud-8"><a href="#cloud-8"><i>8</i>Make it repeatable, then make it automatic</a></li></ol>
+<div style="margin-top:48px"><section class="stop" id="cloud-1" data-step="cloud-1"><span class="dot" aria-hidden="true">1</span>
+<h2 id="set-up-your-bench">Set up your bench</h2>
+<p>You need a few free tools. For what each is like in ArcGIS, keep the <a href="/tools/">tools tour</a> open. This track leads to two maps: the coffee shops in your town, and the farms coffee comes from.</p>
+<ul><li><strong>DuckDB</strong>, a database in one small program. It asks the questions.</li><li><strong>ArcGIS Pro or QGIS</strong>, whichever you like. It shows you the answers.</li><li><strong>GDAL</strong>, which converts and measures almost anything. You may already have it, because QGIS installs it.</li><li><strong>Git</strong>, which remembers what you did.</li></ul>
+<div class="code"><p>Windows, in PowerShell</p><pre tabindex="0"><code>winget install DuckDB.cli</code></pre></div>
+<div class="code"><p>Mac</p><pre tabindex="0"><code>brew install duckdb gdal</code></pre></div>
+<div class="code"><p>Arch Linux or Omarchy</p><pre tabindex="0"><code>sudo pacman -S duckdb gdal arrow</code></pre></div>
+<p>Make a folder and step inside:</p>
+<div class="code"><pre tabindex="0"><code>mkdir coffee
+cd coffee
+duckdb coffee.duckdb</code></pre></div>
+<p>You're talking to a database, and it lives in one file. Type <code>SELECT 6 * 7;</code> and press Enter. Type <code>.exit</code> to leave.</p>
+<div class="note"><b>In ArcGIS terms:</b> <code>coffee.duckdb</code> is your file geodatabase. DuckDB is the attribute table, the Python window and half the toolbox.</div>
+<p>For GDAL on Windows, install <a href="https://qgis.org/download/">QGIS</a> and open the OSGeo4W Shell from the Start menu. Type <code>gdal --version</code>. You want 3.11 or newer, because this track uses the newer <code>gdal</code> commands.</p>
+<label class="check"><input type="checkbox" value="cloud-1"><span>DuckDB answered me</span></label>
+</section>
+<section class="stop" id="cloud-2" data-step="cloud-2"><span class="dot" aria-hidden="true">2</span>
+<h2 id="pull-one-town-out-of-99-million-places">Pull one town out of 99 million places</h2>
+<p>Overture Maps publishes a free dataset of places worldwide. It's 13 GB. You're going to take only your town.</p>
+<p>Save this as <code>shops.sql</code> and change the four numbers to a box around where you live. In most web maps you can right-click to copy a latitude and longitude.</p>
+<div class="code"><p>shops.sql</p><pre tabindex="0"><code>INSTALL spatial; LOAD spatial;
+INSTALL httpfs;  LOAD httpfs;
+SET geometry_always_xy = true;
+CREATE OR REPLACE SECRET overture (TYPE s3, PROVIDER config, REGION 'us-west-2');
+
+-- Your town: change these four numbers
+SET VARIABLE west  = -122.45;
+SET VARIABLE east  = -122.25;
+SET VARIABLE south =   47.50;
+SET VARIABLE north =   47.72;
+
+-- Always use the newest release
+SET VARIABLE release = (SELECT latest FROM read_json('https://stac.overturemaps.org/catalog.json'));
+
+CREATE OR REPLACE TABLE shops AS
+SELECT id, names.primary AS name, confidence, geometry
+FROM read_parquet('s3://overturemaps-us-west-2/release/' || getvariable('release') || '/theme=places/type=place/*')
+WHERE bbox.xmin BETWEEN getvariable('west')  AND getvariable('east')
+  AND bbox.ymin BETWEEN getvariable('south') AND getvariable('north')
+  AND basic_category = 'coffee_shop';
+
+COPY shops TO 'shops.parquet';
+COPY shops TO 'shops.gpkg' WITH (FORMAT gdal, DRIVER 'GPKG');
+SELECT count(*) AS shops FROM shops;</code></pre></div>
+<p>Run it from your terminal, not from inside DuckDB:</p>
+<div class="code"><pre tabindex="0"><code>duckdb coffee.duckdb -f shops.sql</code></pre></div>
+<p>Ours took 7 to 13 seconds and found 792 coffee shops in Seattle. <a href="/range-requests/">Here's how it stayed so small.</a></p>
+<h3 id="read-it-line-by-line">Read it line by line</h3>
+<ul><li><code>spatial</code> adds map functions, and <code>httpfs</code> reads files over the internet.</li><li><code>geometry_always_xy</code> says longitude comes first. DuckDB 2.0 stops with an error on some functions until you choose.</li><li><code>release</code> looks up the newest version. Overture deletes old ones, so a date typed by hand will break.</li><li><code>bbox</code> is the speed trick. It lets DuckDB skip parts of the file that can't hold your town.</li></ul>
+<p>Not a coffee person? Swap <code>coffee_shop</code> for <code>park</code>, <code>school</code> or <code>pharmacy</code>.</p>
+<div class="note trap"><b>Watch out:</b> guides written before September 2026 filter on a column called <code>categories</code>. It was removed. Use <code>basic_category</code> or <code>taxonomy</code>.</div>
+<label class="check"><input type="checkbox" value="cloud-2"><span>I have the shops for my own town</span></label>
+</section>
+<section class="stop" id="cloud-3" data-step="cloud-3"><span class="dot" aria-hidden="true">3</span>
+<h2 id="look-at-it-before-you-believe-it">Look at it before you believe it</h2>
+<p>Your script also wrote <code>shops.gpkg</code>. Both desktop programs open it.</p>
+<ul><li><strong>ArcGIS Pro:</strong> Add Data, then browse into the GeoPackage and pick the layer. Pro also reads the <code>.parquet</code> file directly, in version 3.5 and later.</li><li><strong>QGIS:</strong> drag the file onto the window.</li></ul>
+<p>Now be suspicious:</p>
+<ul><li>Is your favorite place missing? Is a closed one still there?</li><li>Are any dots in a lake?</li><li>Sort by <code>confidence</code>. Where would you draw the line?</li></ul>
+<p>This is the most valuable habit on this site, and you already have it. Tools change. Knowing that a dot looks wrong doesn't.</p>
+<label class="check"><input type="checkbox" value="cloud-3"><span>I found at least one thing wrong with the data</span></label>
+</section>
+<section class="stop" id="cloud-4" data-step="cloud-4"><span class="dot" aria-hidden="true">4</span>
+<h2 id="ask-better-questions">Ask better questions</h2>
+<p>Do the first seven exercises in the <a href="/sql/">SQL lab</a>. They go from <code>SELECT</code> to a spatial join, with a map for every answer.</p>
+<p>Then try one on your own town. Open it with <code>duckdb coffee.duckdb</code> and use your own point:</p>
+<div class="code"><p>The five nearest to you</p><pre tabindex="0"><code>LOAD spatial;
+SET geometry_always_xy = true;
+
+SELECT name,
+       round(ST_Distance_Sphere(geometry, ST_Point(-122.3493, 47.6205))) AS metres
+FROM shops
+ORDER BY metres
+LIMIT 5;</code></pre></div>
+<p>Longitude goes first. If your nearest coffee is 9,000 km away, you've swapped them. Everyone does it once.</p>
+<h3 id="raw-clean-ready">Raw, clean, ready</h3>
+<p>Matt Forrest's roadmap keeps data in three layers: as it arrived, after you fixed it, and the small table your map uses. Data people say bronze, silver and gold. You'll say “never overwrite the original”.</p>
+<label class="check"><input type="checkbox" value="cloud-4"><span>I know my town's nearest coffee</span></label>
+</section>
+<section class="stop" id="cloud-5" data-step="cloud-5"><span class="dot" aria-hidden="true">5</span>
+<h2 id="turn-an-arcgis-layer-into-a-file-you-own">Turn an ArcGIS layer into a file you own</h2>
+<p>Thousands of governments publish through ArcGIS, and any public layer can hand you its data. The state of Hawaii maps its farmland by crop, so let's take the coffee.</p>
+<div class="code"><p>One line. On Windows, type curl.exe instead of curl.</p><pre tabindex="0"><code>curl -o farms.geojson "https://geodata.hawaii.gov/arcgis/rest/services/LandUseLandCover/MapServer/19/query?where=crops_2020%3D%27Coffee%27&amp;outFields=objectid,island,acreage&amp;outSR=4326&amp;orderByFields=objectid&amp;f=geojson"</code></pre></div>
+<p>That web address is a query, and you can read it. <code>where</code> is the filter, <code>outFields</code> picks columns and <code>f</code> is the format.</p>
+<div class="code"><p>farms.sql</p><pre tabindex="0"><code>LOAD spatial;
+SET geometry_always_xy = true;
+CREATE OR REPLACE TABLE farms AS
+SELECT objectid AS id, island, acreage AS acres, geom AS geometry
+FROM ST_Read('farms.geojson');
+COPY farms TO 'farms.parquet';
+COPY farms TO 'farms.gpkg' WITH (FORMAT gdal, DRIVER 'GPKG', LAYER_NAME 'farms');
+SELECT island, count(*) AS fields, round(sum(acres)) AS acres
+FROM farms GROUP BY island ORDER BY acres DESC;</code></pre></div>
+<div class="code"><pre tabindex="0"><code>duckdb coffee.duckdb -f farms.sql</code></pre></div>
+<p>You get 710 coffee fields. Kauai has 10 of them covering 3,806 acres. The Big Island has 681 covering 6,028. That's two completely different ways to grow coffee.</p>
+<div class="note trap"><b>Watch out:</b> ArcGIS layers have a limit on how many records they return at once, often 1,000 or 2,000. This one allows 5,000, so one request is enough. Always compare your count with the layer's. The <a href="/field/#field-7">field track</a> has a script that does both.</div>
+<p class="fine">Credit when you use it: Perroy, R., &amp; Collier, E. (2021). 2020 Update to the Hawaii Statewide Agricultural Land Use Baseline. Hawaii State Department of Agriculture.</p>
+<label class="check"><input type="checkbox" value="cloud-5"><span>I have 710 coffee fields on my computer</span></label>
+</section>
+<section class="stop" id="cloud-6" data-step="cloud-6"><span class="dot" aria-hidden="true">6</span>
+<h2 id="measure-elevation-without-downloading-the-planet">Measure elevation without downloading the planet</h2>
+<p>How high does Kona coffee grow? You need elevation. The Copernicus model covers the world in files called Cloud Optimized GeoTIFFs, or COGs, and GDAL can read just the corner you need.</p>
+<p>These are single long lines, in your terminal:</p>
+<div class="code"><p>1. Cut out the Kona coast</p><pre tabindex="0"><code>gdal raster clip --bbox=-156.0,19.25,-155.8,19.75 --bbox-crs=EPSG:4326 /vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N19_00_W156_00_DEM/Copernicus_DSM_COG_10_N19_00_W156_00_DEM.tif kona.tif</code></pre></div>
+<div class="code"><p>2. Average elevation for every field</p><pre tabindex="0"><code>gdal raster zonal-stats --zones farms.gpkg --stat mean --include-field id --include-field acres kona.tif elevation.csv</code></pre></div>
+<div class="code"><p>3. Sum it up, in DuckDB</p><pre tabindex="0"><code>SELECT count(*) AS fields,
+       round(quantile_cont(mean, 0.1)) AS low,
+       round(median(mean)) AS middle,
+       round(quantile_cont(mean, 0.9)) AS high
+FROM read_csv('elevation.csv', nullstr=['nan', ''])
+WHERE mean IS NOT NULL;</code></pre></div>
+<p>We got 594 fields: a low of 265 metres, a middle of 440 and a high of 617. Four out of five sit in that range. Fields outside our box come back as <code>nan</code>, so we skip them.</p>
+<div class="note"><b>In ArcGIS terms:</b> <code>/vsicurl/</code> means “this file is on the web”. Step 1 is Clip Raster. Step 2 is Zonal Statistics as Table.</div>
+<h3 id="bonus-a-cloud-free-photo-from-space">Bonus: a cloud-free photo from space</h3>
+<p>Satellite images have a search engine too, called STAC. Save this as <code>search.json</code>:</p>
+<div class="code"><p>search.json</p><pre tabindex="0"><code>{
+  "collections": ["sentinel-2-c1-l2a"],
+  "bbox": [-122.42, 47.55, -122.25, 47.70],
+  "datetime": "2026-06-01T00:00:00Z/2026-09-30T00:00:00Z",
+  "query": { "eo:cloud_cover": { "lt": 5 } },
+  "sortby": [{ "field": "properties.eo:cloud_cover", "direction": "asc" }],
+  "limit": 3
+}</code></pre></div>
+<div class="code"><pre tabindex="0"><code>curl -H "Content-Type: application/json" -d "@search.json" -o results.json https://earth-search.aws.element84.com/v1/search</code></pre></div>
+<p>Open <code>results.json</code> and find a link ending in <code>TCI.tif</code>. That's the true-color picture. Put it after <code>/vsicurl/</code> in the clip command, with your own box. Ours cut Seattle out of a 300 MB image in under five seconds. Look at the result, because a “cloud-free” scene can also be mostly empty.</p>
+<label class="check"><input type="checkbox" value="cloud-6"><span>I know how high Kona coffee grows</span></label>
+</section>
+<section class="stop" id="cloud-7" data-step="cloud-7"><span class="dot" aria-hidden="true">7</span>
+<h2 id="publish-the-map-as-one-file">Publish the map as one file</h2>
+<p>PMTiles packs a whole zoomable map into a single file. Put it on any ordinary web host and you're done. There's no map server.</p>
+<div class="code"><pre tabindex="0"><code>gdal vector convert --co MINZOOM=5 --co MAXZOOM=13 farms.gpkg farms.pmtiles</code></pre></div>
+<p>Our 710 farms fit in 350 KB. Now the page. Save it as <code>index.html</code> in the same folder:</p>
+<div class="code"><p>index.html</p><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;Where Hawaii grows coffee&lt;/title&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.css"&gt;
+&lt;style&gt;html, body, #map { height: 100%; margin: 0 }&lt;/style&gt;
+&lt;div id="map"&gt;&lt;/div&gt;
+&lt;script type="importmap"&gt;
+{ "imports": {
+  "maplibre-gl": "https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs",
+  "pmtiles": "https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/+esm"
+} }
+&lt;/script&gt;
+&lt;script type="module"&gt;
+import * as maplibregl from 'maplibre-gl';
+import { Protocol } from 'pmtiles';
+
+maplibregl.addProtocol('pmtiles', new Protocol().tile);
+
+const map = new maplibregl.Map({
+  container: 'map',
+  style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [-155.9, 19.55],   // longitude first
+  zoom: 10
+});
+
+map.on('load', () =&gt; {
+  map.addSource('farms', {
+    type: 'vector',
+    url: 'pmtiles://' + new URL('farms.pmtiles', location.href),
+    attribution: 'Perroy &amp;amp; Collier (2021), Hawaii Department of Agriculture'
+  });
+  map.addLayer({
+    id: 'farms', type: 'fill', source: 'farms', 'source-layer': 'farms',
+    paint: { 'fill-color': '#859900', 'fill-opacity': 0.7, 'fill-outline-color': '#073642' }
+  });
+});
+
+map.on('click', 'farms', e =&gt; {
+  const farm = e.features[0].properties;
+  new maplibregl.Popup()
+    .setLngLat(e.lngLat)
+    .setText(`${farm.island}: ${Math.round(farm.acres)} acres`)   // setText, not setHTML
+    .addTo(map);
+});
+&lt;/script&gt;
+&lt;/html&gt;</code></pre></div>
+<h3 id="see-it-on-your-computer">See it on your computer</h3>
+<p>PMTiles needs a web server that can send part of a file. Python's built-in one can't, so use Caddy:</p>
+<div class="code"><p>Windows</p><pre tabindex="0"><code>winget install CaddyServer.Caddy
+caddy file-server --listen 127.0.0.1:8000</code></pre></div>
+<p>On a Mac it's <code>brew install caddy</code>, then the same second line. Open <code>http://localhost:8000</code>.</p>
+<h3 id="put-it-on-the-internet">Put it on the internet</h3>
+<p>Push the folder to a public GitHub repository, then turn on Pages in its settings. That's how this site works. Pages has a size limit of 1 GB, and it isn't meant for running a business. For bigger maps, look at Cloudflare R2, which doesn't charge for downloads.</p>
+<div class="note trap"><b>Watch out:</b> everything in a public repository is public, including its history. Farm fields from an open dataset are fine. Client data, photos with locations and passwords are not.</div>
+<label class="check"><input type="checkbox" value="cloud-7"><span>My map has a web address</span></label>
+</section>
+<section class="stop" id="cloud-8" data-step="cloud-8"><span class="dot" aria-hidden="true">8</span>
+<h2 id="make-it-repeatable-then-make-it-automatic">Make it repeatable, then make it automatic</h2>
+<p>The script is the product. The data files are only what falls out of it. So save the script:</p>
+<div class="code"><p>Inside your coffee folder</p><pre tabindex="0"><code>git init
+echo "*.duckdb" &gt; .gitignore
+git add .
+git commit -m "Coffee shops and farms"</code></pre></div>
+<p>Then let a robot rerun it each month. Save this as <code>.github/workflows/refresh.yml</code>:</p>
+<div class="code"><p>refresh.yml</p><pre tabindex="0"><code>name: Refresh shops
+on:
+  schedule:
+    - cron: "0 9 28 * *"   # 09:00 UTC on the 28th
+  workflow_dispatch:        # adds a Run button
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://install.duckdb.org | sh
+      - run: ~/.duckdb/cli/latest/duckdb coffee.duckdb -f shops.sql
+      - run: |
+          git config user.name "refresh-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add shops.parquet shops.gpkg
+          git diff --cached --quiet || git commit -m "Fresh data"
+          git push</code></pre></div>
+<p>Teach it to say no. Add this to the end of <code>shops.sql</code>, with a number that suits your town. If the data comes back broken, the job stops and nothing is published:</p>
+<div class="code"><pre tabindex="0"><code>SELECT CASE WHEN count(*) &lt; 10
+            THEN error('Too few shops, not publishing')
+            ELSE 'looks fine' END AS check_result
+FROM shops;</code></pre></div>
+<div class="note small"><b>Keep it small:</b> Forrest's scheduling ladder starts with a simple timer, then GitHub Actions, and only then the big orchestration tools. Most small shops never need the third step.</div>
+<label class="check"><input type="checkbox" value="cloud-8"><span>A robot refreshed my data, or refused to</span></label>
+</section></div>
+<h2 id="when-not-to-do-this">When not to do this</h2>
+<ul><li><strong>Several people edit the data.</strong> Files are for reading. Editing wants a database, which is the <a href="/rack/">rack track</a>.</li><li><strong>The job is small and happens once.</strong> A GeoPackage and an hour in Pro is a perfectly good answer.</li><li><strong>The people receiving it expect a shapefile.</strong> Give them one, and offer the better format alongside.</li></ul>
+<h2 id="go-deeper">Go deeper</h2>
+<ul><li><a href="https://guide.cloudnativegeo.org/">The Cloud-Native Geospatial guide</a> explains each format and when to use it.</li><li>Matt Forrest's book <a href="https://locatepress.com/book/spatial-sql"><em>Spatial SQL</em></a>, once the SQL lab feels easy.</li><li><a href="https://duckdb.org/docs/current/core_extensions/spatial/functions">DuckDB's spatial functions</a>. Skim the list once so you know what exists.</li></ul>
+<p class="fine" style="margin-top:26px"><strong>What was tested:</strong> every query, GDAL command and web page here was run in December 2026 on Windows, with DuckDB 2.0.1 and GDAL 3.13.4. The Mac and Linux installs and the GitHub robot come from official docs and weren't run.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/ship/">Next: ship one with an agent</a><a class="btn line" href="/range-requests/">Read: how range requests work</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

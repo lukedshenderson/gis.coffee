@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00212a">
+<meta name="description" content="Six stops: scope a small map, give an AI agent safe boundaries and house rules, check its work automatically, and publish.">
+<link rel="canonical" href="https://gis.coffee/ship/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gis.coffee/ship/">
+<meta property="og:title" content="Ship a map with an AI agent">
+<meta property="og:description" content="Six stops: scope a small map, give an AI agent safe boundaries and house rules, check its work automatically, and publish.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Ship a map with an AI agent | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body class="agent">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <span class="tag">Track 5</span>
+  <h1>Ship a real map in two days, with an agent</h1>
+  <p class="lede">AI agents can write most of the code now. Your job is choosing the right small thing, setting the rules, and knowing when the map is wrong. That's GIS work.</p>
+  <div class="btns"><a class="btn" href="#ship-1">Start at stop 1</a><a class="btn line" href="/apps/coffee-belt/">See what you'll make</a></div>
+</div></header>
+<main id="main" class="wrap">
+<h2 id="why-this-works-for-a-small-shop">Why this works for a small shop</h2>
+<p>DHH's idea of a <a href="https://world.hey.com/dhh/the-one-person-framework-711e6318">one person framework</a> was that good defaults let one person build what used to take a team. Agents push that further. But they multiply whatever you give them. Clear limits and good checks get multiplied. So does a vague request.</p>
+<p>You'll need an agent tool, a folder and some data. Doing the <a href="/sql/">SQL lab</a> first helps, because you can't supervise what you can't read.</p>
+<ol class="toc"><li data-step="ship-1"><a href="#ship-1"><i>1</i>Pick a two-day map</a></li><li data-step="ship-2"><a href="#ship-2"><i>2</i>Give the agent a small, safe room</a></li><li data-step="ship-3"><a href="#ship-3"><i>3</i>Write down how you work</a></li><li data-step="ship-4"><a href="#ship-4"><i>4</i>Write the checks before the map</a></li><li data-step="ship-5"><a href="#ship-5"><i>5</i>Ask, look, commit</a></li><li data-step="ship-6"><a href="#ship-6"><i>6</i>Ship it, then stop</a></li></ol>
+<div style="margin-top:48px"><section class="stop" id="ship-1" data-step="ship-1"><span class="dot" aria-hidden="true">1</span>
+<h2 id="pick-a-two-day-map">Pick a two-day map</h2>
+<p>Before you open any tool, decide how much time the idea deserves. Then shrink the idea until it fits. 37signals calls this an <a href="https://basecamp.com/shapeup/1.2-chapter-03">appetite</a>. Write it in five lines:</p>
+<div class="code"><p>pitch.md</p><pre tabindex="0"><code>Problem:   People keep asking how high our coffee grows.
+Appetite:  Two days.
+The map:   All the fields, with a slider for elevation.
+Done when: Someone can answer the question on their phone in 10 seconds.
+Not doing: Search, logins, printing, other crops.</code></pre></div>
+<p>The last line matters most. An agent will cheerfully build all of it, and you'll be the one who has to look after it.</p>
+<p>That pitch became <a href="/apps/coffee-belt/">this app</a>. Yours could be hydrants past their inspection date, or parks without shade.</p>
+<label class="check"><input type="checkbox" value="ship-1"><span>I have a pitch, and the “not doing” line hurt a little</span></label>
+</section>
+<section class="stop" id="ship-2" data-step="ship-2"><span class="dot" aria-hidden="true">2</span>
+<h2 id="give-the-agent-a-small-safe-room">Give the agent a small, safe room</h2>
+<p>An AI agent like Claude Code or Codex works in a folder. It reads files, writes code, runs commands and tries again. So the folder you give it decides how much good and how much harm it can do.</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>It gets</th><th>It never gets</th></tr></thead><tbody>
+<tr><td data-t="It gets">One project folder, in Git</td><td data-t="It never gets">Your home folder or the shared drive</td></tr>
+<tr><td data-t="It gets">A copy of the data, or a look-only key</td><td data-t="It never gets">The key that edits, or the admin password</td></tr>
+<tr><td data-t="It gets">Permission to run your checks</td><td data-t="It never gets">Permission to push, publish or delete</td></tr>
+</tbody></table></div>
+<p>If you built the <a href="/rack/">rack</a>, you already made the right key. <code>gis_share</code> can only see what's safe for strangers, so it's safe for an agent too.</p>
+<div class="code"><p>Start the project</p><pre tabindex="0"><code>mkdir coffee-belt &amp;&amp; cd coffee-belt
+git init</code></pre></div>
+<div class="note trap"><b>Watch out:</b> whatever an agent reads may be sent to the company that runs it. Check your organization's rules before pointing one at customer records, and don't paste passwords into a chat. A look-only key to public data avoids the whole question.</div>
+<label class="check"><input type="checkbox" value="ship-2"><span>The agent can only reach data I could post on a billboard</span></label>
+</section>
+<section class="stop" id="ship-3" data-step="ship-3"><span class="dot" aria-hidden="true">3</span>
+<h2 id="write-down-how-you-work">Write down how you work</h2>
+<p>Agents are fast and forgetful. A page of house rules beats repeating yourself, and most agent tools read a file called <code>AGENTS.md</code> on their own. If yours looks for <code>CLAUDE.md</code>, make that file a single line: <code>@AGENTS.md</code>.</p>
+<div class="code"><p>AGENTS.md</p><pre tabindex="0"><code># How we work here
+
+We make small, complete maps. One person must be able to read all of it.
+
+## The data
+- Coordinates are longitude first, EPSG:4326, unless a file says otherwise.
+- Never measure in degrees or in EPSG:3857. Project to UTM first, or measure on the sphere.
+- Never change the originals. Write new files.
+
+## The code
+- One HTML file and one data file per map. No framework, no build step.
+- MapLibre 6 loads as a module. Pin exact versions.
+- Use setText for data in pop-ups, never setHTML.
+- Must work on a phone, and with a keyboard.
+
+## The rules
+- You may read the share schema. You may not ask for any other key.
+- Don't open .env, headers.txt or anything in ~/.ssh.
+- Don't push. Don't delete. Tell me and I'll do it.
+- Run `bash check.sh` before you say you're finished, and show me the result.
+- If you aren't sure, say so. A question is cheaper than a wrong map.</code></pre></div>
+<p>Every rule there is a mistake somebody has made. When the agent makes a new one, add a line. After a few projects this file is worth more than any of the maps.</p>
+<div class="note"><b>In ArcGIS terms:</b> it's the metadata standard and the new-hire handbook, except this reader follows it every time. Well, nearly.</div>
+<label class="check"><input type="checkbox" value="ship-3"><span>My house rules fit on one page</span></label>
+</section>
+<section class="stop" id="ship-4" data-step="ship-4"><span class="dot" aria-hidden="true">4</span>
+<h2 id="write-the-checks-before-the-map">Write the checks before the map</h2>
+<p>This is what makes working with an agent safe. You can't read every line it writes at the speed it writes them. But you know what a right answer looks like, so teach the computer to look for it.</p>
+<div class="code"><p>checks.sql</p><pre tabindex="0"><code>-- Every check must pass, or nothing ships. Add one each time something goes wrong.
+LOAD spatial;
+CREATE TEMP TABLE t AS SELECT * FROM ST_Read('check.geojson');
+
+SELECT CASE WHEN count(*) BETWEEN 600 AND 900 THEN 'ok   count'
+       ELSE error('count: expected 600 to 900 fields, got ' || count(*)) END FROM t;
+
+SELECT CASE WHEN count(*) = 0 THEN 'ok   place'
+       ELSE error('place: ' || count(*) || ' fields are outside Hawaii. Are the coordinates swapped?') END
+FROM t WHERE NOT (ST_XMin(geom) &gt; -161 AND ST_XMax(geom) &lt; -154 AND ST_YMin(geom) &gt; 18 AND ST_YMax(geom) &lt; 23);
+
+SELECT CASE WHEN count(*) = 0 THEN 'ok   shapes'
+       ELSE error('shapes: ' || count(*) || ' are empty or broken') END
+FROM t WHERE geom IS NULL OR ST_IsEmpty(geom);
+
+SELECT CASE WHEN sum(acres) BETWEEN 10000 AND 12000 THEN 'ok   acres'
+       ELSE error('acres: the state says about 11,070, we got ' || round(sum(acres))) END FROM t;
+
+SELECT CASE WHEN count(*) = 0 THEN 'ok   columns'
+       ELSE error('columns: these must not be public: ' || string_agg(column_name, ', ')) END
+FROM (DESCRIBE t) WHERE column_name NOT IN ('OGC_FID', 'island', 'acres', 'geom');</code></pre></div>
+<div class="code"><p>check.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+ogr2ogr -f GeoJSON new.geojson "PG:$SHARE_DB" -sql "SELECT * FROM share.farms" -nln farms
+mv -f new.geojson check.geojson
+duckdb -bail -noheader -list -f checks.sql
+echo "All checks passed."</code></pre></div>
+<p>We fed these checks five classic mistakes: swapped coordinates, half the rows missing, hectares labelled as acres, Web Mercator numbers and a leaked phone column. All five were caught.</p>
+<p>Notice where the acres number comes from. It's the state's own published total, not our result. <strong>A good check compares against something you didn't make.</strong></p>
+<h3 id="checks-worth-having-for-almost-any-map">Checks worth having for almost any map</h3>
+<ul><li>Is the count about what it was last time?</li><li>Is everything inside the box it should be in?</li><li>Does a total match a number someone else published?</li><li>Are only the approved columns there?</li></ul>
+<label class="check"><input type="checkbox" value="ship-4"><span>I broke my data on purpose and a check caught it</span></label>
+</section>
+<section class="stop" id="ship-5" data-step="ship-5"><span class="dot" aria-hidden="true">5</span>
+<h2 id="ask-look-commit">Ask, look, commit</h2>
+<p>Now work in short loops. Ask for one thing you can see. Look at it. Save it. DHH calls the useful version of this <a href="https://world.hey.com/dhh/promoting-ai-agents-3ee04945">supervised collaboration</a>, and supervised is the important word.</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody>
+<tr><td data-t="Instead of">“Build me a coffee farm app.”</td><td data-t="Try">“Read AGENTS.md and pitch.md. Show the farms on a dark map. Nothing else yet.”</td></tr>
+<tr><td data-t="Instead of">“It's broken, fix it.”</td><td data-t="Try">“On a 375 pixel wide phone, the legend covers the map. Here's a screenshot.”</td></tr>
+<tr><td data-t="Instead of">“Make it better.”</td><td data-t="Try">“Add a slider for elevation. Show how many fields match.”</td></tr>
+<tr><td data-t="Instead of">“Is this right?”</td><td data-t="Try">“How would we know if this were wrong? Add that to checks.sql.”</td></tr>
+</tbody></table></div>
+<h3 id="your-two-minutes-of-looking">Your two minutes of looking</h3>
+<ol><li>Run <code>bash check.sh</code> yourself.</li><li>Open the map on your phone. Find a place you know in real life.</li><li>Read the changes with <code>git diff</code>. Ask about any line you can't explain.</li><li>Then <code>git commit</code>, with a note about why.</li></ol>
+<h3 id="get-a-second-opinion">Get a second opinion</h3>
+<p>DHH <a href="https://newsletter.pragmaticengineer.com/p/dhhs-new-way-of-writing-code">runs two different AI models side by side</a> and reviews what they write. You can do a small version: ask a fresh session, with none of the history, “What's wrong with this?” It isn't attached to the work.</p>
+<h3 id="mistakes-agents-make-with-maps">Mistakes agents make with maps</h3>
+<div class="tablebox"><table class="stack"><thead><tr><th>It does this</th><th>You'll notice because</th></tr></thead><tbody>
+<tr><td data-t="It does this">Measures in degrees</td><td data-t="You'll notice because">Distances are tiny, like 0.004</td></tr>
+<tr><td data-t="It does this">Swaps latitude and longitude</td><td data-t="You'll notice because">Everything is in the ocean, or in Antarctica</td></tr>
+<tr><td data-t="It does this">Uses last year's instructions</td><td data-t="You'll notice because">It insists a column or function exists, and it doesn't</td></tr>
+<tr><td data-t="It does this">Drops rows quietly</td><td data-t="You'll notice because">The count changed and nobody mentioned it</td></tr>
+<tr><td data-t="It does this">Makes up a source</td><td data-t="You'll notice because">The link goes nowhere. Click every one.</td></tr>
+</tbody></table></div>
+<label class="check"><input type="checkbox" value="ship-5"><span>I shipped three small commits, and I can explain each one</span></label>
+</section>
+<section class="stop" id="ship-6" data-step="ship-6"><span class="dot" aria-hidden="true">6</span>
+<h2 id="ship-it-then-stop">Ship it, then stop</h2>
+<p>Day two, after lunch. It answers the question. The checks pass. There are six more things you could add.</p>
+<p>Ship it. Put the files in <code>public</code>, look at the preview on your own network, then push it to GitHub Pages. That's <a href="/rack/#rack-10">stop 10 of the rack track</a>. No rack? Any public GitHub repository with Pages turned on will do.</p>
+<h3 id="then-close-the-loop">Then close the loop</h3>
+<ul><li>Send it to the person who asked, with one question: “Did this answer it?”</li><li>Write the six ideas down. Most will never come up again.</li><li>Add what you learned to <code>AGENTS.md</code>.</li><li>Close the laptop.</li></ul>
+<div class="note small"><b>Keep it small:</b> the best thing an agent gives a small shop isn’t more maps. It’s finished ones.</div>
+<label class="check"><input type="checkbox" value="ship-6"><span>It’s live, and I resisted adding a seventh feature</span></label>
+</section></div>
+<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> <code>checks.sql</code> was run in December 2026 against good data and five planted mistakes. The example app is live on this site. Agent tools change monthly, so this track sticks to habits that work with any of them.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/approach/">Read the approach</a><a class="btn line" href="/rack/#rack-10">Publish it safely</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

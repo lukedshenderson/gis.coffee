@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00212a">
+<meta name="description" content="Plain-language definitions for modern GIS words, from bounding box to WMTS.">
+<link rel="canonical" href="https://gis.coffee/glossary/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gis.coffee/glossary/">
+<meta property="og:title" content="Glossary">
+<meta property="og:description" content="Plain-language definitions for modern GIS words, from bounding box to WMTS.">
+<meta property="og:image" content="https://gis.coffee/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Glossary | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <h1>Glossary</h1>
+  <p class="lede">Plain words for the jargon. If a lesson uses a term you don't know, it's probably here.</p>
+</div></header>
+<main id="main" class="wrap">
+<h2 id="data-and-formats">Data and formats</h2>
+<dl><dt id="bounding-box">Bounding box</dt><dd>The smallest rectangle around something, written west, south, east, north. Computers check it first because it’s quick.</dd>
+<dt id="cog">COG</dt><dd>Cloud Optimized GeoTIFF. A TIFF arranged so a program can read one corner, or a small preview, without downloading it all.</dd>
+<dt id="geojson">GeoJSON</dt><dd>Features written as plain text. Easy to read and share, but slow once it gets past a few megabytes.</dd>
+<dt id="geopackage">GeoPackage</dt><dd>A single open file that holds many layers, like a small file geodatabase. Works in Pro and QGIS.</dd>
+<dt id="geoparquet">GeoParquet</dt><dd>A compact file for features, stored by column, that can be queried over the internet.</dd>
+<dt id="pmtiles">PMTiles</dt><dd>A whole zoomable map packed into one file you can put on any web host.</dd>
+<dt id="stac">STAC</dt><dd>A shared way to describe imagery so you can search it by place, date and cloud cover.</dd>
+<dt id="vector-tiles">Vector tiles</dt><dd>Small squares of map data that the browser draws itself, so styles can change instantly.</dd></dl>
+<h2 id="databases-and-sql">Databases and SQL</h2>
+<dl><dt id="duckdb">DuckDB</dt><dd>A fast database in one small program. Great for asking questions of files. Not for many people editing at once.</dd>
+<dt id="index">Index</dt><dd>A lookup that saves the database from checking every row. A spatial index does it by location.</dd>
+<dt id="primary-key">Primary key</dt><dd>The column that names each row and never repeats.</dd>
+<dt id="postgis">PostGIS</dt><dd>An add-on that teaches PostgreSQL about maps.</dd>
+<dt id="postgresql">PostgreSQL</dt><dd>A free, dependable database server used by organizations of every size.</dd>
+<dt id="role">Role</dt><dd>A database login, with its own list of what it may do.</dd>
+<dt id="schema">Schema</dt><dd>A named room inside a database that holds tables.</dd>
+<dt id="view">View</dt><dd>A saved query that looks like a table. Perfect for publishing only part of your data.</dd></dl>
+<h2 id="maps-on-a-network">Maps on a network</h2>
+<dl><dt id="api">API</dt><dd>A way for programs to talk to each other. Every ArcGIS layer has one.</dd>
+<dt id="feature-service">Feature service</dt><dd>An ArcGIS layer you can query and edit over the web.</dd>
+<dt id="geoserver">GeoServer</dt><dd>A free server that publishes your data as standard map services.</dd>
+<dt id="maplibre">MapLibre</dt><dd>A free library for drawing interactive maps in a web page.</dd>
+<dt id="wfs">WFS</dt><dd>A standard for sending features over the web.</dd>
+<dt id="wms">WMS</dt><dd>A standard for sending pictures of maps over the web.</dd>
+<dt id="wmts">WMTS</dt><dd>Like WMS, but in ready-made tiles, so it’s quicker.</dd></dl>
+<h2 id="coordinates">Coordinates</h2>
+<dl><dt id="crs">CRS</dt><dd>Coordinate reference system. The rules that say what the numbers mean on the ground.</dd>
+<dt id="datum">Datum</dt><dd>The model of the Earth’s shape a coordinate system is built on. Mix two up and things shift by a metre or more.</dd>
+<dt id="epsg-code">EPSG code</dt><dd>A short number for a coordinate system, such as 4326.</dd>
+<dt id="srid">SRID</dt><dd>What databases call that number. If it’s 0, nobody told the database, and you should.</dd></dl>
+<h2 id="computers-and-habits">Computers and habits</h2>
+<dl><dt id="commit">Commit</dt><dd>A saved step in Git, with a note about why.</dd>
+<dt id="container">Container</dt><dd>A program packed with everything it needs, so it runs the same anywhere. Docker runs them.</dd>
+<dt id="gdal">GDAL</dt><dd>The toolkit under almost every GIS program. It reads and converts nearly any format.</dd>
+<dt id="git">Git</dt><dd>Undo for a whole folder, with history you can share.</dd>
+<dt id="port">Port</dt><dd>A numbered door on a computer. Web maps, databases and logins each use their own.</dd>
+<dt id="ssh">SSH</dt><dd>A private, encrypted way to use another computer from your keyboard.</dd>
+<dt id="ssh-tunnel">SSH tunnel</dt><dd>A private pipe that makes a door on a faraway computer appear on yours.</dd>
+<dt id="terminal">Terminal</dt><dd>The window where you type commands.</dd></dl><nav class="next btns" aria-label="Next"><a class="btn" href="/#tracks">Pick a track</a><a class="btn line" href="/cheatsheet/">Cheat sheet</a></nav>
+<style>dt{margin-top:18px;font-weight:800;font-size:19px;color:var(--white)}dd{margin:3px 0 0}dt:target{color:var(--yellow-t)}</style>
+</main>
+<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<script src="/site.js"></script>
+</body>
+</html>

@@ -9,9 +9,9 @@ function draw() {
   const bw = size / 360 * w, bh = size / 180 * h * .8, l = x * w - bw / 2, t = y * h - bh / 2, cw = w / NX, ch = h / NY; let n = 0;
   for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
     const hit = !sorted || (i * cw < l + bw && (i + 1) * cw > l && j * ch < t + bh && (j + 1) * ch > t); if (hit) n++;
-    g.fillStyle = hit ? '#b4560a' : land((i + .5) / NX * 360 - 180, 90 - (j + .5) / NY * 180) ? '#4a4468' : '#1d1a31'; g.fillRect(i * cw + .7, j * ch + .7, cw - 1.4, ch - 1.4);
+    g.fillStyle = hit ? '#d6a51d' : land((i + .5) / NX * 360 - 180, 90 - (j + .5) / NY * 180) ? '#35606b' : '#073642'; g.fillRect(i * cw + .7, j * ch + .7, cw - 1.4, ch - 1.4);
   }
-  g.strokeStyle = '#45e0d0'; g.lineWidth = 3; g.strokeRect(l, t, bw, bh);
+  g.strokeStyle = '#fdf6e3'; g.lineWidth = 3; g.strokeRect(l, t, bw, bh);
   const all = NX * NY; $('readout').textContent = n + ' of ' + all + ' chunks'; $('why').textContent = sorted ? 'About ' + (n / all * 100).toFixed(n / all < .1 ? 1 : 0) + '% of the file. Everything else stays on the server.' : 'The whole file. No label can rule anything out.';
 }
 const move = e => { const r = c.getBoundingClientRect(); x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); draw(); };
