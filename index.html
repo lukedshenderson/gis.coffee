@@ -6,85 +6,97 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00212a">
-<meta name="description" content="Self-led GIS tracks for small shops: modern tools for ArcGIS users, a private GIS server on a mini rack, Linux, Esri field capture and working with AI agents.">
+<meta name="description" content="Free, self-paced GIS tracks for people who already use ArcGIS: modern open tools, your own small server, field capture, Linux and working with AI agents.">
 <link rel="canonical" href="https://gis.coffee/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gis.coffee/">
-<meta property="og:title" content="gis.coffee: learn GIS by building it">
-<meta property="og:description" content="Self-led GIS tracks for small shops: modern tools for ArcGIS users, a private GIS server on a mini rack, Linux, Esri field capture and working with AI agents.">
+<meta property="og:title" content="gis.coffee: modern GIS for people who use ArcGIS">
+<meta property="og:description" content="Free, self-paced GIS tracks for people who already use ArcGIS: modern open tools, your own small server, field capture, Linux and working with AI agents.">
 <meta property="og:image" content="https://gis.coffee/images/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<title>gis.coffee: learn GIS by building it</title>
+<title>gis.coffee: modern GIS for people who use ArcGIS</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap wide">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
   <h1>Learn GIS by building a small, complete one</h1>
-  <p class="lede">Self-led tracks that fit together: Esri in the field and on your desktop, modern open tools in the middle, and a small server you own.</p>
-  <div class="btns"><a class="btn" id="resume" href="/sql/" hidden></a><a class="btn" href="/sql/">Write SQL now</a><a class="btn line" href="#tracks">See the tracks</a></div>
+  <p class="lede">For people who already use ArcGIS. Keep Pro and Field Maps, add modern open tools, and build your own maps, database and small server. Free, self-paced, no account.</p>
+  <div class="btns"><a class="btn" id="resume" href="/tools/" hidden></a><a class="btn" id="begin" href="/tools/">Start here: new tools in ArcGIS terms</a><a class="btn line" href="#tracks">See the tracks</a></div>
+  <a class="shot" href="/apps/coffee-belt/"><img src="/images/coffee-belt.jpg" width="980" height="600" alt="A dark map of the Kona coast with coffee fields in green, beside a chart and a slider for elevation"><span>An app the tracks lead to. Open the live map.</span></a>
 </div></header>
 <main id="main" class="wrap wide">
-<h2 id="the-whole-shop-on-one-page">The whole shop on one page</h2>
-<p>This is the system the tracks add up to. One person can run it. Tap any piece to learn it.</p>
-<div class="flow">
-  <div class="row"><span>Collect</span><a class="field" href="/field/">Field Maps, Survey123</a><a class="cloud" href="/cloud-native/">Open data, imagery</a></div>
-  <div class="row"><span>Keep</span><a class="rack" href="/rack/#rack-5">PostGIS, your database</a><a class="cloud" href="/cloud-native/#cloud-5">GeoParquet and COG files</a></div>
-  <div class="row"><span>Serve</span><a class="rack" href="/rack/#rack-7">GeoServer</a><a class="field" href="/field/#field-3">ArcGIS Online</a></div>
-  <div class="row"><span>Use</span><a class="desk" href="/tools/">ArcGIS Pro, QGIS</a><a class="rack" href="/rack/#rack-8">Private apps for the office</a></div>
-  <div class="row"><span>Share</span><a class="rack" href="/rack/#rack-10">Safe copies on GitHub Pages</a><a class="agent" href="/ship/">New apps, built with an agent</a></div>
-  <a class="under linux" href="/linux/">One small Linux computer runs the middle and does the night shift</a>
-</div>
+<h2 id="new-here-go-in-this-order">New here? Go in this order</h2>
+<ol class="first"><li><a href="/tools/"><b>Take the tools tour.</b></a> A short read that explains each new tool by what it's like in ArcGIS.</li><li><a href="/sql/"><b>Try the SQL lab.</b></a> Ten small exercises, and nothing to install.</li><li><a href="/cloud-native/"><b>Make your first map in track 1.</b></a> It ends with a map on the web.</li></ol>
+<p>After that, pick whichever track your shop needs. Linux fits in anywhere.</p>
 
-<h2 id="tracks">Pick a track</h2>
-<p>Any order works. New to SQL? Spend half an hour in the <a href="/sql/">SQL lab</a> first, and everything after it gets easier.</p>
+<h2 id="tracks">The five tracks</h2>
 <div class="tracks">
-  <a class="cloud" href="/cloud-native/"><h3 id="cloud-native-gis">Cloud-native GIS</h3><p>New tools for people who know ArcGIS. Question a 13 GB dataset without downloading it, and publish a map as one file. Follows Matt Forrest's roadmap.</p><small data-track="cloud" data-of="8">8 stops</small></a>
-  <a class="rack" href="/rack/"><h3 id="postgresql-geoserver-on-a-mini-rack">PostgreSQL + GeoServer on a mini rack</h3><p>Build a tiny server in the style of Jeff Geerling. Run private map apps for your office, and publish safe copies for everyone else.</p><small data-track="rack" data-of="11">11 stops</small></a>
-  <a class="linux" href="/linux/"><h3 id="gis-on-linux">GIS on Linux</h3><p>The command line for map people. Convert 500 shapefiles before lunch, then teach the computer to do it every night.</p><small data-track="linux" data-of="7">7 stops</small></a>
-  <a class="field" href="/field/"><h3 id="field-to-finish">Field to finish</h3><p>Capture with Esri's field apps, map it in Pro, and keep your own nightly copy.</p><small data-track="field" data-of="8">8 stops</small></a>
-  <a class="agent" href="/ship/"><h3 id="ship-a-map-with-an-ai-agent">Ship a map with an AI agent</h3><p>Pick a two-day map, set the rules, and let an agent do the typing while your checks catch its mistakes. DHH's way of working, for GIS.</p><small data-track="ship" data-of="6">6 stops</small></a>
-  <a class="desk" href="/tools/"><h3 id="not-sure-take-the-tour">Not sure? Take the tour</h3><p>Ten modern tools explained in ArcGIS terms, with a quick way to try each and a reason to skip it.</p><small>Start here if you use Esri every day</small></a>
+<a class="cloud" href="/cloud-native/"><h3 id="1-cloud-native-gis">1. Cloud-native GIS</h3><p>Question a 13 GB dataset without downloading it, and publish a map as one file. Follows Matt Forrest's roadmap.</p><p class="need"><b>You'll need</b> a laptop you can install software on</p><small data-track="cloud" data-of="8">8 stops</small></a>
+<a class="rack" href="/rack/"><h3 id="2-geoserver-on-a-mini-rack">2. GeoServer on a mini rack</h3><p>Build a tiny server in the style of Jeff Geerling. Run private map apps for your office, and publish safe copies for everyone else.</p><p class="need"><b>You'll need</b> track 1, stops 1, 2 and 5, and a spare 64-bit PC with 8 GB of memory</p><small data-track="rack" data-of="11">11 stops</small></a>
+<a class="linux" href="/linux/"><h3 id="3-gis-on-linux">3. GIS on Linux</h3><p>The command line for map people. Convert 500 shapefiles before lunch, then have the computer do it every night.</p><p class="need"><b>You'll need</b> permission to turn on Linux inside Windows, or a spare computer</p><small data-track="linux" data-of="7">7 stops</small></a>
+<a class="field" href="/field/"><h3 id="4-field-to-finish">4. Field to finish</h3><p>Capture with Esri's field apps, map it in Pro, and keep your own nightly copy.</p><p class="need"><b>You'll need</b> an ArcGIS Online account that can publish, Pro and a phone. Stop 7 uses the rack.</p><small data-track="field" data-of="8">8 stops</small></a>
+<a class="agent" href="/ship/"><h3 id="5-ship-with-an-ai-agent">5. Ship with an AI agent</h3><p>Pick a two-day map, set the rules, and let an agent do the typing while your checks catch its mistakes. DHH's way of working, for GIS.</p><p class="need"><b>You'll need</b> an agent tool, and two files from track 1</p><small data-track="ship" data-of="6">6 stops</small></a>
 </div>
 
-<h2 id="what-you-can-find-out">What you can find out</h2>
-<p>Here's one from the <a href="/cloud-native/#cloud-6">cloud-native track</a>. We took Hawaii's public map of coffee fields and a public elevation model, and asked how high Kona coffee grows.</p>
+<h2 id="what-you-ll-be-able-to-find-out">What you'll be able to find out</h2>
+<div class="duo"><div>
+<p>How high does Kona coffee grow? Hawaii publishes a map of its coffee fields. A public elevation model covers the rest.</p>
+<p>The answer is a narrow belt, with half the fields below 440 metres. It took two public sources, no account, and only a slice of the elevation file.</p>
+<div class="btns"><a class="btn line" href="/apps/coffee-belt/">Play with the finished app</a></div>
+<p>You'll measure it yourself at <a href="/cloud-native/#cloud-6">track 1, stop 6</a>.</p></div>
 <figure class="demo" role="img" aria-label="Most of the 594 mapped Kona coffee fields sit between 200 and 600 metres. The peak is 400 to 499 metres, with 175 fields.">
   <div class="bars"><div><b>10</b><i style="height:7px"></i><span>100</span></div><div><b>79</b><i style="height:59px"></i><span>200</span></div><div><b>143</b><i style="height:106px"></i><span>300</span></div><div><b>175</b><i style="height:130px" class="top"></i><span>400</span></div><div><b>119</b><i style="height:88px"></i><span>500</span></div><div><b>51</b><i style="height:38px"></i><span>600</span></div><div><b>15</b><i style="height:11px"></i><span>700</span></div><div><b>2</b><i style="height:2px"></i><span>800</span></div></div>
   <figcaption>Coffee fields by elevation, in 100 metre steps. 594 fields on the Kona side of the Big Island.</figcaption>
-</figure>
-<p>A narrow belt, with half the fields below 440 metres. It took two public sources, no account, and only a slice of the elevation file. <a href="/apps/coffee-belt/">Play with the finished app</a>, then build it yourself.</p>
+</figure></div>
+
+<h2 id="how-the-tracks-fit-together">How the tracks fit together</h2>
+<p>This is the system they add up to. One person can run it.</p>
+<div class="flow">
+  <div class="col"><span>Collect</span><a class="field" href="/field/">Field Maps, Survey123<small>Track 4</small></a><a class="cloud" href="/cloud-native/">Open data, imagery<small>Track 1</small></a></div>
+  <div class="col"><span>Keep</span><a class="rack" href="/rack/">PostGIS, your database<small>Track 2</small></a><a class="cloud" href="/cloud-native/">Files like GeoParquet<small>Track 1</small></a></div>
+  <div class="col"><span>Serve</span><a class="rack" href="/rack/">GeoServer<small>Track 2</small></a><a class="field" href="/field/">ArcGIS Online<small>Track 4</small></a></div>
+  <div class="col"><span>Use</span><a class="desk" href="/tools/">ArcGIS Pro, QGIS<small>Tools tour</small></a><a class="rack" href="/rack/">Private office maps<small>Track 2</small></a></div>
+  <div class="col"><span>Share</span><a class="rack" href="/rack/">Safe copies on GitHub Pages<small>Track 2</small></a><a class="agent" href="/ship/">New apps, built with an agent<small>Track 5</small></a></div>
+  <a class="under linux" href="/linux/">One small Linux computer runs the middle and does the night shift<small>Track 3</small></a>
+</div>
 
 <h2 id="how-we-work-here">How we work here</h2>
 <p>The method comes from DHH, who made Ruby on Rails and co-owns 37signals: few tools, good defaults, one person able to carry a job from start to finish, and an AI agent to do the typing. <a href="/approach/">Here's what that means for a GIS shop.</a></p>
-<p>We're not against Esri. ArcGIS Pro is an excellent desktop GIS, and nothing open source matches Esri's field apps. This site shows you how to use them well <em>and</em> own your data.</p>
+<p>Use Esri where it's strongest. ArcGIS Pro is an excellent desktop GIS, and its field apps are the ones we'd pick. This site shows you how to use them well and still own your data.</p>
 
 <h2 id="keep-these-handy">Keep these handy</h2>
 <ul class="reads">
-  <li><a href="/sql/"><b>SQL lab</b><span>Ten exercises on real data, checked as you go. Works on a phone.</span></a></li>
+  <li><a href="/map-servers/"><b>Which map server?</b><span>GeoServer, MapServer, QGIS Server and the rest, by the size of the community behind them.</span></a></li>
   <li><a href="/cheatsheet/"><b>Cheat sheet</b><span>The same task in DuckDB, PostGIS, GDAL and ArcPy.</span></a></li>
-  <li><a href="/tools/"><b>Modern tools for ArcGIS users</b><span>What each one is like, and which to use when.</span></a></li>
   <li><a href="/range-requests/"><b>The file that answers questions</b><span>How to read 14 MB of a 13 GB file.</span></a></li>
   <li><a href="/degrees/"><b>A degree is not a distance</b><span>How a shop 98 metres away beat one 96 metres away.</span></a></li>
   <li><a href="/glossary/"><b>Glossary</b><span>Plain words for the jargon.</span></a></li>
+  <li><a href="/sql/"><b>SQL lab</b><span>Ten exercises on real data, checked as you go.</span></a></li>
 </ul>
 <p class="fine" style="margin-top:26px">Data on this page: coffee fields from Perroy, R., &amp; Collier, E. (2021), Hawaii State Department of Agriculture. Elevation from Copernicus DEM GLO-30.</p>
 <style>
-.flow{display:grid;gap:8px;margin-top:22px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row span{grid-column:1/-1;font:700 14px/1 var(--mono);color:var(--dim);margin-top:8px}
-.flow a{display:grid;align-content:center;min-height:62px;padding:10px 13px;border-radius:7px;background:var(--panel);border-bottom:4px solid var(--c);color:var(--white);font-weight:700;line-height:1.25;text-decoration:none}.flow a:hover{background:#0c4452}.desk{--c:var(--yellow);--ct:var(--yellow-t)}.flow .under{margin-top:8px}
-.tracks{display:grid;gap:12px;margin-top:20px}.tracks a{display:grid;align-content:start;gap:8px;padding:20px;border-radius:9px;background:var(--panel);border-top:5px solid var(--c);color:var(--text);text-decoration:none}.tracks a:hover{background:#0c4452}.tracks h3{margin:0;font-size:22px;line-height:1.2}.tracks p{margin:0}.tracks small{font:700 14px/1.3 var(--mono);color:var(--ct)}
+.shot{display:block;margin-top:28px;text-decoration:none;color:var(--text);font-size:15px}.shot img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid var(--line)}.shot span{display:block;margin-top:9px;text-decoration:underline;text-underline-offset:3px}.shot:hover{color:var(--white)}
+.first{padding:0;list-style:none;counter-reset:n;display:grid;gap:2px}.first li{counter-increment:n;margin:0;padding:13px 0 13px 44px;position:relative;border-top:1px solid var(--line);max-width:46em}.first li::before{content:counter(n);position:absolute;left:4px;top:12px;font:700 20px/1.5 var(--mono);color:var(--yellow-t)}
+.tracks{display:grid;gap:12px;margin-top:20px}.tracks a{display:flex;flex-direction:column;gap:9px;padding:20px;border-radius:9px;background:var(--panel);border-top:5px solid var(--c);color:var(--text);text-decoration:none}.tracks a:hover{background:#0c4452}.tracks h3{margin:0;font-size:22px;line-height:1.2}.tracks p{margin:0}.tracks .need{font-size:15px;color:var(--text)}.tracks small{margin-top:auto;font:700 14px/1.3 var(--mono);color:var(--ct)}
+.duo{display:grid;gap:8px}.duo figure{margin-top:20px}
 .bars{display:flex;align-items:flex-end;gap:5px;height:178px}.bars div{flex:1;display:grid;justify-items:center;gap:4px;font-size:14px;font-variant-numeric:tabular-nums}.bars i{width:100%;background:var(--green);border-radius:3px 3px 0 0}.bars i.top{background:var(--yellow-t)}.bars b{line-height:1}.bars span{line-height:1;color:var(--text)}figcaption{margin-top:12px;font-size:15px}
-.reads{list-style:none;padding:0}.reads li{margin:0}.reads a{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}.reads b{display:block;font-size:19px;color:var(--link)}.reads a:hover b{color:var(--white)}
-main p{max-width:44em}
-@media(min-width:760px){.row{grid-template-columns:90px 1fr 1fr;align-items:center}.row span{grid-column:auto;margin:0}.flow .under{margin-left:98px}.tracks{grid-template-columns:1fr 1fr}.reads{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}.demo{max-width:640px}}
+.desk{--c:var(--yellow);--ct:var(--yellow-t)}.flow{display:grid;gap:14px;margin-top:20px}.flow .col{display:grid;grid-template-columns:1fr 1fr;gap:8px}.flow .col>span{grid-column:1/-1;font:700 14px/1 var(--mono);color:var(--dim)}
+.flow a{display:grid;align-content:space-between;gap:6px;padding:12px 13px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--white);font-weight:700;line-height:1.25;text-decoration:none}.flow a:hover{background:#0c4452;border-color:var(--ct)}.flow small{font:700 13px/1.2 var(--mono);color:var(--ct)}
+.reads{list-style:none;padding:0}.reads li{margin:0;max-width:none}.reads a{display:block;padding:14px 0;border-top:1px solid var(--line);color:var(--text);text-decoration:none}.reads b{display:block;font-size:19px;color:var(--link)}.reads a:hover b{color:var(--white)}
+@media(min-width:760px){.tracks,.reads{grid-template-columns:1fr 1fr}.reads{display:grid;column-gap:36px}.duo{grid-template-columns:1fr 1fr;gap:48px;align-items:center}}
+@media(min-width:960px){
+.home .head .wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;column-gap:48px}.home .head .wrap>*{grid-column:1}.home .head .bar{grid-column:1/-1}.home .head .shot{grid-column:2;grid-row:2/span 3;margin-top:34px;align-self:start}.home .head h1{font-size:50px}
+.tracks{grid-template-columns:repeat(6,1fr)}.tracks a{grid-column:span 2}.tracks a:nth-child(n+4){grid-column:span 3}
+.flow{grid-template-columns:repeat(5,1fr);gap:12px 30px}.flow .col{grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr;position:relative}.flow .col:not(:nth-child(5))::after{content:"→";position:absolute;right:-24px;top:55%;color:var(--dim);font-size:20px;line-height:1}.flow .under{grid-column:2/5;text-align:center}.reads{grid-template-columns:repeat(3,1fr)}}
 </style>
 </main>
-<footer class="foot"><div class="wrap wide"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap wide"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 </body>
 </html>

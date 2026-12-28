@@ -19,7 +19,9 @@ h1{margin:0;font-size:22px;line-height:1.15;color:#fdf6e3}p{margin:4px 0 0}outpu
 .two input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border:3px solid #002b36;border-radius:50%;background:#d6a51d;cursor:grab}
 .two input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border:3px solid #002b36;border-radius:50%;background:#d6a51d;cursor:grab}
 .two::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#24505c}
-.two input:focus-visible{outline:3px solid #43bdb3;border-radius:6px}
+.two input:focus-visible{outline:none}.two input:focus-visible::-webkit-slider-thumb{outline:3px solid #fdf6e3}
+.two input:focus-visible::-moz-range-thumb{outline:3px solid #fdf6e3}
+.home{display:inline-grid;align-content:center;min-height:44px;font-weight:700}
 a{color:#43bdb3}.small{font-size:14px}
 @media(min-width:820px){body{flex-direction:row-reverse}.panel{width:380px;padding:28px;overflow:auto}h1{font-size:32px}.bars{height:120px;margin-top:24px}}
 </style>
@@ -27,11 +29,13 @@ a{color:#43bdb3}.small{font-size:14px}
 <body>
 <main id="map" aria-label="Map of coffee fields on the Kona coast"></main>
 <section class="panel">
+  <a class="home" href="/">gis.coffee</a>
   <h1>The Kona coffee belt</h1>
   <p><output id="n">594 of 594</output> fields grow between <output id="range">0 and 900 m</output>.</p>
   <div class="bars" id="bars" aria-hidden="true"></div>
   <div class="two"><input type="range" id="lo" min="0" max="900" step="25" value="0" aria-label="Lowest elevation in metres"><input type="range" id="hi" min="0" max="900" step="25" value="900" aria-label="Highest elevation in metres"></div>
-  <p class="small">Drag the handles. Tap a field for its size. Fields: Perroy &amp; Collier (2021), Hawaii Department of Agriculture. Elevation: Copernicus DEM. <a href="/cloud-native/">Learn to build this</a></p>
+  <p class="small">Drag the handles. Tap a field for its size. Fields: Perroy &amp; Collier (2021), Hawaii Department of Agriculture. Elevation: Copernicus DEM.</p>
+  <a class="home" href="/cloud-native/">Learn to build this</a>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js" integrity="sha384-pbKNZbDshUsLnZMIVsn/t+j3xEY9PGfuX5Z22l5rcy/obXz3EwaMx1F5d9sRsJMn" crossorigin="anonymous"></script>
 <script type="module" src="app.js"></script>

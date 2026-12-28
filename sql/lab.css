@@ -3,7 +3,7 @@
 .tasks button{flex:none;width:44px;height:44px;border:2px solid var(--line);border-radius:50%;background:none;color:var(--bright);font:700 16px/1 var(--mono)}
 .tasks button:hover{border-color:var(--bright)}.tasks button.done{border-color:var(--green);color:var(--green-t)}.tasks button[aria-current=true]{background:var(--bright);border-color:var(--bright);color:var(--deep)}
 .ask h2{margin-top:6px}
-textarea{display:block;width:100%;min-height:168px;margin-top:4px;padding:14px;border:2px solid var(--dim);border-radius:8px;background:var(--deep);color:var(--bright);font:400 16px/1.55 var(--mono);resize:vertical;white-space:pre-wrap;tab-size:2;caret-color:var(--yellow-t)}
+textarea{display:block;width:100%;min-height:168px;margin-top:4px;padding:14px;border:2px solid var(--dim);border-radius:8px;background:var(--deep);color:var(--bright);font:400 16px/1.55 var(--mono);font-variant-ligatures:none;resize:vertical;white-space:pre-wrap;tab-size:2;caret-color:var(--yellow-t)}
 .keys{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;-webkit-overflow-scrolling:touch}
 .keys button{flex:none;min-height:42px;padding:4px 12px;border:1px solid var(--dim);border-radius:6px;background:var(--panel);color:var(--bright);font:400 14px/1 var(--mono)}.keys button:hover{border-color:var(--bright)}
 .run{display:flex;flex-wrap:wrap;gap:8px}.run .btn{flex:1 1 80px;padding:8px 6px}
@@ -12,3 +12,4 @@ textarea{display:block;width:100%;min-height:168px;margin-top:4px;padding:14px;b
 #map{display:block;width:100%;aspect-ratio:1/1;border-radius:8px;background:var(--deep)}
 .grid{max-height:320px;overflow:auto}.grid table{font-size:15px}.grid th,.grid td{padding:8px 12px 8px 0;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}.grid thead th{position:sticky;top:0;background:var(--bg)}
 @media(min-width:880px){.lab{grid-template-columns:minmax(0,1fr) 410px;gap:32px}}
+.list{columns:2 220px;column-gap:30px;margin-top:16px}#taskTitle:focus{outline:none}#taskTitle:focus-visible{outline:none}.btn[aria-disabled=true]{opacity:.55}

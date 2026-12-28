@@ -24,8 +24,8 @@
 <body class="rack">
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
-  <span class="tag">Track 2</span>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
+  <a class="tag" href="/#tracks">Track 2 of 5<span>: GeoServer on a mini rack</span></a>
   <h1>Your own GIS server, on a shelf</h1>
   <p class="lede">Build a tiny server, run private map apps for your team, and publish a safe copy for everyone else. Inspired by Jeff Geerling's <a href="https://mini-rack.jeffgeerling.com">Project MINI RACK</a>.</p>
   <div class="btns"><a class="btn" href="#rack-1">Start for $0</a></div>
@@ -33,9 +33,16 @@
 <main id="main" class="wrap">
 <h2 id="what-you-ll-have-at-the-end">What you'll have at the end</h2>
 <ul><li><strong>Inside:</strong> your own map websites, live from your own database, for anyone on your network.</li><li><strong>On your desk:</strong> the same data in ArcGIS Pro and QGIS.</li><li><strong>Outside:</strong> a public map on GitHub Pages that can't lead anyone back to your server.</li></ul>
-<h2 id="the-route">The route</h2>
+<h2 id="before-you-start">Before you start</h2>
 <p>It helps to have done stops 1, 2 and 5 of the <a href="/cloud-native/">cloud-native track</a>, so you have data to load. Any layers of your own work too.</p>
-<ol class="toc"><li data-step="rack-1"><a href="#rack-1"><i>1</i>Start with the computer in your closet</a></li><li data-step="rack-2"><a href="#rack-2"><i>2</i>Choose parts and rack it up</a></li><li data-step="rack-3"><a href="#rack-3"><i>3</i>Give it a quiet operating system</a></li><li data-step="rack-4"><a href="#rack-4"><i>4</i>Start the stack with one file</a></li><li data-step="rack-5"><a href="#rack-5"><i>5</i>Two rooms and two keys</a></li><li data-step="rack-6"><a href="#rack-6"><i>6</i>Move your data in</a></li><li data-step="rack-7"><a href="#rack-7"><i>7</i>Publish it with GeoServer</a></li><li data-step="rack-8"><a href="#rack-8"><i>8</i>Build a map only your network can see</a></li><li data-step="rack-9"><a href="#rack-9"><i>9</i>Open it in ArcGIS Pro and QGIS</a></li><li data-step="rack-10"><a href="#rack-10"><i>10</i>Share a safe copy with the world</a></li><li data-step="rack-11"><a href="#rack-11"><i>11</i>Keep it healthy</a></li></ol>
+<ol class="toc" id="route" aria-label="Stops"><li data-step="rack-1"><a href="#rack-1"><i>1</i>Start with the computer in your closet</a></li><li data-step="rack-2"><a href="#rack-2"><i>2</i>Choose parts and rack it up</a></li><li data-step="rack-3"><a href="#rack-3"><i>3</i>Give it a quiet operating system</a></li><li data-step="rack-4"><a href="#rack-4"><i>4</i>Start the stack with one file</a></li><li data-step="rack-5"><a href="#rack-5"><i>5</i>Two rooms and two keys</a></li><li data-step="rack-6"><a href="#rack-6"><i>6</i>Move your data in</a></li><li data-step="rack-7"><a href="#rack-7"><i>7</i>Publish it with GeoServer</a></li><li data-step="rack-8"><a href="#rack-8"><i>8</i>Build a map only your network can see</a></li><li data-step="rack-9"><a href="#rack-9"><i>9</i>Open it in ArcGIS Pro and QGIS</a></li><li data-step="rack-10"><a href="#rack-10"><i>10</i>Share a safe copy with the world</a></li><li data-step="rack-11"><a href="#rack-11"><i>11</i>Keep it healthy</a></li></ol>
+<div class="note" id="back-again"><b>Back for another evening?</b> Everything on the server happens in the <code>gis</code> folder:
+<div class="code"><p>On your laptop, then on the server</p><pre tabindex="0"><code>ssh you@192.168.1.50
+cd ~/gis
+docker compose ps                          # is everything running?
+docker compose exec db psql -U gis         # open the database ("psql" in the lessons)
+cat .env                                   # see your passwords</code></pre></div>
+<div class="code"><p>The tunnel, in its own laptop window, for stops 6, 7 and 9</p><pre tabindex="0"><code>ssh -L 5433:localhost:5432 -L 8080:localhost:8080 you@192.168.1.50</code></pre></div></div>
 <div style="margin-top:48px"><section class="stop" id="rack-1" data-step="rack-1"><span class="dot" aria-hidden="true">1</span>
 <h2 id="start-with-the-computer-in-your-closet">Start with the computer in your closet</h2>
 <p>Do this before you buy anything. An old 64-bit laptop or office PC with 8 GB of memory runs everything in this track. If you enjoy it, you've earned a rack. If you don't, you've saved a few hundred dollars.</p>
@@ -47,6 +54,7 @@
 </tbody></table></div>
 <p class="fine">US prices from October to December 2026, before tax. Memory prices jumped this year, so check before you order.</p>
 <label class="check"><input type="checkbox" value="rack-1"><span>I picked a machine to start on</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-2" data-step="rack-2"><span class="dot" aria-hidden="true">2</span>
 <h2 id="choose-parts-and-rack-it-up">Choose parts and rack it up</h2>
@@ -58,7 +66,7 @@
 <tr><th scope="row">Switch</th><td>5 ports is plenty</td><td class="n" data-t="Price">$40</td></tr>
 <tr><th scope="row">Battery backup</th><td>Nice to have. It lets the database shut down cleanly.</td><td class="n" data-t="Price">$229</td></tr>
 </tbody></table></div>
-<div class="note trap"><b>Watch out:</b> depth, not width, is what catches people. The T0 and T1 are 200 mm deep, and a Lenovo Tiny is about 183 mm before you plug anything in. If your computer is that long, look at a 260 mm deep rack like the T1 Plus. And leave room for the power brick. There's always a power brick.</div>
+<div class="note trap"><b>Watch out:</b> depth, not width, is what catches people. The T0 and T1 are 200 mm deep, and a Lenovo Tiny is about 183 mm before you plug anything in. If your computer is that long, look at a 260 mm deep rack like the T1 Plus. And leave room for the power brick.</div>
 <p><strong>Raspberry Pi or mini PC?</strong> A used mini PC. Pi prices climbed in 2026, and the official PostGIS image doesn't run on one. A Pi makes a fine second computer later.</p>
 <p>Jeff Geerling keeps the best list of what fits: <a href="https://mini-rack.jeffgeerling.com">Project MINI RACK</a>.</p>
 <h3 id="what-goes-where">What goes where</h3>
@@ -71,8 +79,9 @@
 <button type="button" data-n="Empty slot" data-d="Leave one. Air has to go somewhere, and so does your next idea."><i class="vent"></i></button>
 <button type="button" data-n="Battery backup" data-d="The heaviest part, so it goes at the bottom. It gives the database time to shut down properly."><i class="ups"></i></button>
 </div><div aria-live="polite"><h3 id="mrT">A slot</h3><p id="mrD"></p></div></div>
-<ul><li>Heavy things at the bottom.</li><li>Fit the shelf first, then the computer, then the cables.</li><li>Label both ends of every cable. You label your layers, right?</li><li>Used mini PCs idle at around 11 to 15 watts, about the same as a bright LED bulb.</li></ul>
+<ul><li>Heavy things at the bottom.</li><li>Fit the shelf first, then the computer, then the cables.</li><li>Label both ends of every cable.</li><li>Used mini PCs idle at around 11 to 15 watts, about the same as a bright LED bulb.</li></ul>
 <label class="check"><input type="checkbox" value="rack-2"><span>It's in the rack and the lights are on</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-3" data-step="rack-3"><span class="dot" aria-hidden="true">3</span>
 <h2 id="give-it-a-quiet-operating-system">Give it a quiet operating system</h2>
@@ -85,16 +94,21 @@ ssh you@192.168.1.50</code></pre></div>
 type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh you@192.168.1.50 "mkdir -p ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys"
 ssh you@192.168.1.50</code></pre></div>
 <p>Last step: install Docker by following its own page for <a href="https://docs.docker.com/engine/install/debian/">Debian</a> or <a href="https://docs.docker.com/engine/install/ubuntu/">Ubuntu</a>. Docker runs each program in its own box, so you can throw one away and start again.</p>
+<h3 id="editing-files-on-the-server">Editing files on the server</h3>
+<p>There's no Notepad here, but there is <code>nano</code>. Type <code>nano compose.yaml</code> and paste, which is a right-click in most terminals. Press <kbd>Ctrl</kbd>+<kbd>O</kbd> then Enter to save, and <kbd>Ctrl</kbd>+<kbd>X</kbd> to leave. Check it with <code>cat compose.yaml</code>.</p>
+<p>Prefer a real editor? VS Code's <strong>Remote - SSH</strong> extension opens the server's folder as if it were on your laptop.</p>
 <div class="note"><b>Using an old laptop?</b> Closing the lid puts it to sleep, and your database with it. Leave it open, or look up <code>HandleLidSwitch</code>.</div>
 <label class="check"><input type="checkbox" value="rack-3"><span>I can log in without a password, and Docker works</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-4" data-step="rack-4"><span class="dot" aria-hidden="true">4</span>
 <h2 id="start-the-stack-with-one-file">Start the stack with one file</h2>
-<p>On the server, make a folder. It gets a file of passwords, a file that describes what should run, and two folders for websites.</p>
-<div class="code"><p>Make the folders and passwords</p><pre tabindex="0"><code>mkdir -p gis/sites gis/public &amp;&amp; cd gis
+<p>On the server, make a folder. It gets a file of passwords, a file that describes what should run, and folders for websites and backups.</p>
+<div class="code"><p>Make the folders and passwords</p><pre tabindex="0"><code>mkdir -p gis/sites/farms gis/public gis/backups &amp;&amp; cd gis
 echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" &gt; .env
 echo "GEOSERVER_ADMIN_PASSWORD=$(openssl rand -hex 24)" &gt;&gt; .env
 chmod 600 .env</code></pre></div>
+<p>Now make these two files. (<a href="#editing-files-on-the-server">How to edit files here.</a>)</p>
 <div class="code"><p>compose.yaml</p><pre tabindex="0"><code>name: gis
 services:
   db:
@@ -173,10 +187,19 @@ volumes:
 docker compose ps</code></pre></div>
 <p>If your account isn't in the <code>docker</code> group, put <code>sudo</code> in front. GeoServer needs a minute to wake up. Ours took 47 seconds.</p>
 <ul><li><strong>db</strong> is PostgreSQL with PostGIS. It keeps the data.</li><li><strong>geoserver</strong> turns tables into services that Pro, QGIS and web pages understand.</li><li><strong>web</strong> is Caddy, the front desk. It's the only one your network can talk to.</li></ul>
+<h3 id="what-good-looks-like">What good looks like</h3>
+<p>On your laptop, open <code>http://192.168.1.50/geoserver/web</code>, with your server's address. You should see <strong>Not from here</strong>. That's the web server doing its job. The plain address has nothing to show until stop 8.</p>
+<h3 id="if-it-isn-t-working">If it isn't working</h3>
+<p>Ask the program that's unhappy. Swap <code>db</code> for <code>geoserver</code> or <code>web</code>:</p>
+<div class="code"><pre tabindex="0"><code>docker compose logs --tail 40 db</code></pre></div>
+<ul><li><strong>“address already in use”:</strong> another program on the server has port 80.</li>
+<li><strong>“password authentication failed”:</strong> usually <code>.env</code> changed after the first start. If you have no data yet, run <code>docker compose down -v</code> and start again.</li>
+<li><strong>Caddy complains about a folder:</strong> you started before saving the <code>Caddyfile</code>, so Docker made a folder with that name. Run <code>docker compose down</code>, delete the folder, save the file and start again.</li></ul>
 <div class="note trap"><b>Watch out:</b> Docker can open ports straight past a <code>ufw</code> firewall. That's why the database and GeoServer ports start with <code>127.0.0.1</code>, so only the server itself can use them. Leave that in, and never forward any port to this box on your router.</div>
 <div class="note small"><b>Keep it small:</b> three programs, one file, one computer. You could add a tile server, a cache and a dashboard. Wait until something hurts.</div>
 <p class="fine">Raspberry Pi? Use the database image <code>imresamu/postgis:18-3.6.1-trixie</code>. The long <code>-XX</code> option turns off a Java feature with a security flaw found in November 2026.</p>
 <label class="check"><input type="checkbox" value="rack-4"><span>docker compose ps shows all three running</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-5" data-step="rack-5"><span class="dot" aria-hidden="true">5</span>
 <h2 id="two-rooms-and-two-keys">Two rooms and two keys</h2>
@@ -198,9 +221,10 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA publish GRANT SELECT ON TABLES TO gis_edit, g
 <div class="code"><p>In psql</p><pre tabindex="0"><code>\password gis_edit
 \password gis_read</code></pre></div>
 <p>GeoServer will only ever get <code>gis_read</code>. In 2026, GeoServer had to fix a hole that let strangers run their own database commands through it. With a look-only key, there's very little to steal and nothing to wreck.</p>
-<div class="note"><b>In ArcGIS terms:</b> schemas are like feature datasets with a lock on the door. Roles are the database users your enterprise geodatabase admin used to make for you. That admin is now you. Congratulations.</div>
+<div class="note"><b>In ArcGIS terms:</b> schemas are like feature datasets with a lock on the door. Roles are the database users an enterprise geodatabase admin makes for people. On this server, that admin is you.</div>
 <p>Type <code>\q</code> to leave.</p>
 <label class="check"><input type="checkbox" value="rack-5"><span>gis_edit and gis_read both have passwords</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-6" data-step="rack-6"><span class="dot" aria-hidden="true">6</span>
 <h2 id="move-your-data-in">Move your data in</h2>
@@ -240,11 +264,16 @@ FROM data.farms
 GROUP BY island
 ORDER BY acres DESC;</code></pre></div>
 <p>The Big Island should have 681 fields and about 6,020 acres. The state says 6,028, which is close enough to trust.</p>
-<p><strong>Got a geodatabase or shapefile instead?</strong> <code>ogr2ogr</code> loads those. The <a href="/cheatsheet/#move-data-between-formats">cheat sheet</a> has the line.</p>
+<h3 id="got-a-geodatabase-instead">Got a geodatabase instead?</h3>
+<p>GDAL loads those. On Windows, use the OSGeo4W Shell that comes with QGIS. With your tunnel open:</p>
+<div class="code"><p>On your laptop, one line</p><pre tabindex="0"><code>ogr2ogr -f PostgreSQL "PG:host=localhost port=5433 dbname=gis user=gis password=PASTE_IT_HERE" city.gdb parcels -nln data.parcels -nlt PROMOTE_TO_MULTI -lco GEOMETRY_NAME=geom -t_srs EPSG:4326</code></pre></div>
+<p>Change <code>city.gdb</code> and <code>parcels</code> to your own. This also sets the coordinate system for you.</p>
 <label class="check"><input type="checkbox" value="rack-6"><span>My acres match the published ones</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-7" data-step="rack-7"><span class="dot" aria-hidden="true">7</span>
 <h2 id="publish-it-with-geoserver">Publish it with GeoServer</h2>
+<p>GeoServer isn't the only choice. <a href="/map-servers/">Here's how it compares, and why we picked it.</a></p>
 <p>First, choose what your network gets to see. Views in the <code>publish</code> schema are your storefront:</p>
 <div class="code"><p>In psql</p><pre tabindex="0"><code>CREATE VIEW publish.farms AS
 SELECT id, island, acres, geom FROM data.farms;
@@ -273,10 +302,12 @@ VALUES ('publish', 'farms', 'id', 'assigned'), ('publish', 'shops', 'id', 'assig
 <li><strong>Data, Layers, Add a new resource.</strong> Pick the store, then <strong>Publish</strong> next to <code>farms</code>. Press <strong>Compute from data</strong>, then <strong>Compute from native bounds</strong>. Save.</li>
 <li><strong>Browse Layers.</strong> Find <code>town:farms</code> and open the OpenLayers preview. Click a field.</li></ol>
 <div class="note trap"><b>Watch out:</b> the host is <code>db</code>, not <code>localhost</code>. Inside Docker, <code>localhost</code> means “this box”, and the database lives in the box next door.</div>
+<p><strong>Store won't save?</strong> Check the host <code>db</code>, the port <code>5432</code> and the <code>gis_read</code> password.</p>
 <h3 id="close-two-doors">Close two doors</h3>
 <p>Go to <strong>Services, Vectors</strong>. Set the Service Level to <strong>Basic</strong>, so nobody can edit through it. Lower the maximum number of features from a million to something your layers need.</p>
 <div class="note"><b>In ArcGIS terms:</b> a workspace is a folder on your server, a store is a registered data source, and a published layer is a map service and a feature service at once.</div>
 <label class="check"><input type="checkbox" value="rack-7"><span>I clicked a coffee field in my own map service</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-8" data-step="rack-8"><span class="dot" aria-hidden="true">8</span>
 <h2 id="build-a-map-only-your-network-can-see">Build a map only your network can see</h2>
@@ -344,28 +375,32 @@ map.on('click', 'farms', e =&gt; {
 });
 &lt;/script&gt;
 &lt;/html&gt;</code></pre></div>
-<p>Open <code>http://192.168.1.50</code> on your phone, on the same Wi-Fi. There's your map. Now change a row in <code>data.farms</code> and refresh. The total at the top changes too.</p>
+<p>Open <code>http://192.168.1.50</code> on your phone, on the same Wi-Fi. There's your map. Now change something in <a href="#back-again">psql</a> and refresh the page:</p>
+<div class="code"><p>In psql</p><pre tabindex="0"><code>UPDATE data.farms SET acres = acres + 1000 WHERE id = (SELECT min(id) FROM data.farms);</code></pre></div>
+<p>The total goes up by 1,000. Run it again with <code>- 1000</code> to put it back.</p>
 <h3 id="ideas-for-the-next-one">Ideas for the next one</h3>
 <ul><li>A “what did we inspect this week” board for the shop TV</li><li>A one-box address search for the front counter</li><li>A map of every open work order, coloured by age</li><li>A page that shows how fresh each layer is, so nobody has to ask</li></ul>
 <p>Each is one HTML file. The <a href="/ship/">agent track</a> shows how to get help building them.</p>
-<div class="note trap"><b>Watch out:</b> everyone on your network can see what's in <code>publish</code> and <code>sites</code>. That's the point, but choose what goes there. If a layer is only for some people, keep it out and share it through ArcGIS Online, which has logins.</div>
+<div class="note trap"><b>Watch out:</b> everyone on your network can see what's in <code>publish</code> and <code>sites</code>. That's the point, but choose what goes there. If a layer is only for some people, keep it out and share it through ArcGIS Online, which has logins. Also, your data stays inside, but the background map comes from the internet, so its host can see which area someone is viewing.</div>
 <label class="check"><input type="checkbox" value="rack-8"><span>My phone showed my own map from my own server</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-9" data-step="rack-9"><span class="dot" aria-hidden="true">9</span>
 <h2 id="open-it-in-arcgis-pro-and-qgis">Open it in ArcGIS Pro and QGIS</h2>
 <p>Your services work for anyone on your network now. Use your server's address:</p>
 <div class="tablebox"><table class="stack"><thead><tr><th>Service</th><th>What you get</th><th>Address</th></tr></thead><tbody>
-<tr><th scope="row">WMS</th><td>Pictures of the map</td><td><code>http://192.168.1.50/geoserver/wms</code></td></tr>
-<tr><th scope="row">WFS</th><td>The features themselves</td><td><code>http://192.168.1.50/geoserver/wfs</code></td></tr>
-<tr><th scope="row">WMTS</th><td>Ready-made tiles, the fastest</td><td><code>http://192.168.1.50/geoserver/gwc/service/wmts</code></td></tr>
+<tr><th scope="row">WMS</th><td>Pictures of the map</td><td data-t="Address"><code>http://192.168.1.50/geoserver/wms</code></td></tr>
+<tr><th scope="row">WFS</th><td>The features themselves</td><td data-t="Address"><code>http://192.168.1.50/geoserver/wfs</code></td></tr>
+<tr><th scope="row">WMTS</th><td>Ready-made tiles, the fastest</td><td data-t="Address"><code>http://192.168.1.50/geoserver/gwc/service/wmts</code></td></tr>
 </tbody></table></div>
 <h3 id="arcgis-pro">ArcGIS Pro</h3>
 <p>On the <strong>Insert</strong> tab, choose <strong>Connections</strong>, <strong>Server</strong>, then <strong>New WMS Server</strong> or <strong>New WFS Server</strong>. Paste the address. The layers appear in the Catalog pane, ready to drag in beside your own.</p>
-<p>Pro can also connect to the database directly, for certified versions of PostgreSQL and PostGIS. Check <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/databases/database-requirements-postgresql.html">Esri's list</a> for yours.</p>
+<p>Pro can also connect to the database directly, from a computer with the tunnel open: instance <code>localhost,5433</code>, user <code>gis_read</code>. That needs certified versions of PostgreSQL and PostGIS. Check <a href="https://doc.esri.com/en/arcgis-pro/latest/help/data/databases/database-requirements-postgresql.html">Esri's list</a> for yours.</p>
 <div class="note trap"><b>Watch out:</b> Pro can <em>read</em> a plain PostGIS table, but it can't <em>edit</em> one. That needs an enterprise geodatabase. So edit in QGIS, or capture and edit in ArcGIS Online and copy it here each night. The <a href="/field/#field-7">field track</a> does exactly that.</div>
 <h3 id="qgis">QGIS</h3>
 <p>With your tunnel running, add a PostgreSQL connection with host <code>localhost</code>, port <code>5433</code>, database <code>gis</code> and user <code>gis_edit</code>. Open <code>data.farms</code>, move a corner and save. Then refresh your internal map.</p>
 <label class="check"><input type="checkbox" value="rack-9"><span>I opened my own service in Pro or QGIS</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-10" data-step="rack-10"><span class="dot" aria-hidden="true">10</span>
 <h2 id="share-a-safe-copy-with-the-world">Share a safe copy with the world</h2>
@@ -390,10 +425,13 @@ GRANT SELECT ON ALL TABLES IN SCHEMA share TO gis_share;</code></pre></div>
 <p>Notice what the view leaves out. IDs are gone, acres are rounded, and shapes are fuzzed to about 10 metres. Ask these before anything goes public:</p>
 <ul><li><strong>Names, phones, notes?</strong> Leave the column out. Free-text notes are where secrets hide.</li><li><strong>Exact locations of something fragile or valuable?</strong> Show an area or a count instead of a point.</li><li><strong>Could someone work it out by combining it with other maps?</strong> Then it isn't anonymous yet.</li></ul>
 <h3 id="2-build-the-file">2. Build the file</h3>
-<p>Save this as <code>share.sh</code> in your <code>gis</code> folder. The server needs <code>gdal-bin</code> and <code>postgresql-client</code>:</p>
+<p>The server needs a few tools. Then make two files in your <code>gis</code> folder:</p>
+<div class="code"><p>On the server</p><pre tabindex="0"><code>sudo apt install gdal-bin postgresql-client git</code></pre></div>
+<div class="code"><p>share.env</p><pre tabindex="0"><code>SHARE_DB="host=localhost dbname=gis user=gis_share password=PASTE_IT_HERE"</code></pre></div>
 <div class="code"><p>share.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+source ./share.env   # the password lives here, not in the script
 
 # 1. Build the public file, using the key that can only see the share room
 ogr2ogr -f PMTiles -dsco MINZOOM=5 -dsco MAXZOOM=13 new.pmtiles \
@@ -409,24 +447,29 @@ fi
 # 3. Put it where the preview can see it
 mv new.pmtiles public/farms.pmtiles
 echo "Ready to look at: $count farms, $(du -h public/farms.pmtiles | cut -f1)"</code></pre></div>
-<div class="code"><pre tabindex="0"><code>export SHARE_DB="host=localhost dbname=gis user=gis_share password=PASTE_IT_HERE"
+<div class="code"><p>Run it</p><pre tabindex="0"><code>chmod 600 share.env
 bash share.sh</code></pre></div>
 <p>Add the page that shows it. The <code>index.html</code> from the <a href="/cloud-native/#cloud-7">cloud-native track</a> works as it is. Put it in <code>public</code>.</p>
 <h3 id="3-look-before-it-leaves">3. Look before it leaves</h3>
-<p>Open <code>http://192.168.1.50/preview/</code>. This is exactly what the public will get, but only you can see it. Click around. Look for anything you wouldn't put on a billboard.</p>
+<p>Open <code>http://192.168.1.50/preview/</code>. This is exactly what the public will get, but only people on your network can see it. Don't leave a draft here that coworkers shouldn't see. Click around. Look for anything you wouldn't put on a billboard.</p>
 <h3 id="4-send-it">4. Send it</h3>
 <p>Make an empty public repository on GitHub. Then give this one server a key to that one repository, so a lost key can't touch anything else:</p>
 <div class="code"><p>On the server</p><pre tabindex="0"><code>ssh-keygen -t ed25519 -f ~/.ssh/public_map -N ""
 cat ~/.ssh/public_map.pub</code></pre></div>
 <p>Paste that line into the repository's <strong>Settings, Deploy keys</strong>, and allow write access. Then:</p>
-<div class="code"><p>First time only, with your own names</p><pre tabindex="0"><code>cd ~/gis/public
+<div class="code"><p>First time only, with your own names</p><pre tabindex="0"><code>git config --global user.name "Your Name"
+git config --global user.email "12345+you@users.noreply.github.com"
+cd ~/gis/public
 git init -b main
 git config core.sshCommand "ssh -i ~/.ssh/public_map"
 git remote add origin git@github.com:YOU/coffee-map.git
 git add .
 git commit -m "First public map"
 git push -u origin main</code></pre></div>
-<p>Turn on Pages in the repository's settings, and publish from <code>main</code>. From now on, an update is <code>bash share.sh</code>, a look at the preview, then <code>git commit -am "Update"</code> and <code>git push</code>.</p>
+<p>Turn on Pages in the repository's settings, and publish from <code>main</code>. From now on, an update is short. Look at the preview in between:</p>
+<div class="code"><p>Every time after that</p><pre tabindex="0"><code>cd ~/gis &amp;&amp; bash share.sh
+# look at http://192.168.1.50/preview/ now
+cd public &amp;&amp; git commit -am "Update" &amp;&amp; git push</code></pre></div>
 <p>Here's one we made earlier: <a href="/apps/coffee-belt/">The Kona coffee belt</a>. It's three small files on GitHub Pages.</p>
 <div class="note trap"><b>Watch out:</b> a public repository remembers everything. Deleting a file later doesn't remove it from the history. That's why the check happens at step 3 and not after.</div>
 <h3 id="other-ways-out">Other ways out</h3>
@@ -437,6 +480,7 @@ git push -u origin main</code></pre></div>
 <tr><th scope="row">A commercial site</th><td>Cloudflare Pages or similar. GitHub Pages isn't meant for running a business.</td></tr>
 </tbody></table></div>
 <label class="check"><input type="checkbox" value="rack-10"><span>A stranger could open my map, and my server is still private</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="rack-11" data-step="rack-11"><span class="dot" aria-hidden="true">11</span>
 <h2 id="keep-it-healthy">Keep it healthy</h2>
@@ -460,22 +504,27 @@ CREATE TRIGGER farms_history AFTER INSERT OR UPDATE OR DELETE ON data.farms
 FOR EACH ROW EXECUTE FUNCTION data.log_change();</code></pre></div>
 <p>Now every edit to <code>farms</code> leaves a note with the old and new values, and editors can't erase the notes.</p>
 <h3 id="back-up-then-prove-it">Back up, then prove it</h3>
-<p>A backup you've never restored is a rumor. Make one, wreck something and bring it back:</p>
-<div class="code"><p>1. Back up</p><pre tabindex="0"><code>docker compose exec -T db pg_dump -U gis -Fc gis &gt; gis-$(date +%F).dump
-ls -lh *.dump</code></pre></div>
+<p>A backup you've never restored is a rumor. Make one, wreck something and bring it back. The three lines save the data, the logins and GeoServer's settings:</p>
+<div class="code"><p>1. Back up</p><pre tabindex="0"><code>docker compose exec -T db pg_dump -U gis -Fc gis &gt; backups/gis-$(date +%F).dump
+docker compose exec -T db pg_dumpall -U gis --roles-only &gt; backups/roles-$(date +%F).sql
+docker compose exec -T geoserver tar czf - -C /opt geoserver_data &gt; backups/geoserver-$(date +%F).tgz
+ls -lh backups</code></pre></div>
 <div class="code"><p>2. Deep breath</p><pre tabindex="0"><code>docker compose exec db psql -U gis -c "DROP TABLE data.farms CASCADE;"</code></pre></div>
-<div class="code"><p>3. Bring it back</p><pre tabindex="0"><code>docker compose exec -T db pg_restore -U gis -d gis --clean --if-exists &lt; gis-$(date +%F).dump
+<div class="code"><p>3. Bring it back</p><pre tabindex="0"><code>docker compose exec -T db pg_restore -U gis -d gis --clean --if-exists &lt; backups/gis-$(date +%F).dump
 docker compose exec db psql -U gis -c "SELECT count(*) FROM data.farms;"</code></pre></div>
-<p>Is it 710 again? Lovely. Copy the dump to another computer, because a backup on the machine that dies isn't one. The <a href="/linux/#linux-6">Linux track</a> shows how to make it nightly. Keep your <code>sites</code> folder and settings files in a private Git repository too, but never <code>.env</code>.</p>
+<p>Is it 710 again? Lovely. Copy all three files to another computer, because a backup on the machine that dies isn't one. On a new machine you'd restore the roles file first. It holds scrambled passwords, so keep it private.</p>
+<p>This drill proves the data comes back. Restoring on a second computer proves the rest. The <a href="/linux/#linux-6">Linux track</a> shows how to make it nightly. Keep your <code>sites</code> folder and settings files in a private Git repository too, but never <code>.env</code>.</p>
 <div class="note trap"><b>Watch out:</b> <code>docker compose down</code> is safe. <code>docker compose down -v</code> deletes your data too. One letter.</div>
 <h3 id="patch-it">Patch it</h3>
-<p>GeoServer fixed several critical security holes in 2026. Anything older than 3.0.2 isn't safe. Once a month, check <a href="https://geoserver.org/">geoserver.org</a>, change the version number in <code>compose.yaml</code>, back up, then run <code>docker compose up -d</code>.</p>
+<p>Don't skip this one. GeoServer fixed several critical security holes in 2026, and attackers were testing for them within days. Anything older than 3.0.2 isn't safe. Hiding the admin pages wouldn't have been enough, because the worst attack began with an ordinary map request. Being private <em>and</em> patched is what protects you.</p>
+<p>Subscribe to the news at <a href="https://geoserver.org/">geoserver.org</a>. When a new version comes out, back up, change the number in <code>compose.yaml</code>, and run <code>docker compose up -d</code>.</p>
 <label class="check"><input type="checkbox" value="rack-11"><span>I deleted my data and got it back</span></label>
+<a class="up" href="#route">All stops</a>
 </section></div>
 <h2 id="go-deeper">Go deeper</h2>
 <ul><li><a href="https://postgis.net/workshops/postgis-intro/">The PostGIS workshop</a>, free and excellent.</li><li><a href="https://docs.geoserver.org/main/en/user/">The GeoServer manual</a>, especially styling and tile caching.</li></ul>
-<p class="fine" style="margin-top:26px"><strong>What was tested:</strong> the roles, loading, tidying, publishing views, history, and backup and restore were run in December 2026 on PostgreSQL 18, PostGIS 3.7 and GeoServer 3.0.3, installed directly on Windows. So were the internal map, the web server's rules and the locked-down publishing script. We tried 14 ways to reach GeoServer's admin pages through the web server, and all were refused. The layers were published through GeoServer's web API, so button names come from its manual. Docker Compose checked <code>compose.yaml</code> for mistakes, but the containers weren't started here, the deploy key wasn't used and no rack was built. Prices come from <a href="https://computingforgeeks.com/best-used-tiny-pc-homelab/">these</a> <a href="https://computingforgeeks.com/best-10-inch-rack/">three</a> <a href="https://www.bitdoze.com/best-10-inch-mini-rack/">guides</a>.</p>
-<nav class="next btns" aria-label="Next"><a class="btn" href="/ship/">Next: build apps with an agent</a><a class="btn line" href="/field/">Fill it from the field</a></nav>
+<p class="fine" style="margin-top:26px"><strong>What was tested:</strong> the roles, loading, tidying, publishing views, history, and backup and restore were run in December 2026 on PostgreSQL 18, PostGIS 3.7 and GeoServer 3.0.3, installed directly on Windows. So were the internal map, the web server's rules and the locked-down publishing script. We tried 14 ways to reach GeoServer's admin pages through the web server, and all were refused. The layers were published through GeoServer's web API, so button names come from its manual. Docker Compose checked <code>compose.yaml</code> for mistakes, but the containers weren't started here, the deploy key wasn't used and no rack was built. The logins and GeoServer backup lines weren't run either. Prices come from <a href="https://computingforgeeks.com/best-used-tiny-pc-homelab/">these</a> <a href="https://computingforgeeks.com/best-10-inch-rack/">three</a> <a href="https://www.bitdoze.com/best-10-inch-mini-rack/">guides</a>.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/linux/">Next, track 3: GIS on Linux</a><a class="btn line" href="/field/">Fill it from the field</a></nav>
 <style>
 .air{display:grid;gap:10px;margin-top:20px}.air div{padding:15px 17px;border-radius:8px;background:var(--panel);border-top:4px solid var(--blue)}.air div:last-child{border-color:var(--yellow)}.air b,.air span{display:block}.air i{font:700 14px/1.3 var(--mono);color:var(--yellow-t);justify-self:center;text-align:center}.air i::after{content:" ↓"}@media(min-width:680px){.air{grid-template-columns:1fr 120px 1fr;align-items:center}.air i::after{content:"A→";white-space:pre;font-size:24px}}
 .rackdemo{display:grid;gap:18px}.mr{background:var(--deep);padding:12px 18px;border-radius:8px;display:grid;gap:5px;border:4px solid var(--line)}
@@ -486,7 +535,7 @@ docker compose exec db psql -U gis -c "SELECT count(*) FROM data.farms;"</code><
 @media(min-width:620px){.rackdemo{grid-template-columns:260px 1fr;align-items:center}}
 </style>
 </main>
-<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 <script src="/rack/rack.js"></script>
 </body>

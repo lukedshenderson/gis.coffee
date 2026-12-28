@@ -24,8 +24,8 @@
 <body class="field">
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
-  <span class="tag">Track 4</span>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
+  <a class="tag" href="/#tracks">Track 4 of 5<span>: Field to finish</span></a>
   <h1>From the field to the finished map</h1>
   <p class="lede">Use Esri for what it does best: capture in the field and maps on the desktop. Then bring a copy home every night, so your data is always yours.</p>
   <div class="btns"><a class="btn" href="#field-1">Start at stop 1</a></div>
@@ -33,19 +33,20 @@
 <main id="main" class="wrap">
 <h2 id="before-you-start">Before you start</h2>
 <p>You'll need an ArcGIS Online account that can publish, ArcGIS Pro, and a phone with Field Maps. Stop 7 uses the server from the <a href="/rack/">rack track</a>, but the first six stand on their own.</p>
-<ol class="toc"><li data-step="field-1"><a href="#field-1"><i>1</i>Pick the right app</a></li><li data-step="field-2"><a href="#field-2"><i>2</i>Design the layer in Pro first</a></li><li data-step="field-3"><a href="#field-3"><i>3</i>Publish it, then lock it down</a></li><li data-step="field-4"><a href="#field-4"><i>4</i>Build the form and go offline</a></li><li data-step="field-5"><a href="#field-5"><i>5</i>Walk around the block</a></li><li data-step="field-6"><a href="#field-6"><i>6</i>Make the map in Pro</a></li><li data-step="field-7"><a href="#field-7"><i>7</i>Bring a copy home every night</a></li><li data-step="field-8"><a href="#field-8"><i>8</i>Know the bill, and the way out</a></li></ol>
+<ol class="toc" id="route" aria-label="Stops"><li data-step="field-1"><a href="#field-1"><i>1</i>Pick the right app</a></li><li data-step="field-2"><a href="#field-2"><i>2</i>Design the layer in Pro first</a></li><li data-step="field-3"><a href="#field-3"><i>3</i>Publish it, then lock it down</a></li><li data-step="field-4"><a href="#field-4"><i>4</i>Build the form and go offline</a></li><li data-step="field-5"><a href="#field-5"><i>5</i>Walk around the block</a></li><li data-step="field-6"><a href="#field-6"><i>6</i>Make the map in Pro</a></li><li data-step="field-7"><a href="#field-7"><i>7</i>Bring a copy home every night</a></li><li data-step="field-8"><a href="#field-8"><i>8</i>Know the bill, and the way out</a></li></ol>
 <div style="margin-top:48px"><section class="stop" id="field-1" data-step="field-1"><span class="dot" aria-hidden="true">1</span>
 <h2 id="pick-the-right-app">Pick the right app</h2>
 <p>Esri's field apps are the best reason to have an ArcGIS Online account. They work offline, talk to good GPS receivers, and don't need a programmer.</p>
 <div class="tablebox"><table class="stack"><thead><tr><th>App</th><th>Use it when</th><th>Example</th></tr></thead><tbody>
-<tr><th scope="row">Field Maps</th><td>The map comes first. You need to find things, then update them.</td><td>Hydrant inspections</td></tr>
-<tr><th scope="row">Survey123</th><td>The form comes first. Lots of questions, some of which depend on earlier answers.</td><td>Damage reports from the public</td></tr>
-<tr><th scope="row">QuickCapture</th><td>Speed comes first. Big buttons, one tap each.</td><td>Logging signs from a moving truck</td></tr>
+<tr><th scope="row">Field Maps</th><td>The map comes first. You need to find things, then update them.</td><td data-t="Example">Hydrant inspections</td></tr>
+<tr><th scope="row">Survey123</th><td>The form comes first. Lots of questions, some of which depend on earlier answers.</td><td data-t="Example">Damage reports from the public</td></tr>
+<tr><th scope="row">QuickCapture</th><td>Speed comes first. Big buttons, one tap each.</td><td data-t="Example">Logging signs from a moving truck</td></tr>
 </tbody></table></div>
 <p>Not sure? Start with Field Maps. The rest of this track uses it.</p>
 <p>The <strong>Mobile Worker</strong> user type includes all three. A Viewer can only look in Field Maps. Workforce was retired in November 2026, and Tasks in Field Maps takes its place.</p>
 <div class="note small"><b>Keep it small:</b> one app, one layer and one form for the first project. You can add the clever parts after people have used it for a week.</div>
 <label class="check"><input type="checkbox" value="field-1"><span>I picked one app for one job</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-2" data-step="field-2"><span class="dot" aria-hidden="true">2</span>
 <h2 id="design-the-layer-in-pro-first">Design the layer in Pro first</h2>
@@ -59,6 +60,7 @@
 <li><strong>Turn on editor tracking.</strong></li></ol>
 <p>Then cut. For every field, ask what you'd do differently if you knew the answer. No answer, no field. Crews fill in 8 good questions and skip 30.</p>
 <label class="check"><input type="checkbox" value="field-2"><span>My layer has domains, Global IDs and fewer fields than I first wanted</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-3" data-step="field-3"><span class="dot" aria-hidden="true">3</span>
 <h2 id="publish-it-then-lock-it-down">Publish it, then lock it down</h2>
@@ -69,6 +71,7 @@
 <p>A hosted feature layer view is a window onto the same data with its own rules. Make one for the crew that can edit. Make a read-only one for everybody else. Keep the original private.</p>
 <div class="note trap"><b>Watch out:</b> sharing the editable layer itself with everyone is how a stranger ends up moving your hydrants. Before you share anything publicly, open it in a private browser window and see what you can do to it.</div>
 <label class="check"><input type="checkbox" value="field-3"><span>The crew has a view, and the original is private</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-4" data-step="field-4"><span class="dot" aria-hidden="true">4</span>
 <h2 id="build-the-form-and-go-offline">Build the form and go offline</h2>
@@ -76,6 +79,7 @@
 <ol><li><strong>Build the form.</strong> Drag fields in the order someone would naturally answer them. Group the rare ones.</li><li><strong>Show questions only when they matter.</strong> “What's broken?” only appears if the condition is Poor.</li><li><strong>Open the Offline page.</strong> Turn on <strong>Enable offline mode</strong>, then draw your map areas. You can have up to 16 per map.</li><li><strong>Share the map</strong> with the crew's group.</li></ol>
 <p>Make the map itself plain. Bright sun, dirty screen, gloves on. Big symbols, few layers, a simple basemap.</p>
 <label class="check"><input type="checkbox" value="field-4"><span>The form works with my phone in airplane mode</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-5" data-step="field-5"><span class="dot" aria-hidden="true">5</span>
 <h2 id="walk-around-the-block">Walk around the block</h2>
@@ -85,6 +89,7 @@
 <h3 id="how-good-is-the-gps">How good is the GPS?</h3>
 <p>A phone is usually fine for finding a hydrant and not good enough for finding a buried valve. For that you want an external receiver. Field Maps and QuickCapture both support them. Set a required accuracy in the map, so bad points can't be saved.</p>
 <label class="check"><input type="checkbox" value="field-5"><span>Someone else captured ten features without my help</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-6" data-step="field-6"><span class="dot" aria-hidden="true">6</span>
 <h2 id="make-the-map-in-pro">Make the map in Pro</h2>
@@ -93,13 +98,19 @@
 <p>Bring your other sources in alongside. Pro reads WMS and WFS from <a href="/rack/#rack-9">your own GeoServer</a>, GeoPackage, and GeoParquet files.</p>
 <div class="note small"><b>Keep it small:</b> before you add an eleventh layer, write the question the map answers in its title. If a layer doesn’t help answer it, turn it off.</div>
 <label class="check"><input type="checkbox" value="field-6"><span>I made one map that answers one question</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-7" data-step="field-7"><span class="dot" aria-hidden="true">7</span>
 <h2 id="bring-a-copy-home-every-night">Bring a copy home every night</h2>
 <p>Your crew's work now lives in ArcGIS Online. That's a good home for it, but it shouldn't be the only one. This script copies a layer into your own PostGIS, notices what changed, and keeps a record of anything that vanished.</p>
-<p>It needs the database from the <a href="/rack/">rack track</a>, plus <code>gdal-bin</code> and <code>postgresql-client</code> on the server. Practice on Seattle's public park benches, all 3,131 of them, then point it at your own.</p>
-<div class="code"><p>1. Run once: setup.sql</p><pre tabindex="0"><code>CREATE SCHEMA IF NOT EXISTS staging;
-CREATE TABLE IF NOT EXISTS benches (
+<p>It needs the database from the <a href="/rack/">rack track</a>, at least up to stop 7. Practice on Seattle's public park benches, all 3,131 of them, then point it at your own.</p>
+<div class="code"><p>On the server</p><pre tabindex="0"><code>sudo apt install gdal-bin postgresql-client
+mkdir -p ~/gis/nightly &amp;&amp; cd ~/gis/nightly</code></pre></div>
+<p>Make these four files in that folder. (<a href="/rack/#editing-files-on-the-server">How to edit files on a server.</a>)</p>
+<div class="code"><p>nightly.env, with the password from your .env file</p><pre tabindex="0"><code>DB="host=localhost dbname=gis user=gis password=PASTE_IT_HERE"</code></pre></div>
+<div class="code"><p>setup.sql</p><pre tabindex="0"><code>CREATE SCHEMA IF NOT EXISTS staging;
+
+CREATE TABLE IF NOT EXISTS data.benches (
   globalid   uuid PRIMARY KEY,
   geom       geometry(Point, 4326) NOT NULL,
   attributes jsonb NOT NULL,
@@ -107,27 +118,40 @@ CREATE TABLE IF NOT EXISTS benches (
   changed_at timestamptz NOT NULL DEFAULT now(),
   deleted_at timestamptz
 );
-CREATE INDEX IF NOT EXISTS benches_geom ON benches USING gist (geom);
-CREATE OR REPLACE VIEW benches_live AS SELECT * FROM benches WHERE deleted_at IS NULL;</code></pre></div>
-<div class="code"><p>2. merge.sql</p><pre tabindex="0"><code>BEGIN;
-INSERT INTO benches (globalid, geom, attributes)
+CREATE INDEX IF NOT EXISTS benches_geom ON data.benches USING gist (geom);
+
+-- What the office sees: only the benches that still exist
+CREATE OR REPLACE VIEW publish.benches AS
+SELECT globalid, geom, attributes, changed_at
+FROM data.benches WHERE deleted_at IS NULL;
+
+INSERT INTO publish.gt_pk_metadata (table_schema, table_name, pk_column, pk_policy)
+VALUES ('publish', 'benches', 'globalid', 'assigned')
+ON CONFLICT DO NOTHING;</code></pre></div>
+<div class="code"><p>merge.sql</p><pre tabindex="0"><code>BEGIN;
+-- New and changed records
+INSERT INTO data.benches AS b (globalid, geom, attributes)
 SELECT globalid::uuid, geom, to_jsonb(s) - 'geom' - 'fid'
 FROM staging.benches s
 ON CONFLICT (globalid) DO UPDATE
-  SET geom = EXCLUDED.geom, attributes = EXCLUDED.attributes, changed_at = now(), deleted_at = NULL
-  WHERE (benches.geom, benches.attributes) IS DISTINCT FROM (EXCLUDED.geom, EXCLUDED.attributes)
-     OR benches.deleted_at IS NOT NULL;
+  SET geom = EXCLUDED.geom, attributes = EXCLUDED.attributes,
+      changed_at = now(), deleted_at = NULL
+  WHERE (b.geom, b.attributes) IS DISTINCT FROM (EXCLUDED.geom, EXCLUDED.attributes)
+     OR b.deleted_at IS NOT NULL;
 
-UPDATE benches b SET deleted_at = now()
+-- Records that vanished: mark them, don't erase them
+UPDATE data.benches b SET deleted_at = now()
 WHERE deleted_at IS NULL
   AND NOT EXISTS (SELECT 1 FROM staging.benches s WHERE s.globalid::uuid = b.globalid);
 COMMIT;
+
 SELECT count(*) FILTER (WHERE deleted_at IS NULL) AS live,
        count(*) FILTER (WHERE deleted_at IS NOT NULL) AS gone
-FROM benches;</code></pre></div>
-<div class="code"><p>3. nightly.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
+FROM data.benches;</code></pre></div>
+<div class="code"><p>nightly.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+source ./nightly.env   # the password lives here, not in the script
 
 LAYER="https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Park_Bench/FeatureServer/0"
 
@@ -148,18 +172,33 @@ fi
 
 # 4. Merge
 psql "$DB" -v ON_ERROR_STOP=1 -qf merge.sql</code></pre></div>
-<div class="code"><p>Try it, with the password from your .env file</p><pre tabindex="0"><code>export DB="host=localhost dbname=gis user=gis password=PASTE_IT_HERE"
+<div class="code"><p>Try it</p><pre tabindex="0"><code>chmod 600 nightly.env
+source nightly.env
 psql "$DB" -f setup.sql
 bash nightly.sh</code></pre></div>
-<p>Run it twice. The second time, nothing should change. Then schedule it with a <a href="/linux/#linux-6">timer</a>.</p>
+<p>You should see about 3,131 <code>live</code> and 0 <code>gone</code>. Run it again and nothing should change.</p>
+<h3 id="put-it-on-a-timer">Put it on a timer</h3>
+<p>Make <code>gis-nightly.service</code> and <code>gis-nightly.timer</code> the same way as the <a href="/linux/#linux-6">backup in the Linux track</a>. Only the service's middle part is different:</p>
+<div class="code"><p>gis-nightly.service</p><pre tabindex="0"><code>[Unit]
+Description=Copy ArcGIS layers home
+
+[Service]
+Type=oneshot
+User=you
+ExecStart=/usr/bin/bash /home/you/gis/nightly/nightly.sh</code></pre></div>
+<h3 id="show-it-to-the-office">Show it to the office</h3>
+<p>Publish <code>benches</code> in GeoServer the way you did <code>farms</code>, at <a href="/rack/#rack-7">rack stop 7</a>. For a private layer, first change the view so it lists only the columns the office may see.</p>
+<h3 id="use-your-own-layer">Use your own layer</h3>
+<ul><li>In <code>nightly.sh</code>, change the <code>LAYER</code> address.</li><li>In <code>setup.sql</code>, change <code>Point</code> if yours are lines or areas.</li><li>In all three files, change <code>benches</code> to your layer's name.</li><li>Your layer needs Global IDs, from stop 2. Check that its ID field is called <code>OBJECTID</code> too.</li></ul>
 <h3 id="why-the-count-check-matters">Why the count check matters</h3>
-<p>Say the connection drops halfway. Without step 3, the script would see 1,500 benches missing and mark them all deleted. We tested that on purpose: it stopped, and changed nothing.</p>
+<p>Say the connection drops halfway. Without the count check, the script would see 1,500 benches missing and mark them all deleted. We tested that on purpose: it stopped, and changed nothing.</p>
 <h3 id="for-layers-that-aren-t-public">For layers that aren't public</h3>
 <p>Make an API key in ArcGIS that can read only this layer and expires. Save it in a file that only you can open:</p>
 <div class="code"><p>headers.txt</p><pre tabindex="0"><code>X-Esri-Authorization: Bearer YOUR_KEY</code></pre></div>
 <p>Run <code>chmod 600 headers.txt</code>. Then add <code>--config GDAL_HTTP_HEADER_FILE headers.txt</code> to the <code>ogr2ogr</code> line and <code>-H @headers.txt</code> to the <code>curl</code> line. Never put the key in the script or in Git.</p>
 <div class="note trap"><b>Watch out:</b> photos don't come along with this. The ArcGIS API for Python can download attachments, and that's worth a second script.</div>
 <label class="check"><input type="checkbox" value="field-7"><span>My layer has a second home</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="field-8" data-step="field-8"><span class="dot" aria-hidden="true">8</span>
 <h2 id="know-the-bill-and-the-way-out">Know the bill, and the way out</h2>
@@ -175,11 +214,12 @@ bash nightly.sh</code></pre></div>
 <h3 id="the-finished-loop">The finished loop</h3>
 <p>Crews capture in Field Maps. The office maps in Pro. Every night the data comes home to a database you own, and GeoServer hands it to whoever needs it. One person can run that.</p>
 <label class="check"><input type="checkbox" value="field-8"><span>I know where every copy of my data lives</span></label>
+<a class="up" href="#route">All stops</a>
 </section></div>
-<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> the nightly copy was run in December 2026 against Seattle's live bench layer, including a repeat run, tampered records and a broken download. The private-layer key wasn't tested. The Esri steps come from Esri's documentation and weren't clicked through here, so a button may have moved. Credit rates are from Esri's <a href="https://doc.esri.com/en/arcgis-online/latest/administer/credits.html">credits page</a>.</p>
-<nav class="next btns" aria-label="Next"><a class="btn" href="/rack/">Build the database side</a><a class="btn line" href="/approach/">Read the approach</a></nav>
+<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> the nightly copy was run in December 2026 against Seattle's live bench layer, including a repeat run, tampered records and a broken download. It was started by hand, not by a timer. The private-layer key wasn't tested. The Esri steps come from Esri's documentation and weren't clicked through here, so a button may have moved. Credit rates are from Esri's <a href="https://doc.esri.com/en/arcgis-online/latest/administer/credits.html">credits page</a>.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/ship/">Next, track 5: Ship with an AI agent</a><a class="btn line" href="/rack/">Build the database side</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 </body>
 </html>

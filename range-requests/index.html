@@ -24,7 +24,7 @@
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
   <h1>The file that answers questions</h1>
   <p class="lede">How do you get one town out of a 13 GB file without downloading 13 GB? You ask for the right page.</p>
 </div></header>
@@ -32,9 +32,9 @@
 <p style="margin-top:34px">Think of a cookbook. If you want the coffee cake, you don't read from page one. You check the index, then open to page 212.</p>
 <p>A zipped shapefile is a cookbook with the cover glued shut. You have to take the whole thing home to look inside. A <strong>GeoParquet</strong> file has an index you can read from afar. It's cut into chunks, and each chunk's label says which part of the world is inside. Web servers have always been able to hand over just part of a file. Put those together and you get the trick.</p>
 <h2 id="poke-it">Poke it</h2>
-<p>Pretend each square is one chunk of a world file. Drag the box around, change its size, and watch what gets read.</p>
+<p>Pretend each square is one chunk of a world file. Drag the box, tap a place or use the arrow keys, and watch what gets read.</p>
 <div class="demo">
-  <canvas id="chunks" role="img" aria-label="World map cut into chunks. The ones your box touches are read." style="display:block;width:100%;aspect-ratio:2/1;touch-action:none;border-radius:6px;background:var(--deep)"></canvas>
+  <canvas id="chunks" tabindex="0" role="application" aria-label="World map cut into chunks. Use the arrow keys to move the box." style="display:block;width:100%;aspect-ratio:2/1;touch-action:pan-y;border-radius:6px;background:var(--deep)"></canvas>
   <label for="size" style="display:block;margin-top:12px">Size of your box</label><input type="range" id="size" min="4" max="120" value="14">
   <div class="btns" style="margin-top:4px"><button class="btn line" type="button" id="sorted" aria-pressed="true">Sorted by place</button><button class="btn line" type="button" id="shuffled" aria-pressed="false">Shuffled</button></div>
   <output id="readout" style="margin-top:18px"></output><p id="why" style="margin-top:6px"></p>
@@ -56,7 +56,7 @@
 <div class="note trap"><b>Watch out:</b> ask for everything and you'll download everything. And if ten people edit the data all day, you want a database, not a file. That's what the <a href="/rack/">rack</a> is for.</div>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/cloud-native/#cloud-2">Run it on your town</a><a class="btn line" href="/degrees/">Next read: degrees</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 <script src="/range-requests/range.js"></script>
 </body>

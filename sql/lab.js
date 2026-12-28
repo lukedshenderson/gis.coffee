@@ -40,7 +40,7 @@ function open(i) {
 }
 const grow = () => { const t = $('sql'); t.style.height = 'auto'; t.style.height = Math.max(168, t.scrollHeight + 4) + 'px'; };
 function tabs() {
-  $('tasks').replaceChildren(...TASKS.map((o, i) => el('button', { type: 'button', textContent: i + 1, title: o.t, ariaLabel: `Exercise ${i + 1}: ${o.t}${solved.has(i) ? ', done' : ''}`, className: solved.has(i) ? 'done' : '', ariaCurrent: String(i === at), onclick: () => open(i) })));
+  $('tasks').replaceChildren(...TASKS.map((o, i) => el('button', { type: 'button', textContent: i + 1, title: o.t, ariaLabel: `Exercise ${i + 1}: ${o.t}${solved.has(i) ? ', done' : ''}`, className: solved.has(i) ? 'done' : '', ariaCurrent: String(i === at), onclick: () => { open(i); $('tasks').children[i].focus(); } })));
 }
 function say(html, kind = '') { const s = $('say'); s.className = 'say ' + kind; s.innerHTML = html; s.hidden = !html; }
 const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -76,7 +76,7 @@ async function run() {
   $('sql').value = sql; sql = sql.replace(/;\s*$/, '');
   if (/___/.test(sql)) return say('Fill in the <code>___</code> first. Stuck? “Show me” is free.', 'bad');
   if (!/^(--.*\n\s*)*(select|with|from)\b/i.test(sql)) return say('This lab only runs questions, so start with <code>SELECT</code>.', 'bad');
-  busy = true; $('go').disabled = true; $('go').textContent = 'Running…';
+  busy = true; $('go').ariaDisabled = 'true'; $('go').textContent = 'Running…';
   try {
     const t = performance.now(), r = await cook(sql), ms = Math.max(1, Math.round(performance.now() - t)), wrong = await judge(TASKS[at], r);
     table(r); draw(r.shapes || []);
@@ -84,7 +84,7 @@ async function run() {
     if (wrong) say(esc(wrong), 'bad');
     else { solved.add(at); store.set('gis-lab', [...solved]); tabs(); $('nextTask').hidden = at === TASKS.length - 1; say(`<b>Correct, in ${ms} ms.</b> ${TASKS[at].why}`, 'good'); }
   } catch (e) { say("DuckDB couldn't read that. Its message usually points at the exact spot:<pre>" + esc(String(e.message || e).slice(0, 420)) + '</pre>', 'bad'); }
-  busy = false; $('go').disabled = false; $('go').textContent = 'Run';
+  busy = false; $('go').ariaDisabled = null; $('go').textContent = 'Run';
 }
 function table(r) {
   const cell = v => v === null || v === undefined ? '' : typeof v === 'number' ? (Number.isInteger(v) ? v.toLocaleString() : v.toLocaleString(undefined, { maximumFractionDigits: 2 })) : String(v).slice(0, 80);
@@ -127,12 +127,12 @@ async function start() {
     step('Loading the coffee data…');
     for (const t of ['shops', 'districts', 'farms', 'land']) { const f = await fetch(`/data/${t}.parquet`); if (!f.ok) throw Error('data missing'); await db.registerFileBuffer(t + '.parquet', new Uint8Array(await f.arrayBuffer())); await conn.query(`CREATE TABLE ${t} AS SELECT * EXCLUDE wkb, ST_GeomFromWKB(wkb) AS geometry FROM '${t}.parquet'`); }
     for (const [k, t] of [['seattle', 'districts'], ['hawaii', 'land']]) under[k] = (await ask(`SELECT ST_AsGeoJSON(geometry) FROM ${t}`)).rows.map(r => JSON.parse(r[0])); under.hawaii.forEach(o => { if (o.type === 'MultiPolygon') o.coordinates = o.coordinates.map(p => [p[0]]); else o.coordinates = [o.coordinates[0]]; }); under.kona = under.hawaii;
-    $('door').hidden = true; $('room').hidden = false; $('sql').value = ''; open(at); draw([]);
+    $('door').hidden = true; $('room').hidden = false; $('sql').value = ''; open(at); $('taskTitle').focus();
   } catch (e) { console.error(e); conn = null; b.disabled = false; b.textContent = 'Try again'; step("It didn't load. Check your connection, or try another browser."); }
 }
 $('sql').oninput = grow; $('start').onclick = start; $('go').onclick = run;
 $('sql').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } };
 $('show').onclick = () => { $('sql').value = at ? answerOf(at) : TASKS[0].start; grow(); say('There it is. Read it line by line before you press Run, then try changing one thing.'); };
 $('reset').onclick = () => { $('sql').value = TASKS[at].start; grow(); say(''); };
-$('nextTask').onclick = () => { open(at + 1); $('taskTitle').scrollIntoView({ block: 'center' }); };
+$('nextTask').onclick = () => { open(at + 1); $('taskTitle').focus({ preventScroll: true }); $('taskTitle').scrollIntoView({ block: 'center' }); };
 $('keys').onclick = e => { const k = e.target.dataset.k; if (!k) return; const t = $('sql'), a = t.selectionStart; t.setRangeText(k, a, t.selectionEnd, 'end'); t.focus(); };

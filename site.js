@@ -1,10 +1,10 @@
 /* menu, search, copy buttons and lesson ticks. No build step, no libraries. */
 {
 const MENU = [
-  ['Start here', [['/', 'Home', 'The whole picture on one page'], ['/approach/', 'The approach', 'How a small shop does big work']]],
-  ['Tracks', [['/cloud-native/', '1. Cloud-native GIS', 'New tools for ArcGIS users, one-file maps'], ['/rack/', '2. PostgreSQL + GeoServer on a mini rack', 'Private apps inside, safe copies outside'], ['/linux/', '3. GIS on Linux', 'The command line, scripts and timers'], ['/field/', '4. Field to finish', 'Field Maps, ArcGIS Online, Pro and your own copy'], ['/ship/', '5. Ship a map with an AI agent', 'Small scope, house rules, automatic checks']]],
-  ['Practice and look up', [['/tools/', 'Modern tools for ArcGIS users', 'Ten apps, in terms you know'], ['/sql/', 'SQL lab', 'Write spatial SQL in your browser'], ['/cheatsheet/', 'Cheat sheet', 'DuckDB, PostGIS, GDAL and ArcPy side by side'], ['/glossary/', 'Glossary', 'Plain words for the jargon']]],
-  ['Short reads', [['/range-requests/', 'The file that answers questions', 'Reading 14 MB of a 13 GB file'], ['/degrees/', 'A degree is not a distance', 'The mistake everyone makes once'], ['/apps/coffee-belt/', 'Example app: the Kona coffee belt', 'What the tracks lead to']]]
+  ['Start here', [['/tools/', 'Modern tools for ArcGIS users', 'New to this? Ten apps, in terms you know'], ['/', 'Home', 'The tracks, and how they fit together']]],
+  ['Tracks', [['/cloud-native/', '1. Cloud-native GIS', 'New tools for ArcGIS users, one-file maps'], ['/rack/', '2. GeoServer on a mini rack', 'Private apps inside, safe copies outside'], ['/linux/', '3. GIS on Linux', 'The command line, scripts and timers'], ['/field/', '4. Field to finish', 'Field Maps, ArcGIS Online, Pro and your own copy'], ['/ship/', '5. Ship a map with an AI agent', 'Small scope, house rules, automatic checks']]],
+  ['Practice and look up', [['/map-servers/', 'Which map server?', 'GeoServer, MapServer, QGIS Server and the rest'], ['/sql/', 'SQL lab', 'Write spatial SQL in your browser'], ['/cheatsheet/', 'Cheat sheet', 'DuckDB, PostGIS, GDAL and ArcPy side by side'], ['/glossary/', 'Glossary', 'Plain words for the jargon']]],
+  ['Short reads', [['/approach/', 'The approach', 'How a small shop does big work'], ['/range-requests/', 'The file that answers questions', 'Reading 14 MB of a 13 GB file'], ['/degrees/', 'A degree is not a distance', 'The mistake everyone makes once'], ['/apps/coffee-belt/', 'Example app: the Kona coffee belt', 'What the tracks lead to']]]
 ];
 const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (t, p, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
@@ -16,13 +16,27 @@ function show() {
   all('[data-step]').forEach(n => n.classList.toggle('done', done.has(n.dataset.step)));
   all('[data-track]').forEach(n => { const of = +n.dataset.of, k = [...done].filter(d => d.startsWith(n.dataset.track + '-')).length; n.textContent = k >= of ? 'Finished' : k ? `${k} of ${of} done` : `${of} stops`; });
   const go = $('#resume');
-  if (go) { const last = [...done].pop(); if (last) { const [t, n] = last.split(/-(?=\d+$)/), of = +$(`[data-track="${t}"]`)?.dataset.of; let i = 1; while (i <= of && done.has(`${t}-${i}`)) i++; go.hidden = !(i <= of); go.href = `/${t}/#${t}-${i}`; go.textContent = `Pick up at stop ${i}`; } }
+  if (go) {
+    go.hidden = true;
+    for (const last of [...done].reverse()) {
+      const t = last.replace(/-\d+$/, ''), tag = $(`[data-track="${t}"]`), card = tag?.closest('a'); if (!card) continue;
+      let i = 1; while (i <= +tag.dataset.of && done.has(`${t}-${i}`)) i++;
+      if (i > +tag.dataset.of) continue;
+      go.hidden = false; go.href = card.getAttribute('href') + `#${t}-${i}`; go.textContent = `Continue ${card.querySelector('h3').textContent.replace(/^\d\. /, '')}: stop ${i}`; break;
+    }
+    $('#begin')?.classList.toggle('line', !go.hidden);
+  }
+  const first = $('.head .btns .btn[href^="#"]'), steps = all('.stop');
+  if (first && steps.length && steps.some(s => done.has(s.id))) { const i = steps.findIndex(s => !done.has(s.id)); if (i >= 0) { first.href = '#' + steps[i].id; first.textContent = `Continue at stop ${i + 1}`; } }
 }
 all('.check input').forEach(i => { i.checked = done.has(i.value); i.onchange = () => { done.delete(i.value); if (i.checked) done.add(i.value); save(); show(); }; });
 show();
 
 all('.code').forEach(box => {
-  const pre = $('pre', box), b = el('button', { type: 'button', textContent: 'Copy' });
+  const pre = $('pre', box), label = $('p', box)?.textContent || '', b = el('button', { type: 'button', textContent: 'Copy', ariaLabel: 'Copy ' + (label || 'this code') }), code = $('code', pre);
+  /* dim whole-line comments so they don't look like commands */
+  if (!/\.md$/.test(label)) code.innerHTML = code.innerHTML.replace(/^([ \t]*(?:#|--|\/\/) .*)$/gm, '<span class="cm">$1</span>');
+  if (pre.scrollWidth <= pre.clientWidth + 1) pre.removeAttribute('tabindex');
   b.onclick = async () => { try { await navigator.clipboard.writeText(pre.innerText.trimEnd() + '\n'); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(pre); b.textContent = 'Selected'; } setTimeout(() => { b.textContent = 'Copy'; }, 1600); };
   box.append(b);
 });
@@ -58,7 +72,20 @@ async function search() {
 input.oninput = search;
 box.append(el('div', { className: 'mhead' }, input, el('button', { type: 'button', textContent: 'Close', onclick: () => box.close() })), list);
 box.onclick = e => { if (e.target === box) box.close(); }; document.body.append(box);
-const open = e => { e?.preventDefault(); input.value = ''; menu(); box.showModal(); };
+const open = e => { e?.preventDefault(); input.value = ''; menu(); box.showModal(); (matchMedia('(pointer:coarse)').matches ? $('.mhead button', box) : input).focus(); };
 all('[data-menu]').forEach(b => { b.onclick = open; });
-addEventListener('keydown', e => { if (e.key === '/' && !box.open && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { open(e); input.focus(); } });
+addEventListener('keydown', e => { if (e.key === '/' && !box.open && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) open(e); });
+all('.bar a').forEach(a => { if (a.pathname === location.pathname && !a.hash && location.pathname !== '/') a.ariaCurrent = 'page'; });
+
+/* show which stop you're reading in the list beside the lesson */
+const links = new Map(all('.toc a').map(a => [a.hash.slice(1), a]));
+if (links.size && 'IntersectionObserver' in window) {
+  const seen = new Set();
+  const watch = new IntersectionObserver(list => {
+    list.forEach(x => x.isIntersecting ? seen.add(x.target.id) : seen.delete(x.target.id));
+    const now = [...links.keys()].find(id => seen.has(id));
+    links.forEach((a, id) => { a.ariaCurrent = id === now ? 'step' : null; });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  all('.stop').forEach(s => watch.observe(s));
+}
 }

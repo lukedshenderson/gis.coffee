@@ -24,20 +24,25 @@
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap wide">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
   <h1>Cheat sheet</h1>
   <p class="lede">The same job in four languages. Find the one you know, then read across.</p>
 </div></header>
 <main id="main" class="wrap wide">
 <div class="pick" role="group" aria-label="Show"><button class="btn line" type="button" data-l="d" aria-pressed="true">DuckDB</button><button class="btn line" type="button" data-l="p" aria-pressed="true">PostGIS</button><button class="btn line" type="button" data-l="g" aria-pressed="true">GDAL</button><button class="btn line" type="button" data-l="a" aria-pressed="true">ArcPy</button></div>
 <p class="fine">Turn languages off to see only the ones you use. In DuckDB, first run <code>LOAD spatial; SET geometry_always_xy = true;</code></p>
+<nav class="jump" aria-label="Tasks"><a href="#find-features-within-a-distance">Find features within a distance</a><a href="#join-points-to-polygons">Join points to polygons</a><a href="#project">Project</a><a href="#measure-area">Measure area</a><a href="#dissolve">Dissolve</a><a href="#buffer">Buffer</a><a href="#find-and-fix-bad-shapes">Find and fix bad shapes</a><a href="#move-data-between-formats">Move data between formats</a></nav>
 <h2 id="find-features-within-a-distance">Find features within a distance</h2>
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>SELECT * FROM shops
 WHERE ST_Distance_Sphere(geometry,
   ST_Point(-122.3493, 47.6205)) &lt; 500;</code></pre></div></div><div class="l-p"><div class="code"><p>PostGIS</p><pre tabindex="0"><code>SELECT * FROM data.shops
-WHERE ST_DWithin(geom::geography,
-  ST_SetSRID(ST_MakePoint(-122.3493, 47.6205), 4326)::geography, 500);</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.management.SelectLayerByLocation(
-  "shops", "WITHIN_A_DISTANCE", "needle", "500 Meters")</code></pre></div></div></div>
+WHERE ST_DWithin(
+  geom::geography,
+  ST_SetSRID(ST_MakePoint(
+    -122.3493, 47.6205), 4326)::geography,
+  500);</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.management.SelectLayerByLocation(
+  "shops", "WITHIN_A_DISTANCE",
+  "needle", "500 Meters")</code></pre></div></div></div>
 <h2 id="join-points-to-polygons">Join points to polygons</h2>
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>SELECT d.name, count(*) AS shops
 FROM districts d
@@ -51,7 +56,8 @@ GROUP BY d.name;</code></pre></div></div><div class="l-a"><div class="code"><p>A
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>SELECT ST_Transform(geometry,
   'EPSG:4326', 'EPSG:32604') FROM farms;</code></pre></div></div><div class="l-p"><div class="code"><p>PostGIS</p><pre tabindex="0"><code>SELECT ST_Transform(geom, 32604)
 FROM data.farms;</code></pre></div></div><div class="l-g"><div class="code"><p>GDAL</p><pre tabindex="0"><code>gdal vector reproject --output-crs=EPSG:32604 farms.gpkg farms_utm.gpkg</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.management.Project(
-  "farms", "farms_utm", arcpy.SpatialReference(32604))</code></pre></div></div></div>
+  "farms", "farms_utm",
+  arcpy.SpatialReference(32604))</code></pre></div></div></div>
 <h2 id="measure-area">Measure area</h2>
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>SELECT sum(ST_Area(ST_Transform(geometry,
   'EPSG:4326', 'EPSG:32604'))) FROM farms;</code></pre></div></div><div class="l-p"><div class="code"><p>PostGIS</p><pre tabindex="0"><code>SELECT sum(ST_Area(ST_Transform(geom, 32604)))
@@ -82,8 +88,9 @@ arcpy.management.RepairGeometry("farms")</code></pre></div></div></div>
 <div class="four"><div class="l-d"><div class="code"><p>DuckDB</p><pre tabindex="0"><code>COPY farms TO 'farms.gpkg'
   WITH (FORMAT gdal, DRIVER 'GPKG');
 
-SELECT * FROM ST_Read('farms.gpkg');</code></pre></div></div><div class="l-g"><div class="code"><p>GDAL</p><pre tabindex="0"><code># a geodatabase layer into PostGIS
-ogr2ogr -f PostgreSQL "PG:host=localhost dbname=gis user=gis" city.gdb parcels -nln data.parcels -nlt PROMOTE_TO_MULTI -lco GEOMETRY_NAME=geom
+SELECT * FROM ST_Read('farms.gpkg');</code></pre></div></div><div class="l-g"><div class="code"><p>GDAL</p><pre tabindex="0"><code># a geodatabase layer into the rack, from your laptop, with the tunnel open
+# (on the server itself, use port 5432)
+ogr2ogr -f PostgreSQL "PG:host=localhost port=5433 dbname=gis user=gis password=PASTE_IT_HERE" city.gdb parcels -nln data.parcels -nlt PROMOTE_TO_MULTI -lco GEOMETRY_NAME=geom -t_srs EPSG:4326
 
 # anything to GeoPackage
 ogr2ogr farms.gpkg farms.shp</code></pre></div></div><div class="l-a"><div class="code"><p>ArcPy</p><pre tabindex="0"><code>arcpy.conversion.ExportFeatures(
@@ -96,11 +103,11 @@ ogr2ogr farms.gpkg farms.shp</code></pre></div></div><div class="l-a"><div class
 <tr><th scope="row">Your State Plane zone</th><td>What your county probably uses</td><td>Local work. Look the code up once and write it down.</td></tr>
 </tbody></table></div>
 <p>Find any code at <a href="https://epsg.io">epsg.io</a>.</p>
-<p class="fine" style="margin-top:30px"><strong>What was tested:</strong> the DuckDB, PostGIS and GDAL lines were run in December 2026, except the geodatabase import. The ArcPy lines weren't run here.</p>
+<p class="fine" style="margin-top:30px"><strong>What was tested:</strong> the DuckDB, PostGIS and GDAL lines were run in December 2026, including the geodatabase import. The ArcPy lines weren't run here.</p>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/sql/">Practice in the SQL lab</a><a class="btn line" href="/glossary/">Glossary</a></nav>
-<style>.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.pick .btn{min-height:44px;padding:6px 14px}.four .code pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(min-width:900px){.four{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}}.no-d .l-d,.no-p .l-p,.no-g .l-g,.no-a .l-a{display:none}</style>
+<style>.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.pick .btn{min-height:44px;padding:6px 14px}main h2{font-size:23px;margin-top:44px}.jump{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px}.jump a{display:grid;align-content:center;min-height:40px;font-weight:700}@media(min-width:900px){.four{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.four>div{flex:1 1 calc(50% - 6px)}.four .code{height:100%;margin-top:0}}.no-d .l-d,.no-p .l-p,.no-g .l-g,.no-a .l-a{display:none}</style>
 </main>
-<footer class="foot"><div class="wrap wide"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap wide"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 <script src="/cheatsheet/pick.js"></script>
 </body>

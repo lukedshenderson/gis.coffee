@@ -24,36 +24,45 @@
 <body class="cloud">
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="head"><div class="wrap">
-  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a href="/sql/">SQL lab</a><a href="/#tracks" data-menu>Menu</a></nav>
-  <span class="tag">Track 1</span>
+  <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
+  <a class="tag" href="/#tracks">Track 1 of 5<span>: Cloud-native GIS</span></a>
   <h1>Big data, small computer</h1>
-  <p class="lede">Modern files can answer questions from across the internet. You'll map your town's coffee shops, measure the farms coffee comes from, and publish it all without running a server.</p>
+  <p class="lede">Modern files can answer questions from across the internet. You'll map your town's coffee shops on your desktop, measure the farms coffee comes from, and publish a farm map without running a server.</p>
   <div class="btns"><a class="btn" href="#cloud-1">Start at stop 1</a></div>
 </div></header>
 <main id="main" class="wrap">
-<h2 id="the-route">The route</h2>
-<p>The order follows Matt Forrest's <a href="https://forrest.nyc/the-complete-modern-gis-roadmap/">modern GIS roadmap</a>: get the data right, then analyze, then deliver. You need a laptop. You don't need to know how to code.</p>
-<ol class="toc"><li data-step="cloud-1"><a href="#cloud-1"><i>1</i>Set up your bench</a></li><li data-step="cloud-2"><a href="#cloud-2"><i>2</i>Pull one town out of 99 million places</a></li><li data-step="cloud-3"><a href="#cloud-3"><i>3</i>Look at it before you believe it</a></li><li data-step="cloud-4"><a href="#cloud-4"><i>4</i>Ask better questions</a></li><li data-step="cloud-5"><a href="#cloud-5"><i>5</i>Turn an ArcGIS layer into a file you own</a></li><li data-step="cloud-6"><a href="#cloud-6"><i>6</i>Measure elevation without downloading the planet</a></li><li data-step="cloud-7"><a href="#cloud-7"><i>7</i>Publish the map as one file</a></li><li data-step="cloud-8"><a href="#cloud-8"><i>8</i>Make it repeatable, then make it automatic</a></li></ol>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need a laptop you're allowed to install software on. The order follows Matt Forrest's <a href="https://forrest.nyc/the-complete-modern-gis-roadmap/">modern GIS roadmap</a>: get the data right, then analyze, then deliver. You don't need to know how to code. You'll copy, change a few words, and learn to read what you ran.</p>
+<ol class="toc" id="route" aria-label="Stops"><li data-step="cloud-1"><a href="#cloud-1"><i>1</i>Set up your bench</a></li><li data-step="cloud-2"><a href="#cloud-2"><i>2</i>Pull one town out of 99 million places</a></li><li data-step="cloud-3"><a href="#cloud-3"><i>3</i>Look at it before you believe it</a></li><li data-step="cloud-4"><a href="#cloud-4"><i>4</i>Ask better questions</a></li><li data-step="cloud-5"><a href="#cloud-5"><i>5</i>Turn an ArcGIS layer into a file you own</a></li><li data-step="cloud-6"><a href="#cloud-6"><i>6</i>Measure elevation without downloading the planet</a></li><li data-step="cloud-7"><a href="#cloud-7"><i>7</i>Publish the map as one file</a></li><li data-step="cloud-8"><a href="#cloud-8"><i>8</i>Make it repeatable, then make it automatic</a></li></ol>
 <div style="margin-top:48px"><section class="stop" id="cloud-1" data-step="cloud-1"><span class="dot" aria-hidden="true">1</span>
 <h2 id="set-up-your-bench">Set up your bench</h2>
-<p>You need a few free tools. For what each is like in ArcGIS, keep the <a href="/tools/">tools tour</a> open. This track leads to two maps: the coffee shops in your town, and the farms coffee comes from.</p>
+<p>You need a few free tools. For what each is like in ArcGIS, keep the <a href="/tools/">tools tour</a> open. This track leads to one public map of coffee farms, and a file of your town's coffee shops that refreshes itself.</p>
 <ul><li><strong>DuckDB</strong>, a database in one small program. It asks the questions.</li><li><strong>ArcGIS Pro or QGIS</strong>, whichever you like. It shows you the answers.</li><li><strong>GDAL</strong>, which converts and measures almost anything. You may already have it, because QGIS installs it.</li><li><strong>Git</strong>, which remembers what you did.</li></ul>
-<div class="code"><p>Windows, in PowerShell</p><pre tabindex="0"><code>winget install DuckDB.cli</code></pre></div>
-<div class="code"><p>Mac</p><pre tabindex="0"><code>brew install duckdb gdal</code></pre></div>
-<div class="code"><p>Arch Linux or Omarchy</p><pre tabindex="0"><code>sudo pacman -S duckdb gdal arrow</code></pre></div>
-<p>Make a folder and step inside:</p>
+<h3 id="on-windows">On Windows</h3>
+<p>Press Start, type <strong>PowerShell</strong> and press Enter. Paste these in:</p>
+<div class="code"><p>PowerShell</p><pre tabindex="0"><code>winget install DuckDB.cli
+winget install Git.Git</code></pre></div>
+<p>Close PowerShell and open it again, so it finds the new programs.</p>
+<h3 id="on-a-mac-or-linux">On a Mac or Linux</h3>
+<div class="code"><p>Mac</p><pre tabindex="0"><code>brew install duckdb gdal git</code></pre></div>
+<div class="code"><p>Arch Linux or Omarchy</p><pre tabindex="0"><code>sudo pacman -S duckdb gdal arrow git</code></pre></div>
+<h3 id="make-a-place-to-work">Make a place to work</h3>
+<p>This makes a <code>coffee</code> folder in your user folder, goes inside it and starts DuckDB:</p>
 <div class="code"><pre tabindex="0"><code>mkdir coffee
 cd coffee
 duckdb coffee.duckdb</code></pre></div>
 <p>You're talking to a database, and it lives in one file. Type <code>SELECT 6 * 7;</code> and press Enter. Type <code>.exit</code> to leave.</p>
+<p>Next time, open PowerShell, type <code>cd coffee</code> and you're back.</p>
 <div class="note"><b>In ArcGIS terms:</b> <code>coffee.duckdb</code> is your file geodatabase. DuckDB is the attribute table, the Python window and half the toolbox.</div>
-<p>For GDAL on Windows, install <a href="https://qgis.org/download/">QGIS</a> and open the OSGeo4W Shell from the Start menu. Type <code>gdal --version</code>. You want 3.11 or newer, because this track uses the newer <code>gdal</code> commands.</p>
+<h3 id="gdal-for-stops-6-and-7">GDAL, for stops 6 and 7</h3>
+<p>On Windows, install <a href="https://qgis.org/download/">QGIS</a> and open the OSGeo4W Shell from the Start menu. Type <code>gdal --version</code>. You want 3.12 or newer, because this track uses the newer <code>gdal</code> commands.</p>
 <label class="check"><input type="checkbox" value="cloud-1"><span>DuckDB answered me</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-2" data-step="cloud-2"><span class="dot" aria-hidden="true">2</span>
 <h2 id="pull-one-town-out-of-99-million-places">Pull one town out of 99 million places</h2>
 <p>Overture Maps publishes a free dataset of places worldwide. It's 13 GB. You're going to take only your town.</p>
-<p>Save this as <code>shops.sql</code> and change the four numbers to a box around where you live. In most web maps you can right-click to copy a latitude and longitude.</p>
+<p>Save this as <code>shops.sql</code> in your <code>coffee</code> folder. In Notepad, choose <strong>Save as type: All files</strong>, or you'll get <code>shops.sql.txt</code>. Change the four numbers to a box around where you live. In most web maps you can right-click to copy a latitude and longitude.</p>
 <div class="code"><p>shops.sql</p><pre tabindex="0"><code>INSTALL spatial; LOAD spatial;
 INSTALL httpfs;  LOAD httpfs;
 SET geometry_always_xy = true;
@@ -86,6 +95,7 @@ SELECT count(*) AS shops FROM shops;</code></pre></div>
 <p>Not a coffee person? Swap <code>coffee_shop</code> for <code>park</code>, <code>school</code> or <code>pharmacy</code>.</p>
 <div class="note trap"><b>Watch out:</b> guides written before September 2026 filter on a column called <code>categories</code>. It was removed. Use <code>basic_category</code> or <code>taxonomy</code>.</div>
 <label class="check"><input type="checkbox" value="cloud-2"><span>I have the shops for my own town</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-3" data-step="cloud-3"><span class="dot" aria-hidden="true">3</span>
 <h2 id="look-at-it-before-you-believe-it">Look at it before you believe it</h2>
@@ -95,6 +105,7 @@ SELECT count(*) AS shops FROM shops;</code></pre></div>
 <ul><li>Is your favorite place missing? Is a closed one still there?</li><li>Are any dots in a lake?</li><li>Sort by <code>confidence</code>. Where would you draw the line?</li></ul>
 <p>This is the most valuable habit on this site, and you already have it. Tools change. Knowing that a dot looks wrong doesn't.</p>
 <label class="check"><input type="checkbox" value="cloud-3"><span>I found at least one thing wrong with the data</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-4" data-step="cloud-4"><span class="dot" aria-hidden="true">4</span>
 <h2 id="ask-better-questions">Ask better questions</h2>
@@ -112,6 +123,7 @@ LIMIT 5;</code></pre></div>
 <h3 id="raw-clean-ready">Raw, clean, ready</h3>
 <p>Matt Forrest's roadmap keeps data in three layers: as it arrived, after you fixed it, and the small table your map uses. Data people say bronze, silver and gold. You'll say “never overwrite the original”.</p>
 <label class="check"><input type="checkbox" value="cloud-4"><span>I know my town's nearest coffee</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-5" data-step="cloud-5"><span class="dot" aria-hidden="true">5</span>
 <h2 id="turn-an-arcgis-layer-into-a-file-you-own">Turn an ArcGIS layer into a file you own</h2>
@@ -132,11 +144,12 @@ FROM farms GROUP BY island ORDER BY acres DESC;</code></pre></div>
 <div class="note trap"><b>Watch out:</b> ArcGIS layers have a limit on how many records they return at once, often 1,000 or 2,000. This one allows 5,000, so one request is enough. Always compare your count with the layer's. The <a href="/field/#field-7">field track</a> has a script that does both.</div>
 <p class="fine">Credit when you use it: Perroy, R., &amp; Collier, E. (2021). 2020 Update to the Hawaii Statewide Agricultural Land Use Baseline. Hawaii State Department of Agriculture.</p>
 <label class="check"><input type="checkbox" value="cloud-5"><span>I have 710 coffee fields on my computer</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-6" data-step="cloud-6"><span class="dot" aria-hidden="true">6</span>
 <h2 id="measure-elevation-without-downloading-the-planet">Measure elevation without downloading the planet</h2>
 <p>How high does Kona coffee grow? You need elevation. The Copernicus model covers the world in files called Cloud Optimized GeoTIFFs, or COGs, and GDAL can read just the corner you need.</p>
-<p>These are single long lines, in your terminal:</p>
+<p>On Windows, open the OSGeo4W Shell and type <code>cd coffee</code> first. These are single long lines:</p>
 <div class="code"><p>1. Cut out the Kona coast</p><pre tabindex="0"><code>gdal raster clip --bbox=-156.0,19.25,-155.8,19.75 --bbox-crs=EPSG:4326 /vsicurl/https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N19_00_W156_00_DEM/Copernicus_DSM_COG_10_N19_00_W156_00_DEM.tif kona.tif</code></pre></div>
 <div class="code"><p>2. Average elevation for every field</p><pre tabindex="0"><code>gdal raster zonal-stats --zones farms.gpkg --stat mean --include-field id --include-field acres kona.tif elevation.csv</code></pre></div>
 <div class="code"><p>3. Sum it up, in DuckDB</p><pre tabindex="0"><code>SELECT count(*) AS fields,
@@ -160,10 +173,11 @@ WHERE mean IS NOT NULL;</code></pre></div>
 <div class="code"><pre tabindex="0"><code>curl -H "Content-Type: application/json" -d "@search.json" -o results.json https://earth-search.aws.element84.com/v1/search</code></pre></div>
 <p>Open <code>results.json</code> and find a link ending in <code>TCI.tif</code>. That's the true-color picture. Put it after <code>/vsicurl/</code> in the clip command, with your own box. Ours cut Seattle out of a 300 MB image in under five seconds. Look at the result, because a “cloud-free” scene can also be mostly empty.</p>
 <label class="check"><input type="checkbox" value="cloud-6"><span>I know how high Kona coffee grows</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-7" data-step="cloud-7"><span class="dot" aria-hidden="true">7</span>
 <h2 id="publish-the-map-as-one-file">Publish the map as one file</h2>
-<p>PMTiles packs a whole zoomable map into a single file. Put it on any ordinary web host and you're done. There's no map server.</p>
+<p>PMTiles packs a whole zoomable map into a single file. Put it on any ordinary web host and you're done. There's no map server. On Windows, run this in the OSGeo4W Shell:</p>
 <div class="code"><pre tabindex="0"><code>gdal vector convert --co MINZOOM=5 --co MAXZOOM=13 farms.gpkg farms.pmtiles</code></pre></div>
 <p>Our 710 farms fit in 350 KB. Now the page. Save it as <code>index.html</code> in the same folder:</p>
 <div class="code"><p>index.html</p><pre tabindex="0"><code>&lt;!doctype html&gt;
@@ -220,18 +234,33 @@ map.on('click', 'farms', e =&gt; {
 caddy file-server --listen 127.0.0.1:8000</code></pre></div>
 <p>On a Mac it's <code>brew install caddy</code>, then the same second line. Open <code>http://localhost:8000</code>.</p>
 <h3 id="put-it-on-the-internet">Put it on the internet</h3>
-<p>Push the folder to a public GitHub repository, then turn on Pages in its settings. That's how this site works. Pages has a size limit of 1 GB, and it isn't meant for running a business. For bigger maps, look at Cloudflare R2, which doesn't charge for downloads.</p>
+<p>GitHub Pages turns a folder into a website, free. That's how this site works. Git is what sends the folder there.</p>
+<ol><li>Make an account at <a href="https://github.com">github.com</a>. Create an empty <strong>public</strong> repository called <code>coffee</code>.</li>
+<li>Tell Git who you are. Commits show this name and email to everyone, so use the private address GitHub gives you under Settings, Emails.</li></ol>
+<div class="code"><p>Once per computer</p><pre tabindex="0"><code>git config --global user.name "Your Name"
+git config --global user.email "12345+you@users.noreply.github.com"</code></pre></div>
+<ol start="3"><li>Save a file called <code>.gitignore</code> in your <code>coffee</code> folder. It lists what <em>not</em> to publish:</li></ol>
+<div class="code"><p>.gitignore</p><pre tabindex="0"><code>*.duckdb
+*.tif
+results.json</code></pre></div>
+<ol start="4"><li>Look at what would go out, and read the list before you go on:</li></ol>
+<div class="code"><pre tabindex="0"><code>git init -b main
+git add .
+git status</code></pre></div>
+<ol start="5"><li>Send it, with your own account name:</li></ol>
+<div class="code"><pre tabindex="0"><code>git commit -m "Coffee farms map"
+git remote add origin https://github.com/YOU/coffee.git
+git push -u origin main</code></pre></div>
+<ol start="6"><li>In the repository, open <strong>Settings, Pages</strong>. Choose <strong>Deploy from a branch</strong>, then <strong>main</strong>. Your map appears at <code>https://YOU.github.io/coffee/</code> in a minute or two.</li></ol>
+<p>Pages has a size limit of 1 GB, and it isn't meant for running a business. For bigger maps, look at Cloudflare R2, which doesn't charge for downloads.</p>
 <div class="note trap"><b>Watch out:</b> everything in a public repository is public, including its history. Farm fields from an open dataset are fine. Client data, photos with locations and passwords are not.</div>
 <label class="check"><input type="checkbox" value="cloud-7"><span>My map has a web address</span></label>
+<a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="cloud-8" data-step="cloud-8"><span class="dot" aria-hidden="true">8</span>
 <h2 id="make-it-repeatable-then-make-it-automatic">Make it repeatable, then make it automatic</h2>
-<p>The script is the product. The data files are only what falls out of it. So save the script:</p>
-<div class="code"><p>Inside your coffee folder</p><pre tabindex="0"><code>git init
-echo "*.duckdb" &gt; .gitignore
-git add .
-git commit -m "Coffee shops and farms"</code></pre></div>
-<p>Then let a robot rerun it each month. Save this as <code>.github/workflows/refresh.yml</code>:</p>
+<p>Keep the script. You can always rebuild the data files from it. From now on, when you change something, <code>git add .</code>, <code>git commit</code> with a note about why, and <code>git push</code>.</p>
+<p>Next, let a robot rerun the shop script each month. In your folder, save this as <code>.github/workflows/refresh.yml</code>:</p>
 <div class="code"><p>refresh.yml</p><pre tabindex="0"><code>name: Refresh shops
 on:
   schedule:
@@ -252,22 +281,24 @@ jobs:
           git add shops.parquet shops.gpkg
           git diff --cached --quiet || git commit -m "Fresh data"
           git push</code></pre></div>
-<p>Teach it to say no. Add this to the end of <code>shops.sql</code>, with a number that suits your town. If the data comes back broken, the job stops and nothing is published:</p>
+<p>Push it, open the <strong>Actions</strong> tab on GitHub, and press <strong>Run workflow</strong> to try it now. It refreshes the shop files. The farm map stays the same, because its data is from 2020.</p>
+<p>Then teach it to say no. Add this to the end of <code>shops.sql</code>, with a number that suits your town. If the data comes back broken, the job stops and nothing is published:</p>
 <div class="code"><pre tabindex="0"><code>SELECT CASE WHEN count(*) &lt; 10
             THEN error('Too few shops, not publishing')
             ELSE 'looks fine' END AS check_result
 FROM shops;</code></pre></div>
 <div class="note small"><b>Keep it small:</b> Forrest's scheduling ladder starts with a simple timer, then GitHub Actions, and only then the big orchestration tools. Most small shops never need the third step.</div>
 <label class="check"><input type="checkbox" value="cloud-8"><span>A robot refreshed my data, or refused to</span></label>
+<a class="up" href="#route">All stops</a>
 </section></div>
 <h2 id="when-not-to-do-this">When not to do this</h2>
 <ul><li><strong>Several people edit the data.</strong> Files are for reading. Editing wants a database, which is the <a href="/rack/">rack track</a>.</li><li><strong>The job is small and happens once.</strong> A GeoPackage and an hour in Pro is a perfectly good answer.</li><li><strong>The people receiving it expect a shapefile.</strong> Give them one, and offer the better format alongside.</li></ul>
 <h2 id="go-deeper">Go deeper</h2>
 <ul><li><a href="https://guide.cloudnativegeo.org/">The Cloud-Native Geospatial guide</a> explains each format and when to use it.</li><li>Matt Forrest's book <a href="https://locatepress.com/book/spatial-sql"><em>Spatial SQL</em></a>, once the SQL lab feels easy.</li><li><a href="https://duckdb.org/docs/current/core_extensions/spatial/functions">DuckDB's spatial functions</a>. Skim the list once so you know what exists.</li></ul>
 <p class="fine" style="margin-top:26px"><strong>What was tested:</strong> every query, GDAL command and web page here was run in December 2026 on Windows, with DuckDB 2.0.1 and GDAL 3.13.4. The Mac and Linux installs and the GitHub robot come from official docs and weren't run.</p>
-<nav class="next btns" aria-label="Next"><a class="btn" href="/ship/">Next: ship one with an agent</a><a class="btn line" href="/range-requests/">Read: how range requests work</a></nav>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/rack/">Next, track 2: GeoServer on a mini rack</a><a class="btn line" href="/ship/">Or ship a map with an agent</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 </body>
 </html>

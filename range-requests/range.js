@@ -16,6 +16,7 @@ function draw() {
 }
 const move = e => { const r = c.getBoundingClientRect(); x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); draw(); };
 c.onpointerdown = e => { c.setPointerCapture(e.pointerId); move(e); }; c.onpointermove = e => { if (c.hasPointerCapture(e.pointerId)) move(e); };
+c.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); x = Math.max(0, Math.min(1, x + d[0] / NX)); y = Math.max(0, Math.min(1, y + d[1] / NY)); draw(); };
 $('size').oninput = e => { size = +e.target.value; draw(); };
 for (const [id, v] of [['sorted', true], ['shuffled', false]]) $(id).onclick = () => { sorted = v; $('sorted').ariaPressed = String(v); $('shuffled').ariaPressed = String(!v); draw(); };
 addEventListener('resize', draw); draw();

@@ -14,6 +14,7 @@ A self-led GIS learning site, live at [gis.coffee](https://gis.coffee). Plain HT
 | `/cheatsheet/`, `/glossary/` | Look things up |
 | `/ship/` | Track 5: ship a small map with an AI agent |
 | `/tools/` | Modern tools for ArcGIS users |
+| `/map-servers/` | GeoServer, MapServer, QGIS Server and others compared |
 | `/range-requests/`, `/degrees/` | Short reads |
 | `/apps/coffee-belt/` | Example public app, built the way the tracks teach |
 | `/art/` | An easter egg. Not linked from anywhere, on purpose. |
