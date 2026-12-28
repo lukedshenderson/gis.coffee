@@ -30,12 +30,13 @@
 </div></header>
 <main id="main" class="wrap">
 <h2 id="data-and-formats">Data and formats</h2>
-<dl><dt id="bounding-box">Bounding box</dt><dd>The smallest rectangle around something, written west, south, east, north. Computers check it first because it’s quick.</dd>
+<dl><dt id="bounding-box">Bounding box</dt><dd>The smallest rectangle around something, usually written west, south, east, north. Computers check it first because it's quick.</dd>
+<dt id="cloud-native">Cloud-native</dt><dd>Files laid out so a program can read just the part it needs over the web.</dd>
 <dt id="cog">COG</dt><dd>Cloud Optimized GeoTIFF. A TIFF arranged so a program can read one corner, or a small preview, without downloading it all.</dd>
 <dt id="geojson">GeoJSON</dt><dd>Features written as plain text. Easy to read and share, but slow once it gets past a few megabytes.</dd>
 <dt id="geopackage">GeoPackage</dt><dd>A single open file that holds many layers, like a small file geodatabase. Works in Pro and QGIS.</dd>
 <dt id="geoparquet">GeoParquet</dt><dd>A compact file for features, stored by column, that can be queried over the internet.</dd>
-<dt id="pmtiles">PMTiles</dt><dd>A whole zoomable map packed into one file you can put on any web host.</dd>
+<dt id="pmtiles">PMTiles</dt><dd>A whole zoomable map packed into one file. It works on any web host that can send part of a file, and most can.</dd>
 <dt id="stac">STAC</dt><dd>A shared way to describe imagery so you can search it by place, date and cloud cover.</dd>
 <dt id="vector-tiles">Vector tiles</dt><dd>Small squares of map data that the browser draws itself, so styles can change instantly.</dd></dl>
 <h2 id="databases-and-sql">Databases and SQL</h2>
@@ -45,23 +46,27 @@
 <dt id="postgis">PostGIS</dt><dd>An add-on that teaches PostgreSQL about maps.</dd>
 <dt id="postgresql">PostgreSQL</dt><dd>A free, dependable database server used by organizations of every size.</dd>
 <dt id="psql">psql</dt><dd>The program you type into to talk to PostgreSQL.</dd>
-<dt id="role">Role</dt><dd>A database login, with its own list of what it may do.</dd>
-<dt id="schema">Schema</dt><dd>A named room inside a database that holds tables.</dd>
+<dt id="role">Role</dt><dd>A user or a group in the database, with its own list of what it may do. A role that can log in is what most people call a user.</dd>
+<dt id="schema">Schema</dt><dd>In PostgreSQL, a named room inside a database that holds tables. ArcGIS uses the same word for a layer's fields, types and domains.</dd>
 <dt id="view">View</dt><dd>A saved query that looks like a table. Perfect for publishing only part of your data.</dd></dl>
 <h2 id="maps-on-a-network">Maps on a network</h2>
-<dl><dt id="api">API</dt><dd>A way for programs to talk to each other. Every ArcGIS layer has one.</dd>
-<dt id="feature-service">Feature service</dt><dd>An ArcGIS layer you can query and edit over the web.</dd>
+<dl><dt id="api">API</dt><dd>A way for programs to talk to each other. Every hosted layer in ArcGIS Online has one.</dd>
+<dt id="feature-service">Feature service</dt><dd>One or more ArcGIS layers you can query over the web, and edit if the owner allows it.</dd>
 <dt id="geoserver">GeoServer</dt><dd>A free server that publishes your data as standard map services.</dd>
 <dt id="maplibre">MapLibre</dt><dd>A free library for drawing interactive maps in a web page.</dd>
-<dt id="wfs">WFS</dt><dd>A standard for sending features over the web.</dd>
+<dt id="ogc">OGC</dt><dd>Open Geospatial Consortium. The group that writes shared map standards such as WMS and WFS.</dd>
+<dt id="range-request">Range request</dt><dd>Asking a web server for part of a file instead of all of it. <a href="/range-requests/">Here's why that matters.</a></dd>
+<dt id="wfs">WFS</dt><dd>Web Feature Service. A standard for sending features over the web.</dd>
 <dt id="wms">WMS</dt><dd>A standard for sending pictures of maps over the web.</dd>
-<dt id="wmts">WMTS</dt><dd>Like WMS, but in ready-made tiles, so it’s quicker.</dd></dl>
+<dt id="wmts">WMTS</dt><dd>Like WMS, but in ready-made tiles, so it's quicker.</dd></dl>
 <h2 id="coordinates">Coordinates</h2>
 <dl><dt id="crs">CRS</dt><dd>Coordinate reference system. The rules that say what the numbers mean on the ground.</dd>
-<dt id="datum">Datum</dt><dd>The model of the Earth’s shape a coordinate system is built on. Mix two up and things shift by a metre or more.</dd>
+<dt id="datum">Datum</dt><dd>The model of the Earth's shape a coordinate system is built on. Mix two up and things shift by a meter or more.</dd>
 <dt id="epsg-code">EPSG code</dt><dd>A short number for a coordinate system, such as 4326.</dd>
-<dt id="srid">SRID</dt><dd>What databases call that number. If it’s 0, nobody told the database, and you should.</dd>
-<dt id="utm">UTM</dt><dd>A set of map projections in metres, one for each of 60 strips around the world. Good for measuring.</dd></dl>
+<dt id="srid">SRID</dt><dd>What databases call that number. If it's 0, nobody told the database, and you should.</dd>
+<dt id="geoid">Geoid</dt><dd>A model of where sea level would be if it carried on under the land. Most elevations are measured from one.</dd>
+<dt id="vertical-datum">Vertical datum</dt><dd>The zero that heights are measured from. GPS height, surveyed elevation and a global model often use different ones.</dd>
+<dt id="utm">UTM</dt><dd>A set of map projections in meters, one for each of 60 strips around the world. Good for measuring.</dd></dl>
 <h2 id="computers-and-habits">Computers and habits</h2>
 <dl><dt id="agent">Agent</dt><dd>An AI tool that works in a folder on your computer. It reads files, writes code and runs commands, with your permission.</dd>
 <dt id="api-key">API key</dt><dd>A password for a program. Keep it out of scripts and out of Git.</dd>
@@ -75,11 +80,11 @@
 <dt id="push">Push</dt><dd>Sending your saved Git steps to another computer, such as GitHub.</dd>
 <dt id="repository">Repository</dt><dd>A folder that Git is watching, with all its history.</dd>
 <dt id="ssh">SSH</dt><dd>A private, encrypted way to use another computer from your keyboard.</dd>
-<dt id="ssh-tunnel">SSH tunnel</dt><dd>A private pipe that makes a door on a faraway computer appear on yours.</dd>
+<dt id="ssh-tunnel">SSH tunnel</dt><dd>A private, encrypted link that makes a port on a faraway computer appear on yours.</dd>
 <dt id="terminal">Terminal</dt><dd>The window where you type commands.</dd></dl><nav class="next btns" aria-label="Next"><a class="btn" href="/#tracks">Pick a track</a><a class="btn line" href="/cheatsheet/">Cheat sheet</a></nav>
 <style>dt{margin-top:18px;font-weight:800;font-size:19px;color:var(--white)}dd{margin:3px 0 0}dt:target{color:var(--yellow-t)}@media(min-width:760px){dl{display:grid;grid-template-columns:200px 1fr;gap:0 24px}dt,dd{margin:0;padding:12px 0;border-top:1px solid var(--line)}dt{line-height:1.35}}</style>
 </main>
-<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a><a href="/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a><a href="/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 </body>
 </html>

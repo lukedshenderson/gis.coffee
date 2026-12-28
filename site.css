@@ -90,3 +90,10 @@ dialog li a{display:block;padding:10px 0;border-top:1px solid var(--line);color:
 @media print{:root{--bg:#fff;--panel:#f3f3f3;--deep:#fff;--text:#222;--bright:#000;--white:#000;--dim:#555;--link:#064}.bar,.btns,.code button,.next{display:none}.head{background:none}}
 @media(max-width:480px){.tag span{display:none}}
 .n+td:not(.n),.n+th:not(.n){padding-left:24px}@media(max-width:640px){table.stack .n+td{padding-left:0}}
+/* learning blocks */
+.facts{margin-top:10px;font-size:15px;line-height:1.5}
+.q{margin-top:26px;border:1px solid var(--line);border-radius:8px;background:var(--panel);--dim:#93a1a1}.q+.q{margin-top:10px}.q summary{display:block;list-style:none;position:relative;padding:13px 44px 13px 15px;min-height:48px;cursor:pointer;color:var(--bright);line-height:1.45}.q summary::-webkit-details-marker{display:none}.q summary::after{content:"+";position:absolute;right:16px;top:12px;font:700 22px/1 var(--mono);color:var(--ct)}.q[open] summary::after{content:"−"}.q summary:hover{color:var(--white)}.q summary b{display:block;font:700 14px/1.5 var(--mono);color:var(--ct)}.q summary span{display:block}.q>p{margin:0;padding:0 15px 14px}.q>.btns{margin:0;padding:0 15px 15px}.q code{background:var(--deep)}
+.turn{margin-top:14px;padding:15px 17px;border-left:4px solid var(--c);background:var(--deep);border-radius:0 8px 8px 0}.turn>b:first-child{font:700 14px/1.5 var(--mono);color:var(--ct)}.turn p{margin-top:6px}.turn details{margin:0}.turn summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--link);font-weight:700}.turn summary:hover{color:var(--white)}.turn details p{margin:0 0 10px}
+.more{margin-top:16px;font-size:15px}
+.reads{list-style:none;padding:0}.reads li{margin:0;max-width:none}.reads a.r{display:inline-block;padding:14px 0 0;font-size:19px;font-weight:700;color:var(--link)}.reads p{margin:3px 0 14px}.reads small{display:block;font-size:14px;color:var(--dim);margin-top:3px}.shelf li{border-top:1px solid var(--line)}
+@media print{.q>p,.turn details p{display:block}}

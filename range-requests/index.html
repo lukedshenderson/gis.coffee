@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#00212a">
-<meta name="description" content="How cloud-native files let you read a few megabytes of a 13 GB dataset, with a demo you can poke.">
+<meta name="description" content="How cloud-native files let you read well under one percent of a 13 GB dataset, with a demo you can try.">
 <link rel="canonical" href="https://gis.coffee/range-requests/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gis.coffee/range-requests/">
 <meta property="og:title" content="The file that answers questions">
-<meta property="og:description" content="How cloud-native files let you read a few megabytes of a 13 GB dataset, with a demo you can poke.">
+<meta property="og:description" content="How cloud-native files let you read well under one percent of a 13 GB dataset, with a demo you can try.">
 <meta property="og:image" content="https://gis.coffee/images/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>The file that answers questions | gis.coffee</title>
@@ -26,11 +26,11 @@
 <header class="head"><div class="wrap">
   <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
   <h1>The file that answers questions</h1>
-  <p class="lede">How do you get one town out of a 13 GB file without downloading 13 GB? You ask for the right page.</p>
+  <p class="lede">How do you get one town out of a 13 GB dataset without downloading 13 GB? You ask for the right page.</p>
 </div></header>
 <main id="main" class="wrap">
 <p style="margin-top:34px">Think of a cookbook. If you want the coffee cake, you don't read from page one. You check the index, then open to page 212.</p>
-<p>A zipped shapefile is a cookbook with the cover glued shut. You have to take the whole thing home to look inside. A <strong>GeoParquet</strong> file has an index you can read from afar. It's cut into chunks, and each chunk's label says which part of the world is inside. Web servers have always been able to hand over just part of a file. Put those together and you get the trick.</p>
+<p>A zipped shapefile is a cookbook with the cover glued shut. You have to take the whole thing home to look inside. A <strong>GeoParquet</strong> file has an index you can read from afar. It's cut into chunks, and each chunk's label says which part of the world is inside. Most web servers can hand over just part of a file, if you ask for it. That's called a range request. Put those together and you get the trick.</p>
 <h2 id="poke-it">Poke it</h2>
 <p>Pretend each square is one chunk of a world file. Drag the box, tap a place or use the arrow keys, and watch what gets read.</p>
 <div class="demo">
@@ -40,23 +40,25 @@
   <output id="readout" style="margin-top:18px"></output><p id="why" style="margin-top:6px"></p>
 </div>
 <p>Try “shuffled”. It's the same data and the same question, but now every chunk holds a few points from everywhere, so none can be skipped. <strong>How a file is sorted matters as much as what's in it.</strong></p>
+<details class="q guess"><summary><b>Guess first</b><span>Our Seattle question was asked of a dataset cut into 8,192 chunks. How many did it need?</span></summary><p>Ten.</p></details>
 <h2 id="the-real-thing">The real thing</h2>
 <p>We measured the query from the <a href="/cloud-native/#cloud-2">cloud-native track</a>, in December 2026:</p>
 <div class="tablebox"><table><tbody>
 <tr><td>Places in the dataset</td><td class="n"><strong>99,022,406</strong></td></tr>
 <tr><td>Size of the files</td><td class="n"><strong>13 GB</strong></td></tr>
 <tr><td>Chunks opened</td><td class="n"><strong>10 of 8,192</strong></td></tr>
-<tr><td>Data read</td><td class="n"><strong>14.5 MB</strong></td></tr>
+<tr><td>Read to learn what's in the files (their indexes)</td><td class="n"><strong>about 50 MB</strong></td></tr>
+<tr><td>Read to get the shops</td><td class="n"><strong>about 15 MB</strong></td></tr>
 <tr><td>Coffee shops found</td><td class="n"><strong>792</strong></td></tr>
 </tbody></table></div>
-<p>Three things got skipped. Whole chunks, because their labels were outside Seattle. Columns we didn't ask for, because Parquet stores each column separately. And the server, because there isn't one. It's a file on a web host, and your laptop does the thinking.</p>
+<p>Three things got skipped. Whole chunks, because their labels were outside Seattle. Columns we didn't ask for, because Parquet stores each column separately. And the database server, because there isn't one. These are plain files on a web host, and your laptop does the thinking.</p>
 <p>See your own numbers: put <code>EXPLAIN ANALYZE</code> in front of a DuckDB query, then look for “Row Groups Scanned” and “HTTP Stats”.</p>
 <h2 id="the-family">The family</h2>
 <ul><li><strong>GeoParquet</strong> does this for points, lines and polygons.</li><li><strong>Cloud Optimized GeoTIFF</strong> does it for imagery and elevation.</li><li><strong>PMTiles</strong> does it for finished map tiles.</li></ul>
 <div class="note trap"><b>Watch out:</b> ask for everything and you'll download everything. And if ten people edit the data all day, you want a database, not a file. That's what the <a href="/rack/">rack</a> is for.</div>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/cloud-native/#cloud-2">Run it on your town</a><a class="btn line" href="/degrees/">Next read: degrees</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a><a href="/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a><a href="/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 <script src="/range-requests/range.js"></script>
 </body>

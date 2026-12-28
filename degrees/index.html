@@ -29,9 +29,10 @@
   <p class="lede">We asked a database for the coffee closest to the Space Needle. It got the order wrong, and it wasn't a bug.</p>
 </div></header>
 <main id="main" class="wrap">
-<p style="margin-top:34px">Here's what came back when we sorted by plain distance on longitude and latitude, next to the true distance:</p>
+<details class="q guess"><summary><b>Guess first</b><span>Java Girls is 96 meters from the Space Needle and Tin Cup is 98. We sorted by plain distance on longitude and latitude. Which came first?</span></summary><p>Tin Cup, the farther one. The table shows what the database said.</p></details>
+<p>Here's what came back when we sorted by plain distance on longitude and latitude, next to the true distance:</p>
 <div class="tablebox"><table><thead><tr><th>Database said</th><th>Shop</th><th class="n">Really</th></tr></thead><tbody><tr><td>1st</td><td>0 Deck Sky Cafe</td><td class="n">11 m</td></tr><tr><td>2nd</td><td>Tin Cup Espresso</td><td class="n"><strong>98 m</strong></td></tr><tr><td>3rd</td><td>Java Girls</td><td class="n"><strong>96 m</strong></td></tr></tbody></table></div>
-<p>Two metres won't ruin your coffee break. But the same mistake over a county sends a crew to the wrong hydrant.</p>
+<p>Two meters won't ruin your coffee break. But the same mistake over a county sends a crew to the wrong hydrant.</p>
 <h2 id="why-it-happens">Why it happens</h2>
 <p>Lines of longitude meet at the poles. So a degree east or west is wide at the Equator and shrinks to nothing at the top. A degree north or south stays about the same everywhere. Drag to feel it:</p>
 <div class="demo"><label for="lat">Latitude: <span id="latv"></span></label><input type="range" id="lat" min="0" max="89" value="48">
@@ -41,23 +42,23 @@
 <p>A database that treats degrees as graph paper thinks those two bars are equal. In Seattle, that makes east and west look half again as far as they are.</p>
 <h2 id="how-to-get-it-right">How to get it right</h2>
 <h3 id="measure-on-the-round-earth">Measure on the round Earth</h3>
-<p>Best for “how far” and “what's within 500 metres”.</p>
-<div class="code"><p>DuckDB, in metres</p><pre tabindex="0"><code>ST_Distance_Sphere(a, b)</code></pre></div>
-<div class="code"><p>PostGIS, in metres</p><pre tabindex="0"><code>ST_Distance(a::geography,
+<p>Best for “how far” and “what's within 500 meters”. DuckDB's version takes points only. For lines and polygons, use PostGIS or project first.</p>
+<div class="code"><p>DuckDB, in meters</p><pre tabindex="0"><code>ST_Distance_Sphere(a, b)</code></pre></div>
+<div class="code"><p>PostGIS, in meters</p><pre tabindex="0"><code>ST_Distance(a::geography,
             b::geography)</code></pre></div>
 <h3 id="or-project-first">Or project first</h3>
 <p>Best for areas, buffers and anything local. Use the State Plane or UTM zone you'd choose in ArcGIS.</p>
-<div class="code"><p>Square metres, in UTM zone 10N</p><pre tabindex="0"><code>ST_Area(ST_Transform(geometry,
+<div class="code"><p>Square meters, in UTM zone 10N</p><pre tabindex="0"><code>ST_Area(ST_Transform(geometry,
         'EPSG:4326', 'EPSG:32610'))</code></pre></div>
 <h3 id="but-never-measure-in-web-mercator">But never measure in Web Mercator</h3>
-<p>EPSG:3857 is for drawing web maps. It says metres on the label, but at Seattle's latitude lengths come out about 48% too long, and areas more than double.</p>
+<p>EPSG:3857 is for drawing web maps. It says meters on the label, but at Seattle's latitude lengths come out about 48% too long, and areas more than double.</p>
 <h2 id="and-which-one-goes-first">And which one goes first?</h2>
 <p>People say “lat, long”. Most software wants x, y, which is longitude first. Swap them for Seattle and see where you land:</p>
 <div class="demo"><p><strong>Right:</strong> <code>ST_Point(-122.35, 47.62)</code>. Seattle, with coffee.</p><p><strong>Swapped:</strong> <code>ST_Point(47.62, -122.35)</code>. That's 122° south, which is off the bottom of the planet.</p></div>
 <p>That one's lucky, because it's impossible and you'll notice. Swap New Delhi and you get a spot in Arctic waters north of Norway that looks perfectly normal to a computer. <strong>If your dots land in the ocean, check the order first.</strong></p>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/sql/">Prove it in the SQL lab</a><a class="btn line" href="/tools/">Next: modern tools</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a><a href="/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a><a href="/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 <script src="/degrees/degrees.js"></script>
 </body>

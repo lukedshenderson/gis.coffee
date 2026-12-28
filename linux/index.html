@@ -27,37 +27,47 @@
   <nav class="bar" aria-label="Site"><a class="logo" href="/">gis<i>.</i>coffee</a><a class="w" href="/#tracks">Tracks</a><a class="w" href="/tools/">Tools</a><a href="/sql/">SQL lab</a><a class="w" href="/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
   <a class="tag" href="/#tracks">Track 3 of 5<span>: GIS on Linux</span></a>
   <h1>The command line, for map people</h1>
-  <p class="lede">Most of the world's map servers run Linux. It's free, it's calm, and it's very good at doing the same thing 500 times.</p>
+  <p class="lede">Linux runs a large share of the world's servers, and it's a comfortable home for map servers too. It's free, it's calm, and it's very good at doing the same thing 500 times.</p>
   <div class="btns"><a class="btn" href="#linux-1">Start at stop 1</a></div>
 </div></header>
 <main id="main" class="wrap">
 <h2 id="why-bother">Why bother?</h2>
 <p>Because everything you type can be saved, shared and run again. That's hard to do with a mouse. You can keep Windows and Pro the whole time.</p>
+<p class="fine">Short is under half an hour, medium is about an hour, long is an evening. Those are our guesses, and they leave out downloads and waiting. Stuck? <a href="/resources/#stuck">Here's how to ask for help.</a></p>
 <ol class="toc" id="route" aria-label="Stops"><li data-step="linux-1"><a href="#linux-1"><i>1</i>Get a Linux to play with</a></li><li data-step="linux-2"><a href="#linux-2"><i>2</i>Eleven commands that do most of the work</a></li><li data-step="linux-3"><a href="#linux-3"><i>3</i>Install your GIS tools</a></li><li data-step="linux-4"><a href="#linux-4"><i>4</i>GDAL is your toolbox</a></li><li data-step="linux-5"><a href="#linux-5"><i>5</i>Do it 500 times</a></li><li data-step="linux-6"><a href="#linux-6"><i>6</i>Work the night shift</a></li><li data-step="linux-7"><a href="#linux-7"><i>7</i>Make yourself at home</a></li></ol>
+<div class="note" id="back-again"><b>Back for another evening?</b> Open your Linux terminal. If you're using Linux inside Windows, your coffee folder is here:
+<div class="code"><p>In your terminal, with your own user name</p><pre tabindex="0"><code>cd /mnt/c/Users/YOU/coffee
+pwd
+ls -lh</code></pre></div></div>
 <div style="margin-top:48px"><section class="stop" id="linux-1" data-step="linux-1"><span class="dot" aria-hidden="true">1</span>
 <h2 id="get-a-linux-to-play-with">Get a Linux to play with</h2>
-<p>You don't have to give up Windows, or your ArcGIS Pro. Pick the door that suits you.</p>
-<div class="tablebox"><table class="stack"><thead><tr><th>Door</th><th>Good for</th><th>How</th></tr></thead><tbody>
+<p class="facts"><b>You'll have</b> a terminal open. <b>Time:</b> short. <b>Needs:</b> permission to turn on Linux inside Windows, or a spare computer.</p>
+<p>You don't have to give up Windows, or your ArcGIS Pro. Pick the option that suits you.</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>Option</th><th>Good for</th><th>How</th></tr></thead><tbody>
 <tr><th scope="row">Inside Windows</th><td>Starting today, on your work laptop if IT agrees</td><td>In PowerShell as administrator: <code>wsl <span>--install</span></code>, then restart. You get Ubuntu in a window.</td></tr>
-<tr><th scope="row">A spare computer</th><td>Learning servers, and the <a href="/rack/">rack track</a></td><td>Ubuntu LTS if you'd like a familiar desktop. Debian for a quiet server.</td></tr>
-<tr><th scope="row">Omarchy</th><td>People who want to live on the keyboard</td><td>DHH's ready-made desktop, built on Arch. Try it from a USB stick first, at <a href="#linux-7">stop 7</a>.</td></tr>
+<tr><th scope="row">A spare computer</th><td>Learning servers, and the <a href="/rack/">rack track</a></td><td>Ubuntu LTS (the version with long-term support) if you'd like a familiar desktop. Debian for a quiet server.</td></tr>
+<tr><th scope="row">Omarchy</th><td>People who want to live on the keyboard</td><td>A ready-made desktop, built on Arch. Try it from a USB stick first, at <a href="#linux-7">stop 7</a>.</td></tr>
 </tbody></table></div>
-<p>The rest of this track works behind any of the doors. Mac people can follow along too, since most of it is the same.</p>
+<p>The rest of this track works with any of them. Only stop 6 needs the server from the <a href="/rack/">rack track</a>. Mac people can follow most of it too. The exceptions are the install commands at stop 3, where you'd use Homebrew, and the scheduler at stop 6.</p>
+<details class="q"><summary><b>Check yourself</b><span>You turned on Linux inside Windows. Can it see the files you already have?</span></summary><p>Yes. Your C drive appears as /mnt/c, so your coffee folder is at /mnt/c/Users/YOU/coffee. Nothing was moved or copied, so be as careful there as you would be in Windows.</p></details>
+<div class="turn"><b>Your turn</b><p>Find out which Linux you have, and its version number. You'll need both at stop 3.</p><details><summary>Hint</summary><p><code>cat /etc/os-release</code> prints a small file that says so.</p></details><p><strong>It worked if</strong> you've written down something like Ubuntu 24.04 or Debian 13.</p></div>
 <label class="check"><input type="checkbox" value="linux-1"><span>I have a terminal open with a blinking cursor</span></label>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-2" data-step="linux-2"><span class="dot" aria-hidden="true">2</span>
 <h2 id="eleven-commands-that-do-most-of-the-work">Eleven commands that do most of the work</h2>
+<p class="facts"><b>You'll have</b> enough commands to find your way around. <b>Time:</b> short. <b>Needs:</b> stop 1.</p>
+<p>Practice in a folder with real files. If you did the cloud-native track in Windows, type <code>cd /mnt/c/Users/YOU/coffee</code>, with your own user name.</p>
 <p>A command is a verb, then details. You only need a few to get around.</p>
 <div class="tablebox"><table class="stack"><thead><tr><th>Type</th><th>It means</th></tr></thead><tbody>
 <tr><th scope="row"><code>pwd</code></th><td>Where am I?</td></tr>
 <tr><th scope="row"><code>ls -lh</code></th><td>What's here, and how big is it?</td></tr>
 <tr><th scope="row"><code>cd parcels</code></th><td>Go into that folder. <code>cd ..</code> goes back up.</td></tr>
-<tr><th scope="row"><code>mkdir -p out/maps</code></th><td>Make a folder, and any folders above it.</td></tr>
+<tr><th scope="row"><code>mkdir -p out/maps</code></th><td>Make a folder, and any missing folders above it.</td></tr>
 <tr><th scope="row"><code>cp a.gpkg b.gpkg</code></th><td>Copy. <code>mv</code> moves or renames.</td></tr>
-<tr><th scope="row"><code>head -5 list.csv</code></th><td>Show the first five lines. Great for giant files.</td></tr>
-<tr><th scope="row"><code>grep -i hydrant list.csv</code></th><td>Find lines with that word.</td></tr>
-<tr><th scope="row"><code>wc -l list.csv</code></th><td>Count the lines.</td></tr>
+<tr><th scope="row"><code>head -5 elevation.csv</code></th><td>Show the first five lines. Great for giant files.</td></tr>
+<tr><th scope="row"><code>grep -i nan elevation.csv</code></th><td>Find lines with that word.</td></tr>
+<tr><th scope="row"><code>wc -l elevation.csv</code></th><td>Count the lines.</td></tr>
 <tr><th scope="row"><code>du -sh *</code></th><td>What's eating my disk?</td></tr>
 <tr><th scope="row"><code>nano notes.txt</code></th><td>Edit a file. <kbd>Ctrl</kbd>+<kbd>O</kbd> then Enter saves, <kbd>Ctrl</kbd>+<kbd>X</kbd> leaves.</td></tr>
 <tr><th scope="row"><code>man ls</code></th><td>The manual for any command. Press <kbd>q</kbd> to leave.</td></tr>
@@ -66,33 +76,40 @@
 <h3 id="the-big-idea-pipes">The big idea: pipes</h3>
 <p>The <code>|</code> symbol sends one command's answer into the next. This finds the five largest files under the current folder:</p>
 <div class="code"><pre tabindex="0"><code>find . -type f -exec du -h {} + | sort -rh | head -5</code></pre></div>
-<p>Read it left to right: <code>find</code> lists the files, <code>du</code> measures each one, <code>sort</code> puts the biggest first and <code>head</code> keeps five.</p>
+<details class="q guess"><summary><b>Guess first</b><span>What does each of these four commands hand to the next?</span></summary><p><code>find</code> lists the files, <code>du</code> measures each one, <code>sort</code> puts the biggest first and <code>head</code> keeps five.</p></details>
 <div class="note"><b>In ArcGIS terms:</b> it's ModelBuilder. Each command is a tool, and <code>|</code> is the arrow between them.</div>
 <div class="note trap"><b>Watch out:</b> <code>rm</code> deletes for good. There's no recycle bin. Run <code>ls</code> with the same pattern first, look at the list, then change <code>ls</code> to <code>rm</code>.</div>
+<details class="q"><summary><b>Check yourself</b><span>What does <code>grep -i hydrant list.csv | wc -l</code> tell you?</span></summary><p>How many lines mention hydrant, in capitals or not. It's Select By Attributes, then reading the count. It counts lines, so a line that says hydrant twice still counts once.</p></details>
+<div class="turn"><b>Your turn</b><p>Use <code>elevation.csv</code> from the cloud-native track. How many lines does it have, and how many fields came back with no elevation? No file? Use any CSV and count a word in it.</p><details><summary>Hint</summary><p>Missing ones say <code>nan</code>. On Windows, your folder is <code>/mnt/c/Users/YOU/coffee</code>.</p></details><p><strong>It worked if</strong> you get 711 lines, which is 710 fields and a header, and 116 with nan.</p></div>
 <label class="check"><input type="checkbox" value="linux-2"><span>I found the biggest file in a folder</span></label>
+<p class="more"><b>Go deeper:</b> <a href="https://missing.csail.mit.edu/2026/course-shell/">The Missing Semester: the shell</a>. One MIT lecture with exercises. It's aimed at programmers, but this one suits anybody.</p>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-3" data-step="linux-3"><span class="dot" aria-hidden="true">3</span>
 <h2 id="install-your-gis-tools">Install your GIS tools</h2>
+<p class="facts"><b>You'll have</b> QGIS, GDAL and DuckDB on Linux. <b>Time:</b> short. <b>Needs:</b> stop 1.</p>
 <p>On Linux you don't hunt for installers. You ask for a program by name.</p>
 <div class="code"><p>Ubuntu or Debian</p><pre tabindex="0"><code>sudo apt update &amp;&amp; sudo apt install qgis gdal-bin postgresql-client curl</code></pre></div>
-<div class="code"><p>Arch or Omarchy</p><pre tabindex="0"><code>sudo pacman -S qgis gdal arrow duckdb postgresql-libs</code></pre></div>
+<div class="code"><p>Arch or Omarchy</p><pre tabindex="0"><code>sudo pacman -Syu qgis gdal arrow duckdb postgresql-libs</code></pre></div>
 <div class="code"><p>DuckDB on Ubuntu or Debian</p><pre tabindex="0"><code>curl https://install.duckdb.org | sh
 echo 'export PATH="$HOME/.duckdb/cli/latest:$PATH"' &gt;&gt; ~/.bashrc
 source ~/.bashrc</code></pre></div>
 <p>Then ask each one who it is:</p>
 <div class="code"><pre tabindex="0"><code>gdalinfo --version
 duckdb --version</code></pre></div>
-<div class="note trap"><b>Watch out:</b> Debian and Ubuntu favor proven versions over new ones. Debian 13 has GDAL 3.10, which doesn't include the newer <code>gdal</code> command used at the next stop. The older <code>ogr2ogr</code> and <code>gdalinfo</code> work fine. For the newest, use Arch, or run GDAL's own Docker image: <code>docker run --rm -v "$PWD":/data -w /data ghcr.io/osgeo/gdal:ubuntu-small-latest gdal vector info farms.gpkg</code></div>
+<div class="note trap"><b>Watch out:</b> Debian and Ubuntu favor proven versions over new ones. Debian 13 has GDAL 3.10 and Ubuntu 24.04 has 3.8, and neither includes the newer <code>gdal</code> command used at the next stop. Ubuntu 26.04 has 3.12, which does, but there you type <code>--dst-crs</code> instead of <code>--output-crs</code>. The older <code>ogr2ogr</code> and <code>gdalinfo</code> work fine. For the newest, use Arch, or run GDAL's own Docker image: <code>docker run --rm -v "$PWD":/data -w /data ghcr.io/osgeo/gdal:ubuntu-small-latest gdal vector info farms.gpkg</code></div>
 <p>Want the latest QGIS on Ubuntu or Debian? Add the project's own source by following <a href="https://qgis.org/resources/installation-guide/">its instructions</a>.</p>
 <h3 id="where-does-esri-fit-on-linux">Where does Esri fit on Linux?</h3>
 <p>Esri lists only Windows for ArcGIS Pro. ArcGIS Enterprise does run on Linux, on Ubuntu Server and several others. The ArcGIS API for Python does too. We'll keep Pro within reach at stop 7.</p>
+<details class="q"><summary><b>Check yourself</b><span><code>gdalinfo --version</code> works, but <code>gdal info farms.gpkg</code> says command not found. What does that tell you?</span></summary><p>GDAL is installed, but it's older than 3.11, when the single gdal command arrived. The older names, such as gdalinfo and ogr2ogr, still do the job. For the new ones you need a newer GDAL.</p></details>
+<div class="turn"><b>Your turn</b><p>Install one program we haven't mentioned, called <code>tree</code>, and use it on a folder you know.</p><details><summary>Hint</summary><p>Use the same install line as before with a different name at the end.</p></details><p><strong>It worked if</strong> it draws the folder and everything inside it as a tree.</p></div>
 <label class="check"><input type="checkbox" value="linux-3"><span>QGIS opens and GDAL told me its version</span></label>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-4" data-step="linux-4"><span class="dot" aria-hidden="true">4</span>
 <h2 id="gdal-is-your-toolbox">GDAL is your toolbox</h2>
-<p>GDAL sits underneath almost every GIS program there is. On the command line, you can use it directly. Its newer commands read like the names of the tools you know. These examples use <code>farms.gpkg</code> and <code>kona.tif</code> from <a href="/cloud-native/#cloud-5">cloud-native stops 5 and 6</a>. Any layer of yours works too.</p>
+<p class="facts"><b>You'll have</b> done a Pro job in one line. <b>Time:</b> short. <b>Needs:</b> stop 3, and the files from cloud-native stops 5 and 6.</p>
+<p>GDAL sits underneath almost every GIS program there is. On the command line, you can use it directly. Its newer commands read like the names of the tools you know. These examples use <code>farms.gpkg</code> and <code>kona.tif</code> from <a href="/cloud-native/#cloud-5">cloud-native stops 5 and 6</a>. Any layer of yours works too. On a separate Linux computer, copy them over first: <code>scp farms.gpkg kona.tif you@that-computer:</code>.</p>
 <div class="tablebox"><table class="stack"><thead><tr><th>In Pro</th><th>With GDAL 3.13 or newer</th></tr></thead><tbody>
 <tr><th scope="row">Layer properties</th><td><code>gdal info farms.gpkg</code></td></tr>
 <tr><th scope="row">Export Features</th><td><code>gdal vector convert yourlayer.shp yourlayer.gpkg</code></td></tr>
@@ -110,11 +127,22 @@ duckdb --version</code></pre></div>
 <div class="code"><pre tabindex="0"><code>gdal vector pipeline read farms.gpkg ! filter --where "acres &gt; 100" ! reproject --output-crs=EPSG:32604 ! write big_farms.gpkg</code></pre></div>
 <div class="note trap"><b>Watch out:</b> buffer distances use the units of your data. Buffer something in degrees and <code>100</code> means 100 degrees. Project first. <a href="/degrees/">More on that here.</a></div>
 <p class="fine">On GDAL 3.12, type <code>--dst-crs</code> instead of <code>--output-crs</code>. Add <code>--overwrite</code> to replace an existing file. The project calls these commands provisional, so small details may still change.</p>
+<details class="q"><summary><b>Check yourself</b><span>This page projects the farm fields to UTM zone 4 but the Kona elevation to zone 5. Is one of them wrong?</span></summary><p>No. Hawaii crosses two zones, and they meet at 156 degrees west. The fields cover the whole state, so we picked one zone and accepted a small error. For Big Island acres it's well under half a percent. The Kona raster sits entirely in zone 5, so it gets zone 5.</p></details>
+<div class="turn"><b>Your turn</b><p>In one pipeline, take the Big Island fields smaller than 2 acres, project them to UTM zone 5, and save them.</p><details><summary>Hint</summary><p>Two conditions in one <code>--where</code> are joined with <code>AND</code>. The code for zone 5 is <code>EPSG:32605</code>.</p></details><p><strong>It worked if</strong> <code>gdal vector info</code> on the new file says 194 features.</p></div>
 <label class="check"><input type="checkbox" value="linux-4"><span>I did a Pro job in one line</span></label>
+<p class="more"><b>Go deeper:</b> <a href="https://gdal.org/en/stable/programs/migration_guide_to_gdal_cli.html">GDAL's old-to-new phrase book</a>. Most tutorials online still use ogr2ogr and gdalwarp. This shows each old command beside its new one.</p>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-5" data-step="linux-5"><span class="dot" aria-hidden="true">5</span>
 <h2 id="do-it-500-times">Do it 500 times</h2>
+<p class="facts"><b>You'll have</b> a script that converts a whole folder. <b>Time:</b> medium. <b>Needs:</b> stop 4.</p>
+<p>No folder of shapefiles handy? Make 20 from your coffee fields. Two of them print a harmless warning about mixed shapes:</p>
+<div class="code"><p>Make practice files</p><pre tabindex="0"><code>mkdir -p practice
+for i in $(seq 0 19); do
+  ogr2ogr -where "id % 20 = $i" "practice/part_$i.shp" farms.gpkg
+done
+cd practice</code></pre></div>
+<p>When you've converted them, the 20 files should still add up to 710 features.</p>
 <p>Here's where the command line pays you back. Someone hands you a folder of 500 shapefiles. In a terminal, that's one sentence:</p>
 <div class="code"><pre tabindex="0"><code>mkdir -p out
 for f in *.shp; do
@@ -122,7 +150,7 @@ for f in *.shp; do
 done</code></pre></div>
 <p>Read it aloud: for each file ending in <code>.shp</code>, convert it, and put it in <code>out</code> with a new ending. Five files or five hundred, same effort.</p>
 <h3 id="save-it-as-a-script">Save it as a script</h3>
-<p>Type <code>nano convert.sh</code>, paste this in, and save it so you never have to remember it. The second line is the most useful line in all of scripting:</p>
+<p>Type <code>nano convert.sh</code>, paste this in, and save it so you never have to remember it. The second line matters most, because it stops the script at the first problem:</p>
 <div class="code"><p>convert.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
 set -euo pipefail   # stop at the first problem instead of plowing on
 
@@ -133,19 +161,23 @@ for f in *.shp; do
 done
 echo "Done: $(ls out | wc -l) files"</code></pre></div>
 <div class="code"><p>Run it</p><pre tabindex="0"><code>bash convert.sh</code></pre></div>
-<div class="note small"><b>Keep it small:</b> a 10-line script you can read beats a clever one you can’t. When it grows past a page, switch to Python or SQL.</div>
+<div class="note small"><b>Keep it small:</b> a 10-line script you can read beats a clever one you can't. When it grows past a page, switch to Python or SQL.</div>
 <h3 id="when-you-do-want-python">When you do want Python</h3>
-<p>The tool <a href="https://docs.astral.sh/uv/">uv</a> gives each project its own clean set of packages:</p>
+<p>The tool <a href="https://docs.astral.sh/uv/">uv</a> gives each project its own clean set of packages. Install it with <code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>, then open a new terminal. <code>uv init</code> makes a small starter script called <code>main.py</code>, which you can replace with your own:</p>
 <div class="code"><pre tabindex="0"><code>uv init gis-lab
 cd gis-lab
 uv add geopandas
 uv run main.py</code></pre></div>
+<details class="q"><summary><b>Check yourself</b><span>File 37 of 500 is broken. What does your script do, and why is that better than carrying on?</span></summary><p>set -e makes it stop there, so it never prints Done over a job that isn't. You know which file to look at, because its name was the last thing printed. Without it, you could have 499 files and think you have 500.</p></details>
+<div class="turn"><b>Your turn</b><p>Change the script so a second run skips files it has already converted, and says how many it made and skipped.</p><details><summary>Hint</summary><p>Inside the loop, <code>if [ -f "out/${f%.shp}.gpkg" ]</code> asks whether the file is already there, and <code>continue</code> moves on to the next.</p></details><p><strong>It worked if</strong> with our 20 practice files, the first run says 20 made and the second says 0 made, 20 skipped.</p></div>
 <label class="check"><input type="checkbox" value="linux-5"><span>I converted a whole folder at once</span></label>
+<p class="more"><b>Go deeper:</b> <a href="https://autogis-site.readthedocs.io/en/latest/">Automating GIS Processes, University of Helsinki</a>. For when the script outgrows one page. It teaches GIS in Python, and expects you to know a little Python first.</p>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-6" data-step="linux-6"><span class="dot" aria-hidden="true">6</span>
 <h2 id="work-the-night-shift">Work the night shift</h2>
-<p>Linux has a built-in scheduler called systemd. You describe the job in one file and the time in another. Here's a nightly backup for the <a href="/rack/">rack</a>. These files live in system folders, so open each one with <code>sudo nano</code> and its full path.</p>
+<p class="facts"><b>You'll have</b> a job that runs without you. <b>Time:</b> medium. <b>Needs:</b> stop 5. The backup part needs the rack.</p>
+<p>Most Linux systems, including Ubuntu, Debian and Arch, run their background programs with systemd. It can also run a job on a schedule, using a timer. You describe the job in one file and the time in another. Here's a nightly backup for the <a href="/rack/">rack</a>. These files live in system folders, so open each one with <code>sudo nano</code> and its full path.</p>
 <div class="code"><p>/usr/local/bin/gis-backup.sh</p><pre tabindex="0"><code>#!/usr/bin/env bash
 set -euo pipefail
 cd /home/you/gis
@@ -175,48 +207,55 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now gis-backup.timer</code></pre></div>
 <div class="code"><p>Try it now, and check on it</p><pre tabindex="0"><code>sudo systemctl start gis-backup.service
 systemctl list-timers
-journalctl -u gis-backup</code></pre></div>
+sudo journalctl -u gis-backup</code></pre></div>
 <p><code>Persistent=true</code> is the nice part. If the computer was off at 2:30, the job runs when it comes back.</p>
 <p>If you need <code>sudo</code> to run Docker, delete the <code>User=you</code> line so the job runs as the administrator.</p>
-<p>A backup on the same computer only helps with mistakes, not with a dead disk. So copy it to another computer. First let the server log in there without a password. Both computers need <code>rsync</code>:</p>
+<p>A backup on the same computer only helps with mistakes, not with a dead disk. So copy it to another computer. First let the server log in there without a password. If you deleted the <code>User=you</code> line, run <code>sudo -i</code> before these, because the job logs in as the administrator. Both computers need <code>rsync</code>:</p>
 <div class="code"><p>Once, on the server</p><pre tabindex="0"><code>sudo apt install rsync
 [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N ""
 ssh-copy-id you@other-computer</code></pre></div>
-<p>If you deleted the <code>User=you</code> line, run <code>sudo -i</code> first, because the job logs in as the administrator. Then:</p>
+<p>Then add the copy to the end of the backup script:</p>
 <div class="code"><p>New last line in gis-backup.sh</p><pre tabindex="0"><code>rsync -a backups/ you@other-computer:gis-backups/</code></pre></div>
 <div class="note"><b>In ArcGIS terms:</b> this is a scheduled geoprocessing task, or a Windows Task Scheduler entry, that keeps a diary.</div>
+<details class="q"><summary><b>Check yourself</b><span>The backup script deletes files older than 30 days on its last line. Why not on its first?</span></summary><p>The script stops at the first problem. If tonight's backup fails, it never reaches the delete, so your old copies survive. Put the delete first, and a month of failures would quietly remove every backup you had.</p></details>
+<div class="turn"><b>Your turn</b><p>No rack needed: make a job that writes your free disk space to a file every hour.</p><details><summary>Hint</summary><p>Copy the service and the timer under a new name. The command can be <code>/usr/bin/bash -c 'df -h / &gt;&gt; /home/you/disk.log'</code>, and the time can be <code>OnCalendar=hourly</code>.</p></details><p><strong>It worked if</strong> <code>systemctl list-timers</code> shows when it will next run, and the file has grown when you come back.</p></div>
 <label class="check"><input type="checkbox" value="linux-6"><span>A job ran while I did something else</span></label>
+<p class="more"><b>Go deeper:</b> <a href="https://courses.ems.psu.edu/geog485/node/285">Scheduled scripts on Windows, from Penn State's GEOG 485</a>. The same idea for ArcPy jobs that stay in Pro. The screens are old, but the steps hold up.</p>
 <a class="up" href="#route">All stops</a>
 </section>
 <section class="stop" id="linux-7" data-step="linux-7"><span class="dot" aria-hidden="true">7</span>
 <h2 id="make-yourself-at-home">Make yourself at home</h2>
+<p class="facts"><b>You'll have</b> a setup that's pleasant to come back to. <b>Time:</b> short. Take only the parts you like. <b>Needs:</b> stop 2, and a server for the first two.</p>
 <h3 id="stop-typing-addresses">Stop typing addresses</h3>
-<p>Put your servers in <code>~/.ssh/config</code>, and <code>ssh rack</code> is all you type, tunnels included:</p>
+<p>On your laptop, put your servers in a file called <code>~/.ssh/config</code>. In Windows PowerShell that's the <code>.ssh</code> folder in your user folder. Then <code>ssh rack</code> is all you type, tunnels included. If a second window says a port is already in use, that's fine, because the first one has the tunnel:</p>
 <div class="code"><p>~/.ssh/config</p><pre tabindex="0"><code>Host rack
     HostName 192.168.1.50
     User you
     LocalForward 5433 localhost:5432
     LocalForward 8080 localhost:8080</code></pre></div>
 <h3 id="don-t-lose-long-jobs">Don't lose long jobs</h3>
-<p><code>tmux</code> keeps a session running on the server after you close your laptop. Start one with <code>tmux new -s load</code>. Press <kbd>Ctrl</kbd>+<kbd>b</kbd> then <kbd>d</kbd> to leave it running. Come back with <code>tmux attach -t load</code>.</p>
+<p><code>tmux</code> keeps a session running on the server after you close your laptop. Install it on the server with <code>sudo apt install tmux</code>, then start a session with <code>tmux new -s load</code>. Press <kbd>Ctrl</kbd>+<kbd>b</kbd> then <kbd>d</kbd> to leave it running. Come back with <code>tmux attach -t load</code>.</p>
 <h3 id="learn-your-editor">Learn your editor</h3>
 <blockquote>“I use Neovim because I love the instrument I play.”<footer>ThePrimeagen, <a href="https://lexfridman.com/theprimeagen-transcript/">on Lex Fridman's podcast</a></footer></blockquote>
 <p>Programmers like ThePrimeagen and TJ DeVries teach Vim-style editing, where your hands never leave the keyboard. You can try the keys inside VS Code with an extension. Begin with these:</p>
 <ul><li><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd> move left, down, up and right</li><li><kbd>w</kbd> and <kbd>b</kbd> jump a word forward or back</li><li><kbd>c</kbd> <kbd>i</kbd> <kbd>'</kbd> replaces what's inside the quotes. In SQL, that's gold.</li><li><kbd>.</kbd> repeats your last change, and <kbd>u</kbd> undoes it</li></ul>
 <h3 id="take-omarchy-for-a-test-drive">Take Omarchy for a test drive</h3>
-<p><a href="https://omarchy.org">Omarchy</a> comes set up with a terminal, an editor, Docker and good looks. Put the installer on a USB stick, start from it, and press <kbd>Space</kbd> on the welcome screen for a live desktop that leaves your disks alone. <kbd>Super</kbd>+<kbd>Space</kbd> opens the menu, <kbd>Super</kbd>+<kbd>Return</kbd> opens a terminal and <kbd>Super</kbd>+<kbd>K</kbd> lists every shortcut.</p>
+<p><a href="https://omarchy.org">Omarchy</a> comes set up with a terminal, an editor, Docker and good looks. Put the installer on a USB stick, turn off Secure Boot in the computer's startup (UEFI) settings, start from the stick, and press <kbd>Space</kbd> on the welcome screen for a live desktop that leaves your disks alone. <kbd>Super</kbd>+<kbd>Space</kbd> opens the menu, <kbd>Super</kbd>+<kbd>Return</kbd> opens a terminal and <kbd>Super</kbd>+<kbd>K</kbd> lists every shortcut.</p>
 <div class="note trap"><b>Watch out:</b> the full install can <strong>erase the drive</strong>. Read the <a href="https://omarchy.org/manual/getting-started/">getting started page</a> first, and use a spare computer.</div>
 <h3 id="keep-arcgis-pro-close">Keep ArcGIS Pro close</h3>
-<p>Leave Pro on a Windows PC and connect to it from Linux with Remote Desktop. The app is called Remmina, or you can use one command. Install it first with <code>sudo apt install freerdp3-x11</code>, or <code>sudo pacman -S freerdp</code> on Arch:</p>
+<p>Leave Pro on a Windows PC and connect to it from Linux with Remote Desktop. Remmina is an app with windows and buttons for this. If you'd rather use one command, install FreeRDP with <code>sudo apt install freerdp3-x11</code>, or <code>sudo pacman -S freerdp</code> on Arch. Then:</p>
 <div class="code"><pre tabindex="0"><code>xfreerdp3 /v:my-windows-pc /u:me +clipboard +dynamic-resolution</code></pre></div>
 <p>The Windows PC needs Windows Pro or Enterprise, not Home. You get Linux for the pipelines and Pro for the maps.</p>
+<details class="q"><summary><b>Check yourself</b><span>A two-hour load is running over SSH and your laptop goes to sleep. What happens with tmux, and without it?</span></summary><p>Without tmux, the connection drops and the load usually stops with it. With tmux, the load belongs to a session on the server, so it carries on. You come back to it with tmux attach.</p></details>
+<div class="turn"><b>Your turn</b><p>Prove it before you need it. Start a slow job in tmux, leave it running, disconnect, reconnect and find it.</p><details><summary>Hint</summary><p><code>sleep 120; echo awake</code> is a safe slow job.</p></details><p><strong>It worked if</strong> you see the word awake in a session you had walked away from.</p></div>
 <label class="check"><input type="checkbox" value="linux-7"><span>I can reach my server by typing two words</span></label>
 <a class="up" href="#route">All stops</a>
 </section></div>
-<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> the GDAL commands and the conversion loop were run in December 2026 with GDAL 3.13.4, in Git Bash on Windows. The installs, the timer, the backup script, WSL, Omarchy and remote desktop steps come from official docs and weren't run here.</p>
+<p class="fine" style="margin-top:36px"><strong>What was tested:</strong> the GDAL commands and the conversion loop were run in December 2026 with GDAL 3.13.4, in Git Bash on Windows. The installs, the timer, the backup script and its copy to another computer, uv, tmux, the SSH shortcut, the Docker version of GDAL, WSL (Linux inside Windows), Omarchy and the remote desktop steps come from official docs and weren't run here. The file and GDAL tasks were run in Git Bash. The timer, tmux and install tasks weren't.</p>
+<p>Want more? <a href="/resources/">Where to go next</a> has the best courses and references we found.</p>
 <nav class="next btns" aria-label="Next"><a class="btn" href="/field/">Next, track 4: Field to finish</a><a class="btn line" href="/cheatsheet/">See the cheat sheet</a></nav>
 </main>
-<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri, 37signals or anyone else named here. Checked December 2026.</p></div></footer>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/cloud-native/">1. Cloud-native GIS</a><a href="/rack/">2. GeoServer on a mini rack</a><a href="/linux/">3. GIS on Linux</a><a href="/field/">4. Field to finish</a><a href="/ship/">5. Ship with an AI agent</a><a href="/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/tools/">Modern tools for ArcGIS users</a><a href="/stacks/">Which GIS stack?</a><a href="/map-servers/">Which map server?</a><a href="/sql/">SQL lab</a><a href="/cheatsheet/">Cheat sheet</a><a href="/glossary/">Glossary</a><a href="/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/approach/">The approach</a><a href="/range-requests/">The file that answers questions</a><a href="/degrees/">A degree is not a distance</a><a href="/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
 <script src="/site.js"></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 /* menu, search, copy buttons and lesson ticks. No build step, no libraries. */
 {
 const MENU = [
-  ['Start here', [['/tools/', 'Modern tools for ArcGIS users', 'New to this? Ten apps, in terms you know'], ['/', 'Home', 'The tracks, and how they fit together']]],
-  ['Tracks', [['/cloud-native/', '1. Cloud-native GIS', 'New tools for ArcGIS users, one-file maps'], ['/rack/', '2. GeoServer on a mini rack', 'Private apps inside, safe copies outside'], ['/linux/', '3. GIS on Linux', 'The command line, scripts and timers'], ['/field/', '4. Field to finish', 'Field Maps, ArcGIS Online, Pro and your own copy'], ['/ship/', '5. Ship a map with an AI agent', 'Small scope, house rules, automatic checks']]],
-  ['Practice and look up', [['/stacks/', 'Which GIS stack?', 'Eight proven sets of tools, and who each one suits'], ['/map-servers/', 'Which map server?', 'GeoServer, MapServer, QGIS Server and the rest'], ['/sql/', 'SQL lab', 'Write spatial SQL in your browser'], ['/cheatsheet/', 'Cheat sheet', 'DuckDB, PostGIS, GDAL and ArcPy side by side'], ['/glossary/', 'Glossary', 'Plain words for the jargon']]],
-  ['Short reads', [['/approach/', 'The approach', 'How a small shop does big work'], ['/range-requests/', 'The file that answers questions', 'Reading 14 MB of a 13 GB file'], ['/degrees/', 'A degree is not a distance', 'The mistake everyone makes once'], ['/apps/coffee-belt/', 'Example app: the Kona coffee belt', 'What the tracks lead to']]]
+  ['Start here', [['/sql/', 'SQL lab', 'Press Run. Nothing to install'], ['/tools/', 'Modern tools for ArcGIS users', 'New to this? Eleven tools, in terms you know'], ['/', 'Home', 'Pick a path, and see how the tracks fit together']]],
+  ['Tracks', [['/cloud-native/', '1. Cloud-native GIS', 'Query big open data, then publish a one-file map'], ['/rack/', '2. GeoServer on a mini rack', 'Private apps inside, safe copies outside'], ['/linux/', '3. GIS on Linux', 'The command line, scripts and timers'], ['/field/', '4. Field to finish', 'Field Maps, ArcGIS Online, Pro and your own copy'], ['/ship/', '5. Ship with an AI agent', 'Small scope, house rules, automatic checks'], ['/project/', 'Your own project', 'Finish one map that somebody uses']]],
+  ['Practice and look up', [['/stacks/', 'Which GIS stack?', 'Eight proven sets of tools, and who each one suits'], ['/map-servers/', 'Which map server?', 'GeoServer, MapServer, QGIS Server and the rest'], ['/cheatsheet/', 'Cheat sheet', 'DuckDB, PostGIS, GDAL and ArcPy side by side'], ['/glossary/', 'Glossary', 'Plain words for the jargon'], ['/resources/', 'Where to go next', 'Twenty-four good places to keep learning']]],
+  ['Short reads', [['/approach/', 'The approach', 'How a small shop does big work'], ['/range-requests/', 'The file that answers questions', 'Reading about 65 MB of a 13 GB dataset'], ['/degrees/', 'A degree is not a distance', 'Why measuring in degrees gives wrong answers'], ['/apps/coffee-belt/', 'Example app: the Kona coffee belt', 'What the tracks lead to']]]
 ];
 const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (t, p, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
@@ -24,18 +24,47 @@ function show() {
       if (i > +tag.dataset.of) continue;
       go.hidden = false; go.href = card.getAttribute('href') + `#${t}-${i}`; go.textContent = `Continue ${card.querySelector('h3').textContent.replace(/^\d\. /, '')}: stop ${i}`; break;
     }
+    let lab = []; try { lab = JSON.parse(localStorage.getItem('gis-lab') || '[]').filter(n => n < 10); } catch {}
+    if (go.hidden && lab.length && lab.length < 10) { go.hidden = false; go.href = '/sql/'; go.textContent = `Continue the SQL lab: ${lab.length} of 10 solved`; }
     $('#begin')?.classList.toggle('line', !go.hidden);
   }
   const first = $('.head .btns .btn[href^="#"]'), steps = all('.stop');
   if (first && steps.length) { first.dataset.was ??= first.textContent; const i = steps.some(s => done.has(s.id)) ? steps.findIndex(s => !done.has(s.id)) : -1; first.href = '#' + steps[Math.max(0, i)].id; first.textContent = i < 0 ? first.dataset.was : `Continue at stop ${i + 1}`; }
 }
+/* old questions come back after about 2, 7 and 30 days. They're read from the lessons, so they live in one place. */
+const GAPS = [2, 7, 30], PAGE = { cloud: '/cloud-native/', rack: '/rack/', linux: '/linux/', field: '/field/', ship: '/ship/' };
+const today = () => Math.floor(Date.now() / 864e5), kind = id => PAGE[id.split('-')[0]];
+const when = () => { try { return JSON.parse(localStorage.getItem('gis-when')) || {}; } catch { return {}; } };
+const keep = w => { try { localStorage.setItem('gis-when', JSON.stringify(w)); } catch {} };
+function stamp(id, on) { if (!kind(id)) return; const w = when(); if (on) w[id] = [today(), 0]; else delete w[id]; keep(w); }
+async function warm() {
+  const box = $('#warm'); if (!box) return;
+  const w = when(), pages = {};
+  for (const id of done) if (kind(id) && !w[id]) w[id] = [today(), 0];
+  keep(w);
+  const due = Object.keys(w).filter(id => done.has(id) && kind(id) && w[id][1] < GAPS.length && today() - w[id][0] >= GAPS[w[id][1]]).sort((a, b) => w[a][0] - w[b][0]).slice(0, 3);
+  for (const id of due) {
+    try {
+      const href = kind(id); pages[href] ??= new DOMParser().parseFromString(await (await fetch(href)).text(), 'text/html');
+      const q = pages[href].querySelector('#' + id + ' .q:not(.guess)'); if (!q) continue;
+      const card = document.importNode(q, true), set = n => { const x = when(); x[id] = [today(), n]; keep(x); };
+      card.append(el('div', { className: 'btns' },
+        el('button', { type: 'button', className: 'btn line', textContent: 'Knew it', onclick() { set((when()[id]?.[1] || 0) + 1); card.remove(); if (!$('#warmq').children.length) box.hidden = true; } }),
+        el('a', { className: 'btn line', href: href + '#' + id, textContent: 'Show me that stop', onclick() { set(0); } })));
+      $('#warmq').append(card); box.hidden = false;
+    } catch {}
+  }
+}
+
 /* another tab, or the Back button, may have newer ticks than this page */
 const sync = () => { try { const now = JSON.parse(localStorage.getItem('gis-steps') || '[]'); done.clear(); now.forEach(d => done.add(d)); } catch {} };
 const refresh = () => { sync(); all('.check input').forEach(i => { i.checked = done.has(i.value); }); show(); };
 addEventListener('pageshow', e => { if (e.persisted) refresh(); });
 addEventListener('storage', e => { if (e.key === 'gis-steps') refresh(); });
-all('.check input').forEach(i => { i.checked = done.has(i.value); i.onchange = () => { sync(); done.delete(i.value); if (i.checked) done.add(i.value); save(); show(); }; });
+all('.check input').forEach(i => { i.checked = done.has(i.value); i.onchange = () => { sync(); done.delete(i.value); if (i.checked) done.add(i.value); save(); stamp(i.value, i.checked); show(); }; });
 show();
+
+warm();
 
 all('.code').forEach(box => {
   const pre = $('pre', box), label = $('p', box)?.textContent || '', b = el('button', { type: 'button', textContent: 'Copy', ariaLabel: 'Copy ' + (label || 'this code') }), code = $('code', pre);
@@ -57,7 +86,7 @@ async function read() {
   return (await Promise.all(pages.map(async ([href, name]) => {
     try {
       const doc = new DOMParser().parseFromString(await (await fetch(href)).text(), 'text/html'), out = []; let cur = { href, name, head: name, text: '' };
-      for (const n of all('main h2,main h3,main p,main li,main td,main dt,main dd,main pre', doc)) {
+      for (const n of all('main h2,main h3,main p,main summary,main li,main td,main dt,main dd,main pre', doc)) {
         const t = n.textContent.replace(/\s+/g, ' ').trim();
         if (/^H[23]$|^DT$/.test(n.tagName)) { out.push(cur); const id = n.id || n.closest('[id]')?.id; cur = { href: href + (id ? '#' + id : ''), name, head: t, text: '' }; } else cur.text += ' ' + t;
       }

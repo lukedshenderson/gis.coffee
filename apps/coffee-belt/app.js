@@ -1,7 +1,7 @@
 import * as maplibregl from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
 
 /* pmtiles comes from the script tag in index.html */
-// how many fields sit in each 25 metre step, starting at sea level
+// how many fields sit in each 25 meter step, starting at sea level
 const BINS = [0,0,0,0,3,1,1,5,14,17,27,21,35,35,32,41,35,47,37,56,35,29,32,23,11,21,11,8,10,3,1,1,0,2,0,0];
 const $ = id => document.getElementById(id), lo = $('lo'), hi = $('hi');
 $('bars').innerHTML = BINS.map(n => `<i style="height:${n / Math.max(...BINS) * 100}%"></i>`).join('');

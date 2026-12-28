@@ -13,3 +13,4 @@ textarea{display:block;width:100%;min-height:168px;margin-top:4px;padding:14px;b
 .grid{max-height:320px;overflow:auto}.grid table{font-size:15px}.grid th,.grid td{padding:8px 12px 8px 0;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}.grid thead th{position:sticky;top:0;background:var(--bg)}
 @media(min-width:880px){.lab{grid-template-columns:minmax(0,1fr) 410px;gap:32px}}
 .list{columns:2 220px;column-gap:30px;margin-top:16px}#taskTitle:focus{outline:none}#taskTitle:focus-visible{outline:none}.btn[aria-disabled=true]{opacity:.55}
+.tasks button.half{border-style:dashed;border-color:var(--yellow);color:var(--yellow-t)}#uses{margin-top:8px}
