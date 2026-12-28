@@ -96,4 +96,4 @@ dialog li a{display:block;padding:10px 0;border-top:1px solid var(--line);color:
 .turn{margin-top:14px;padding:15px 17px;border-left:4px solid var(--c);background:var(--deep);border-radius:0 8px 8px 0}.turn>b:first-child{font:700 14px/1.5 var(--mono);color:var(--ct)}.turn p{margin-top:6px}.turn details{margin:0}.turn summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;color:var(--link);font-weight:700}.turn summary:hover{color:var(--white)}.turn details p{margin:0 0 10px}
 .more{margin-top:16px;font-size:15px}
 .reads{list-style:none;padding:0}.reads li{margin:0;max-width:none}.reads a.r{display:inline-block;padding:14px 0 0;font-size:19px;font-weight:700;color:var(--link)}.reads p{margin:3px 0 14px}.reads small{display:block;font-size:14px;color:var(--dim);margin-top:3px}.shelf li{border-top:1px solid var(--line)}
-@media print{.q>p,.turn details p{display:block}}
+@media print{details::details-content{content-visibility:visible}.rack,.linux,.field,.agent{--ct:#064}}

@@ -22,7 +22,7 @@ function show() {
       const t = last.replace(/-\d+$/, ''), tag = $(`[data-track="${t}"]`), card = tag?.closest('a'); if (!card) continue;
       let i = 1; while (i <= +tag.dataset.of && done.has(`${t}-${i}`)) i++;
       if (i > +tag.dataset.of) continue;
-      go.hidden = false; go.href = card.getAttribute('href') + `#${t}-${i}`; go.textContent = `Continue ${card.querySelector('h3').textContent.replace(/^\d\. /, '')}: stop ${i}`; break;
+      go.hidden = false; go.href = card.getAttribute('href') + `#${t}-${i}`; go.textContent = `Continue ${card.querySelector('h3').textContent.replace(/^\d\. /, '')}: stop\u00a0${i}`; break;
     }
     let lab = []; try { lab = JSON.parse(localStorage.getItem('gis-lab') || '[]').filter(n => n < 10); } catch {}
     if (go.hidden && lab.length && lab.length < 10) { go.hidden = false; go.href = '/sql/'; go.textContent = `Continue the SQL lab: ${lab.length} of 10 solved`; }
@@ -49,7 +49,7 @@ async function warm() {
       const q = pages[href].querySelector('#' + id + ' .q:not(.guess)'); if (!q) continue;
       const card = document.importNode(q, true), set = n => { const x = when(); x[id] = [today(), n]; keep(x); };
       card.append(el('div', { className: 'btns' },
-        el('button', { type: 'button', className: 'btn line', textContent: 'Knew it', onclick() { set((when()[id]?.[1] || 0) + 1); card.remove(); if (!$('#warmq').children.length) box.hidden = true; } }),
+        el('button', { type: 'button', className: 'btn line', textContent: 'Knew it', onclick() { set((when()[id]?.[1] || 0) + 1); card.remove(); const next = $('#warmq summary'); if (next) next.focus(); else box.hidden = true; } }),
         el('a', { className: 'btn line', href: href + '#' + id, textContent: 'Show me that stop', onclick() { set(0); } })));
       $('#warmq').append(card); box.hidden = false;
     } catch {}
@@ -87,7 +87,7 @@ async function read() {
     try {
       const doc = new DOMParser().parseFromString(await (await fetch(href)).text(), 'text/html'), out = []; let cur = { href, name, head: name, text: '' };
       for (const n of all('main h2,main h3,main p,main summary,main li,main td,main dt,main dd,main pre', doc)) {
-        const t = n.textContent.replace(/\s+/g, ' ').trim();
+        const t = (n.tagName === 'SUMMARY' && $('span', n) || n).textContent.replace(/\s+/g, ' ').trim();
         if (/^H[23]$|^DT$/.test(n.tagName)) { out.push(cur); const id = n.id || n.closest('[id]')?.id; cur = { href: href + (id ? '#' + id : ''), name, head: t, text: '' }; } else cur.text += ' ' + t;
       }
       return out.concat(cur);
