@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/ https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/ https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tiles.openfreemap.org https://cdn.jsdelivr.net/npm/; worker-src 'self' blob: https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#002b36">
+<meta name="description" content="How high does Kona coffee grow? An example app built with open data, PMTiles and MapLibre.">
+<title>The Kona coffee belt | gis.coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.css">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:#002b36;color:#a3b1b1;font:16px/1.45 Overpass,'Segoe UI',sans-serif}
+#map{flex:1;min-height:0}#map .maplibregl-popup-content{color:#002b36;font:700 15px Overpass,sans-serif;padding:12px 26px 12px 14px}
+.panel{padding:14px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{margin:0;font-size:22px;line-height:1.15;color:#fdf6e3}p{margin:4px 0 0}output{color:#d6a51d;font-weight:800;white-space:nowrap}
+.bars{display:flex;align-items:flex-end;gap:1px;height:54px;margin-top:12px}.bars i{flex:1;background:#24505c;min-height:1px}.bars i.on{background:#a9bf1c}
+.two{position:relative;height:44px}.two input{position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.two input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border:3px solid #002b36;border-radius:50%;background:#d6a51d;cursor:grab}
+.two input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border:3px solid #002b36;border-radius:50%;background:#d6a51d;cursor:grab}
+.two::before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:#24505c}
+.two input:focus-visible{outline:none}.two input:focus-visible::-webkit-slider-thumb{outline:3px solid #fdf6e3}
+.two input:focus-visible::-moz-range-thumb{outline:3px solid #fdf6e3}
+.home{display:inline-grid;align-content:center;min-height:44px;font-weight:700}
+a{color:#43bdb3}.small{font-size:14px}summary{min-height:36px;display:flex;align-items:center;cursor:pointer;color:#a3b1b1}
+@media(min-width:820px){body{flex-direction:row-reverse}.panel{width:380px;padding:28px;overflow:auto}h1{font-size:32px}.bars{height:120px;margin-top:24px}}
+</style>
+</head>
+<body>
+<main id="map" aria-label="Map of coffee fields on the Kona coast"></main>
+<section class="panel">
+  <a class="home" href="/education/">gis.coffee</a>
+  <h1>The Kona coffee belt</h1>
+  <p><output id="n">594 of 594</output> fields grow between <output id="range">0 and 900 m</output>.</p>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="two"><input type="range" id="lo" min="0" max="900" step="25" value="0" aria-label="Lowest elevation in meters"><input type="range" id="hi" min="0" max="900" step="25" value="900" aria-label="Highest elevation in meters"></div>
+  <p class="small">Drag the handles. Tap a field for its size.</p>
+  <details class="small"><summary>Credits</summary><p>Fields: Perroy &amp; Collier (2021), Hawaii State Department of Agriculture. Elevation: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p></details>
+  <a class="home" href="/education/ship/">Learn to build this</a>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js" integrity="sha384-pbKNZbDshUsLnZMIVsn/t+j3xEY9PGfuX5Z22l5rcy/obXz3EwaMx1F5d9sRsJMn" crossorigin="anonymous"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

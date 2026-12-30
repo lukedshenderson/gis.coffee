@@ -1,0 +1,13 @@
+/* Calcite does the styling. This only sets sizes, the three numbers and small text. */
+html, body { height: 100%; margin: 0; }
+[hidden] { display: none !important; }
+#side { --calcite-shell-panel-width: 330px; --calcite-shell-panel-max-width: calc(100vw - 49px); }
+#tablePanel { --calcite-shell-panel-height: 38vh; --calcite-shell-panel-min-height: 160px; --calcite-shell-panel-max-height: 70vh; }
+#table { height: 100%; }
+arcgis-basemap-gallery, arcgis-layer-list, arcgis-legend { width: 100%; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 12px; background: var(--calcite-color-foreground-1); border-block-end: 1px solid var(--calcite-color-border-3); }
+.stats dt { font-size: 12px; line-height: 16px; color: var(--calcite-color-text-3); }
+.stats dd { margin: 0; font-size: 24px; line-height: 32px; font-weight: 500; color: var(--calcite-color-text-1); font-variant-numeric: tabular-nums; }
+.hint { margin: 8px 0 16px; font-size: 12px; line-height: 16px; color: var(--calcite-color-text-3); }
+.prose { padding: 4px 16px 16px; font-size: 14px; line-height: 1.5; color: var(--calcite-color-text-2); }
+.prose h2 { margin: 20px 0 0; font-size: 14px; color: var(--calcite-color-text-1); }

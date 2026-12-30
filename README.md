@@ -1,8 +1,21 @@
 # gis.coffee
 
-A self-led GIS learning site, live at [gis.coffee](https://gis.coffee). Plain HTML, CSS and JavaScript with no build step. Changes pushed to `main` go live through GitHub Pages.
+Several small, separate sites on one domain, live at [gis.coffee](https://gis.coffee). Plain HTML, CSS and JavaScript with no build step. Changes pushed to `main` go live through GitHub Pages.
 
 | Path | What it is |
+|---|---|
+| `/` | Front door: links to the course and the app |
+| `/education/` | A self-led GIS course |
+| `/esri/` | Hawaii Coffee Explorer, a web app built with Esri's JavaScript SDK and Calcite |
+| `/art/` | An easter egg. Not linked from anywhere, on purpose. |
+
+**Each folder owns everything it needs**: its styles, scripts, images and data. Nothing is shared, so one site can change without breaking another. To add a site, make a folder and link it from `/index.html`.
+
+`moved.js` sends old lesson links (such as `/rack/#rack-7`) to `/education/`. The front page and `404.html` both load it. Don't reuse an old lesson name for a new top-level folder.
+
+## Education
+
+| Path under `/education/` | What it is |
 |---|---|
 | `/` | Home: the whole system on one page, and the five tracks |
 | `/approach/` | How a small shop does big work |
@@ -10,9 +23,9 @@ A self-led GIS learning site, live at [gis.coffee](https://gis.coffee). Plain HT
 | `/rack/` | Track 2: PostgreSQL and GeoServer on a mini rack, private apps, safe publishing |
 | `/linux/` | Track 3: the command line, GDAL, scripts and timers |
 | `/field/` | Track 4: Esri field capture, ArcGIS Pro and a nightly copy |
+| `/ship/` | Track 5: ship a small map with an AI agent |
 | `/sql/` | SQL lab: ten exercises that run DuckDB in the browser |
 | `/cheatsheet/`, `/glossary/` | Look things up |
-| `/ship/` | Track 5: ship a small map with an AI agent |
 | `/project/` | Do your own project, with a quality checklist |
 | `/resources/` | Where to go next: 24 checked resources, and how to ask for help |
 | `/tools/` | Modern tools for ArcGIS users |
@@ -20,23 +33,28 @@ A self-led GIS learning site, live at [gis.coffee](https://gis.coffee). Plain HT
 | `/map-servers/` | GeoServer, MapServer, QGIS Server and others compared |
 | `/range-requests/`, `/degrees/` | Short reads |
 | `/apps/coffee-belt/` | Example public app, built the way the tracks teach |
-| `/art/` | An easter egg. Not linked from anywhere, on purpose. |
-
-## Files
 
 - `site.css`: the look, in Solarized Dark. Phone first.
-- `site.js`: menu, search, copy buttons and progress. **Add new pages to `MENU` at the top**, and search picks them up (except pages under `/apps/`). Also add them to the footer, which is repeated in every page.
+- `site.js`: menu, search, copy buttons and progress. **Add new pages to `MENU` at the top**, and search picks them up (except pages under `/education/apps/`). Also add them to the footer, which is repeated in every page.
 - `sql/lab.js`: the exercises (`TASKS`), their answers and the checker.
 - `data/`: shops, districts, farms and island outlines for the lab. Shapes are stored as WKB because the browser's DuckDB can't read files with geometry written by DuckDB 2.0.
+- Each track says what was tested and what wasn't. Keep that honest.
+- Each stop has one question with class `q`. The home page warm-up reads it from the lesson, so write questions that make sense on their own.
+- Saved in the visitor's browser: `gis-steps` (ticks), `gis-when` (dates for the warm-up), `gis-lab`, `gis-lab-half` and `gis-lab-drafts` (SQL lab), `gis-langs` (cheat sheet).
+- Progress is saved under step names like `rack-6`. If you reorder stops, people's ticks move too.
+
+## Esri app
+
+- `index.html` is the layout, `app.js` the behavior, `app.css` a few sizes. Calcite does the rest, so prefer its components and color variables to custom styling.
+- ArcGIS Maps SDK for JavaScript 5.2, which includes Calcite, loads from Esri's CDN. The version is in the script address. Esri renames modules between versions, so test before raising it.
+- There's no API key or sign-in. It uses only public basemaps and address search. Routing, or anything private, would need a key or sign-in.
+- `fields.geojson` was exported from `education/data/farms.parquet`: 710 fields, 594 with an elevation. If the parquet file changes, export it again.
+- [Esri's agent skills](https://github.com/Esri/esri-developer-agent-skills) help an AI agent work on this app. They go in `.claude/skills/`, which git ignores, so copy them again on a new computer.
 
 ## Before you change anything
 
 - Each page's security policy lists every site it may load from. A new library won't load until it's added there.
 - Library versions are pinned. Test before raising one.
-- Each track says what was tested and what wasn't. Keep that honest.
-- Each stop has one question with class `q`. The home page warm-up reads it from the lesson, so write questions that make sense on their own.
-- Saved in the visitor's browser: `gis-steps` (ticks), `gis-when` (dates for the warm-up), `gis-lab`, `gis-lab-half` and `gis-lab-drafts` (SQL lab), `gis-langs` (cheat sheet).
-- Progress is saved under step names like `rack-6`. If you reorder stops, people's ticks move too.
 
 ## Data credits
 

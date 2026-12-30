@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://js.arcgis.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://js.arcgis.com; font-src https://js.arcgis.com https://static.arcgis.com; img-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com; connect-src 'self' data: blob: https://*.arcgis.com https://*.arcgisonline.com; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Explore Hawaii's 710 mapped coffee fields by island, size and elevation. Built with the ArcGIS Maps SDK for JavaScript and Calcite.">
+<link rel="canonical" href="https://gis.coffee/esri/">
+<title>Hawaii Coffee Explorer | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23007ac2'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23fff'/><circle cx='16' cy='13' r='3' fill='%23007ac2'/></svg>">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="https://js.arcgis.com/5.2/"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<calcite-shell>
+  <calcite-navigation slot="header">
+    <calcite-navigation-logo slot="logo" icon="map-pin" heading="Hawaii Coffee Explorer" description="710 fields on five islands" heading-level="1"></calcite-navigation-logo>
+  </calcite-navigation>
+
+  <calcite-shell-panel slot="panel-start" id="side">
+    <calcite-action-bar slot="action-bar" id="tools" expand-toggle-disabled>
+      <calcite-action-group label="Panels">
+        <calcite-action data-panel="explore" icon="filter" text="Explore" active></calcite-action>
+        <calcite-action data-panel="layers" icon="layers" text="Layers and legend"></calcite-action>
+        <calcite-action data-panel="basemaps" icon="basemap" text="Basemap"></calcite-action>
+      </calcite-action-group>
+      <calcite-action-group label="Data">
+        <calcite-action id="tableAction" icon="table" text="Attribute table"></calcite-action>
+      </calcite-action-group>
+      <calcite-action slot="actions-end" data-panel="about" icon="information" text="About"></calcite-action>
+    </calcite-action-bar>
+
+    <calcite-panel id="explore" heading="Explore" closable>
+      <calcite-notice id="failed" kind="danger" icon="exclamation-mark-triangle" width="full" hidden>
+        <div slot="title">The coffee fields didn't load</div>
+        <div slot="message">Check your connection, then reload the page.</div>
+      </calcite-notice>
+      <dl class="stats" aria-live="polite">
+        <div><dt>Fields</dt><dd id="count">–</dd></div>
+        <div><dt>Acres</dt><dd id="acres">–</dd></div>
+        <div><dt>Avg. acres</dt><dd id="average">–</dd></div>
+      </dl>
+      <calcite-block heading="Filter" expandable expanded>
+        <calcite-label>Island
+          <calcite-select id="island" label="Island"><calcite-option value="" label="All islands" selected></calcite-option></calcite-select>
+        </calcite-label>
+        <calcite-label>Field size
+          <calcite-select id="size" label="Field size">
+            <calcite-option value="" label="Any size" selected></calcite-option>
+            <calcite-option value="acres < 2" label="Under 2 acres"></calcite-option>
+            <calcite-option value="acres >= 2 AND acres < 10" label="2 to 10 acres"></calcite-option>
+            <calcite-option value="acres >= 10 AND acres < 100" label="10 to 100 acres"></calcite-option>
+            <calcite-option value="acres >= 100" label="100 acres or more"></calcite-option>
+          </calcite-select>
+        </calcite-label>
+        <calcite-slider id="elevation" label-text="Elevation in meters" min="0" max="900" min-value="0" max-value="900" step="25" snap label-handles has-histogram min-label="Lowest elevation" max-label="Highest elevation"></calcite-slider>
+        <p class="hint">Only the 594 Kona fields have an elevation. Moving a handle hides the rest.</p>
+        <calcite-button id="reset" appearance="outline" icon-start="reset" width="full" disabled>Clear filters</calcite-button>
+      </calcite-block>
+      <calcite-block heading="By island" description="Select one to zoom to it" expandable expanded>
+        <calcite-list id="islands" label="Islands" selection-mode="none"></calcite-list>
+      </calcite-block>
+    </calcite-panel>
+
+    <calcite-panel id="layers" heading="Layers and legend" closable hidden>
+      <arcgis-layer-list visibility-appearance="checkbox" reference-element="map"></arcgis-layer-list>
+      <calcite-block heading="Legend" expandable expanded>
+        <arcgis-legend reference-element="map"></arcgis-legend>
+      </calcite-block>
+    </calcite-panel>
+
+    <calcite-panel id="basemaps" heading="Basemap" closable hidden>
+      <arcgis-basemap-gallery reference-element="map"></arcgis-basemap-gallery>
+    </calcite-panel>
+
+    <calcite-panel id="about" heading="About" closable hidden>
+      <div class="prose">
+        <p>Every coffee field in Hawaii's 2020 agricultural land map, with its size. Fields on the Kona side of the Big Island also have an average elevation.</p>
+        <p>Built with the <calcite-link href="https://developers.arcgis.com/javascript/latest/">ArcGIS Maps SDK for JavaScript</calcite-link> and the <calcite-link href="https://developers.arcgis.com/calcite-design-system/">Calcite Design System</calcite-link>. No sign-in is needed.</p>
+        <h2>Data credits</h2>
+        <p>Fields: Perroy, R., &amp; Collier, E. (2021). <i>2020 Update to the Hawaii Statewide Agricultural Land Use Baseline.</i> Hawaii State Department of Agriculture.</p>
+        <p>Elevation: Copernicus DEM GLO-30. Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
+        <p>An independent project on <calcite-link href="/">gis.coffee</calcite-link>. It isn't made or endorsed by Esri.</p>
+      </div>
+    </calcite-panel>
+  </calcite-shell-panel>
+
+  <arcgis-map id="map" basemap="topo-vector" center="-157.4,20.6" zoom="7" popup-component-enabled>
+    <arcgis-zoom slot="top-left"></arcgis-zoom>
+    <arcgis-home slot="top-left"></arcgis-home>
+    <arcgis-search slot="top-right"></arcgis-search>
+    <arcgis-scale-bar slot="bottom-left" unit="dual"></arcgis-scale-bar>
+  </arcgis-map>
+
+  <calcite-shell-panel slot="panel-bottom" id="tablePanel" resizable hidden>
+    <calcite-panel id="tableBox" heading="Attribute table" closable>
+      <arcgis-feature-table id="table" hide-header sync-view-selection></arcgis-feature-table>
+    </calcite-panel>
+  </calcite-shell-panel>
+</calcite-shell>
+<noscript>This map needs JavaScript.</noscript>
+</body>
+</html>

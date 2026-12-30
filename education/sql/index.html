@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev57.0/ https://cdn.jsdelivr.net/npm/apache-arrow@17.0.0/ https://cdn.jsdelivr.net/npm/flatbuffers@24.3.25/ https://cdn.jsdelivr.net/npm/tslib@2.6.3/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net/npm/@duckdb/ https://extensions.duckdb.org; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00212a">
+<meta name="description" content="Learn spatial SQL by running it: ten exercises on real coffee shops and coffee farms, in your browser.">
+<link rel="canonical" href="https://gis.coffee/education/sql/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gis.coffee/education/sql/">
+<meta property="og:title" content="SQL lab">
+<meta property="og:description" content="Learn spatial SQL by running it: ten exercises on real coffee shops and coffee farms, in your browser.">
+<meta property="og:image" content="https://gis.coffee/education/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>SQL lab | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/education/site.css">
+<link rel="stylesheet" href="/education/sql/lab.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="head"><div class="wrap wide">
+  <nav class="bar" aria-label="Site"><a class="logo" href="/education/">gis<i>.</i>coffee</a><a class="w" href="/education/#tracks">Tracks</a><a class="w" href="/education/tools/">Tools</a><a href="/education/sql/">SQL lab</a><a class="w" href="/education/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
+  <h1>SQL lab</h1>
+  <p class="lede">Ten exercises, real spatial SQL, real data: Seattle's coffee shops and Hawaii's coffee farms. You write the query and the map shows your answer.</p>
+</div></header>
+<main id="main" class="wrap wide">
+<section id="door" class="demo" style="margin-top:28px">
+  <p><strong>Never written SQL? Good.</strong> The first exercise only asks you to press Run. Most of the rest are fill in the blank. Stuck? You get a hint first, then the answer. Think of it as Select By Attributes, typed.</p>
+  <div class="btns"><button class="btn" id="start" type="button">Start the lab</button></div>
+  <p id="status" role="status"></p>
+  <p class="fine">This runs DuckDB, a full database, inside your browser. The first visit downloads several megabytes. Your queries never leave this device.</p>
+  <ol class="list"><li>Open the table</li><li>Filter</li><li>Count by group</li><li>Find the nearest</li><li>Search within a distance</li><li>The spatial join</li><li>Compare fairly</li><li>Few giants or many gardens?</li><li>Where does coffee like to live?</li><li>The loneliest coffee</li></ol>
+  <p class="fine">There's also a bonus puzzle at the end, for when the blanks feel easy.</p>
+</section>
+<div id="room" hidden>
+  <div class="lab">
+    <div>
+      <nav class="tasks" id="tasks" aria-label="Exercises"></nav>
+      <div class="ask"><h2 id="taskTitle" tabindex="-1"></h2><p id="task"></p><p id="uses" class="fine"></p></div>
+      <div style="margin-top:14px"><label for="sql" class="fine">Your query</label><textarea id="sql" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea></div>
+      <div class="keys" id="keys" role="group" aria-label="Insert"><button type="button" data-k="geometry">geometry</button><button type="button" data-k="'">'</button><button type="button" data-k="%">%</button><button type="button" data-k="()">( )</button><button type="button" data-k=" < ">&lt;</button><button type="button" data-k="d.geometry">d.geometry</button><button type="button" data-k="s.geometry">s.geometry</button><button type="button" data-k="ST_Point(-122.3493, 47.6205)">Space Needle</button><button type="button" data-k=" DESC">DESC</button><button type="button" data-k="*">*</button></div>
+      <div class="run"><button class="btn" id="go" type="button">Run</button><button class="btn line" id="show" type="button">Hint</button><button class="btn line" id="reset" type="button">Reset</button></div>
+      <div id="say" class="say" role="status" hidden></div>
+      <div id="think"></div>
+      <div class="btns"><button class="btn" id="nextTask" type="button" hidden>Next exercise</button></div>
+    </div>
+    <div>
+      <canvas id="map" role="img" aria-label="Map of the result of your query"></canvas>
+      <p class="fine" id="count" role="status"></p>
+      <div class="grid" id="grid" tabindex="0" role="region" aria-label="Result table"></div>
+    </div>
+  </div>
+</div>
+<h2 id="what-s-in-the-database">What's in the database</h2>
+<div class="tablebox"><table class="stack"><thead><tr><th>Table</th><th>What it holds</th><th>Columns</th></tr></thead><tbody>
+<tr><th scope="row">shops</th><td>792 coffee shops in Seattle</td><td><code>name</code>, <code>confidence</code>, <code>geometry</code></td></tr>
+<tr><th scope="row">districts</th><td>20 parts of Seattle</td><td><code>name</code>, <code>geometry</code></td></tr>
+<tr><th scope="row">farms</th><td>710 coffee fields in Hawaii. 594 of them, near Kona, have an <code>elevation_m</code>.</td><td><code>id</code>, <code>island</code>, <code>acres</code>, <code>elevation_m</code>, <code>geometry</code></td></tr>
+</tbody></table></div>
+<p>Once you've solved an exercise, keep going. Change the word, the distance or the island and press Run again.</p>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/education/cloud-native/">Do it with your own town</a><a class="btn line" href="/education/cheatsheet/">Open the cheat sheet</a></nav>
+</main>
+<footer class="foot"><div class="wrap wide"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/education/cloud-native/">1. Cloud-native GIS</a><a href="/education/rack/">2. GeoServer on a mini rack</a><a href="/education/linux/">3. GIS on Linux</a><a href="/education/field/">4. Field to finish</a><a href="/education/ship/">5. Ship with an AI agent</a><a href="/education/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/education/tools/">Modern tools for ArcGIS users</a><a href="/education/stacks/">Which GIS stack?</a><a href="/education/map-servers/">Which map server?</a><a href="/education/sql/">SQL lab</a><a href="/education/cheatsheet/">Cheat sheet</a><a href="/education/glossary/">Glossary</a><a href="/education/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/education/approach/">The approach</a><a href="/education/range-requests/">The file that answers questions</a><a href="/education/degrees/">A degree is not a distance</a><a href="/education/apps/coffee-belt/">Example app</a></div></nav><p>Shops: <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>, December 2026. Districts: City of Seattle Neighborhood Map Atlas, public domain. Farms: Perroy &amp; Collier (2021), Hawaii State Department of Agriculture. Elevation: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Island outlines: State of Hawaii.</p><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
+<script src="/education/site.js"></script>
+<script src="/education/sql/lab.js" type="module"></script>
+</body>
+</html>

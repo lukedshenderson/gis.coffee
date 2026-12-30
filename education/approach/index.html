@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#00212a">
+<meta name="description" content="Eight working habits for a small GIS shop: defaults, one system, small scope, owning your data and supervising agents.">
+<link rel="canonical" href="https://gis.coffee/education/approach/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gis.coffee/education/approach/">
+<meta property="og:title" content="The approach">
+<meta property="og:description" content="Eight working habits for a small GIS shop: defaults, one system, small scope, owning your data and supervising agents.">
+<meta property="og:image" content="https://gis.coffee/education/images/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>The approach | gis.coffee</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23002b36'/><path d='M16 5a8 8 0 0 0-8 8c0 6 8 14 8 14s8-8 8-14a8 8 0 0 0-8-8z' fill='%23b58900'/><circle cx='16' cy='13' r='3' fill='%23002b36'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@400;700&family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/education/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="head"><div class="wrap">
+  <nav class="bar" aria-label="Site"><a class="logo" href="/education/">gis<i>.</i>coffee</a><a class="w" href="/education/#tracks">Tracks</a><a class="w" href="/education/tools/">Tools</a><a href="/education/sql/">SQL lab</a><a class="w" href="/education/cheatsheet/">Cheat sheet</a><button class="find" type="button" data-menu aria-haspopup="dialog"><span class="w">Search <kbd>/</kbd></span><span class="m">Menu</span></button></nav>
+  <h1>Small shop, whole problem</h1>
+  <p class="lede">You don't need a big team or a big platform to do serious GIS. You need a short list of tools, a habit of finishing, and data you control.</p>
+</div></header>
+<main id="main" class="wrap">
+<p style="margin-top:34px">The tools on this site come from the GIS world. A lot of the way of working is inspired by David Heinemeier Hansson, known as <a href="https://dhh.dk/">DHH</a>. He created Ruby on Rails and co-owns 37signals, a small company that has sold software for more than twenty years.</p>
+<p>He isn't a GIS person. But a small company that has held its own against giants has a lot in common with a two-person GIS office. Here are eight habits we borrowed, put in GIS terms. Pick one to try on Monday, not all eight.</p>
+
+<h2 id="1-decide-once">1. Decide once</h2>
+<blockquote>“You're not a beautiful and unique snowflake.”<footer>The <a href="https://rubyonrails.org/doctrine">Rails doctrine</a>, on why defaults beat endless choice</footer></blockquote>
+<p>Every project that invents its own folder layout, names and coordinate system costs you twice: once to set up and once to understand later. Make the choice one time and write it down.</p>
+<p class="do"><strong>Do this Monday</strong> Write one page called “How we do it”. One folder layout. One naming rule. One default coordinate system. One place finished data lives.</p>
+
+<h2 id="2-order-the-set-menu">2. Order the set menu</h2>
+<p>Rails calls its stack <em>omakase</em>, like a meal the chef picks for you. You can swap a dish, but you don't have to think about it first. Here's our set menu:</p>
+<div class="tablebox"><table class="stack"><thead><tr><th>Job</th><th>Default</th><th>Why</th></tr></thead><tbody>
+<tr><th scope="row">Desktop mapping</th><td>ArcGIS Pro, or QGIS</td><td>Use the one your shop already knows.</td></tr>
+<tr><th scope="row">Field capture</th><td>ArcGIS Field Maps</td><td>Offline, forms and GPS that work.</td></tr>
+<tr><th scope="row">Shared data</th><td>PostgreSQL with PostGIS</td><td>One truth, many programs.</td></tr>
+<tr><th scope="row">Publishing</th><td>GeoServer inside, GitHub Pages outside, ArcGIS Online for logins</td><td>Pick by who needs to see it.</td></tr>
+<tr><th scope="row">Big questions</th><td>DuckDB</td><td>One small program, with no server to look after.</td></tr>
+<tr><th scope="row">Memory</th><td>Git</td><td>What changed, when and why.</td></tr>
+</tbody></table></div>
+<p class="do"><strong>Do this Monday</strong> List the tools you pay for or maintain. Next to each, write the last time it solved a problem nothing else could.</p>
+
+<h2 id="3-keep-it-in-one-piece">3. Keep it in one piece</h2>
+<p>One database on one good computer can serve a county. Two of everything means two things to patch, back up and explain. Split a piece off only when it hurts, and only the piece that hurts. (<a href="https://signalvnoise.com/svn3/the-majestic-monolith/">The Majestic Monolith</a> is the essay behind this.)</p>
+<p class="do"><strong>Do this Monday</strong> Count how many copies of your main layer exist. Pick the real one.</p>
+
+<h2 id="4-one-person-start-to-finish">4. One person, start to finish</h2>
+<p>Here's a good test for a GIS setup: can one person take a point from the field to a published map without filing a ticket? The idea comes from Rails, which was built as <a href="https://world.hey.com/dhh/the-one-person-framework-711e6318">a one person framework</a>.</p>
+<p class="do"><strong>Do this Monday</strong> Trace one hydrant from capture to map. Every time it waits for someone, circle it.</p>
+
+<h2 id="5-fix-the-time-flex-the-scope">5. Fix the time, flex the scope</h2>
+<p>Decide how much time an idea deserves, then trim the idea to fit. <a href="https://basecamp.com/shapeup/1.2-chapter-03">Shape Up</a> calls that an appetite. For maps, it sounds like this: “This is a two-week map.” When week two gets tight, you cut layers, not sleep. Ship the one map that answers the question.</p>
+<p class="do"><strong>Do this Monday</strong> Take your stuck project and name the version you could finish by Friday.</p>
+
+<h2 id="6-skip-the-build">6. Skip the build</h2>
+<p>You <a href="https://world.hey.com/dhh/you-can-t-get-faster-than-no-build-7a44131c">can't get faster than no build at all</a>. For us, that means a web map is one page you can open and read, plus one file of data. This whole site is plain files, with no framework to update.</p>
+<p class="do"><strong>Do this Monday</strong> Open the oldest script you depend on. If nobody can read it, that's your real risk.</p>
+
+<h2 id="7-own-what-matters-rent-what-earns-it">7. Own what matters, rent what earns it</h2>
+<p>Know which parts you'd be stuck without. 37signals moved its apps off the cloud, and in 2024 it <a href="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd">projected savings of over ten million dollars</a> over five years. Your numbers will be smaller, but the question is the same.</p>
+<p>Own your data, in formats anyone can open. Rent tools that are better than anything you could run yourself. Esri's field apps are well worth the rent. Keeping your only copy of ten years of inspections on somebody else's servers is not.</p>
+<p class="do"><strong>Do this Monday</strong> Export your most important hosted layer. Time it. Then see if you can open it without the internet. The <a href="/education/field/#field-7">field track</a> makes that automatic.</p>
+
+<h2 id="8-supervise">8. Let the computer do the dull work, and supervise it</h2>
+<p>Schedule the boring jobs, and get told when one fails. A nightly job that refuses to publish bad data is worth more than a hero who fixes it on Saturday.</p>
+<p>AI agents fit here too. They do well with one small system, plain files, clear defaults and a tight scope, and badly with a tangle. An agent will also happily <a href="/education/degrees/">measure in degrees</a>, which gives wrong distances, so your checks and your eyes matter more than ever.</p>
+<p class="do"><strong>Do this Monday</strong> Give an agent one dull, well-understood job, along with a way to tell whether it got it right. The <a href="/education/ship/">agent track</a> shows how, step by step.</p>
+
+<h2 id="where-this-advice-stops">Where this advice stops</h2>
+<ul><li><strong>It isn't a law of nature.</strong> His evidence is one profitable software company with skilled operations people. He says himself that the cloud makes sense <a href="https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0">when you're starting out or your load swings wildly</a>.</li><li><strong>Learn SQL anyway.</strong> Good tools can hide it, but for GIS it's the most useful thing on this site.</li><li><strong>Some systems are big for good reasons.</strong> Utility networks, parcel fabrics and emergency dispatch deserve proper platforms and support contracts.</li></ul>
+<p class="fine">We borrow DHH's engineering ideas here. That's not an endorsement of his views on other subjects.</p>
+
+<h2 id="before-you-add-a-tool">Before you add a tool</h2>
+<p>Three questions. If you can't answer yes to all of them, wait.</p>
+<ol><li>Does it solve a problem we had this month?</li><li>Could the person who isn't you keep it running?</li><li>Can we get our data back out?</li></ol>
+<nav class="next btns" aria-label="Next"><a class="btn" href="/education/ship/">Put it into practice</a><a class="btn line" href="/education/#tracks">See all the tracks</a></nav>
+</main>
+<footer class="foot"><div class="wrap"><nav class="map" aria-label="All pages"><div><b>Tracks</b><a href="/education/cloud-native/">1. Cloud-native GIS</a><a href="/education/rack/">2. GeoServer on a mini rack</a><a href="/education/linux/">3. GIS on Linux</a><a href="/education/field/">4. Field to finish</a><a href="/education/ship/">5. Ship with an AI agent</a><a href="/education/project/">Your own project</a></div><div><b>Practice and look up</b><a href="/education/tools/">Modern tools for ArcGIS users</a><a href="/education/stacks/">Which GIS stack?</a><a href="/education/map-servers/">Which map server?</a><a href="/education/sql/">SQL lab</a><a href="/education/cheatsheet/">Cheat sheet</a><a href="/education/glossary/">Glossary</a><a href="/education/resources/">Where to go next</a></div><div><b>Short reads</b><a href="/education/approach/">The approach</a><a href="/education/range-requests/">The file that answers questions</a><a href="/education/degrees/">A degree is not a distance</a><a href="/education/apps/coffee-belt/">Example app</a></div></nav><p>gis.coffee is an independent learning site. It isn't made or endorsed by Esri or anyone else named here. Checked December 2026.</p></div></footer>
+<script src="/education/site.js"></script>
+</body>
+</html>
