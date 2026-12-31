@@ -6,7 +6,7 @@ Several small, separate sites on one domain, live at [gis.coffee](https://gis.co
 |---|---|
 | `/` | Front door: links to the course and the app |
 | `/education/` | A self-led GIS course |
-| `/esri/` | Hawaii Coffee Explorer, a web app built with Esri's JavaScript SDK and Calcite |
+| `/esri/` | Imagery Globe, a simple Google Earth style app built with Esri's JavaScript SDK and Calcite |
 | `/art/` | An easter egg. Not linked from anywhere, on purpose. |
 
 **Each folder owns everything it needs**: its styles, scripts, images and data. Nothing is shared, so one site can change without breaking another. To add a site, make a folder and link it from `/index.html`.
@@ -45,10 +45,14 @@ Several small, separate sites on one domain, live at [gis.coffee](https://gis.co
 
 ## Esri app
 
-- `index.html` is the layout, `app.js` the behavior, `app.css` a few sizes. Calcite does the rest, so prefer its components and color variables to custom styling.
+A globe for exploring aerial imagery, kept simple on purpose. **The globe must never depend on an extra.** Labels, buildings, older imagery and measuring each load on their own and show a short message if they fail.
+
+- `index.html` is the layout, `app.css` places things, `app.js` is the behavior. Calcite does the styling, so prefer its components and color variables.
+- `places.js`: the places to explore, one line each.
+- `imagery.js`: older imagery from Esri's public Wayback archive. It lists only the dates when the picture changed at the center of the view. Those are the dates Esri published it, not the dates the pictures were taken.
+- The address holds the view: `#@latitude,longitude,height m,heading h,tilt t`, then a date if older imagery is showing.
 - ArcGIS Maps SDK for JavaScript 5.2, which includes Calcite, loads from Esri's CDN. The version is in the script address. Esri renames modules between versions, so test before raising it.
-- There's no API key or sign-in. It uses only public basemaps and address search. Routing, or anything private, would need a key or sign-in.
-- `fields.geojson` was exported from `education/data/farms.parquet`: 710 fields, 594 with an elevation. If the parquet file changes, export it again.
+- There's no API key or sign-in. Everything it uses is public.
 - [Esri's agent skills](https://github.com/Esri/esri-developer-agent-skills) help an AI agent work on this app. They go in `.claude/skills/`, which git ignores, so copy them again on a new computer.
 
 ## Before you change anything
